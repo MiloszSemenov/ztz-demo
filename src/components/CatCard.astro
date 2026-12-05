@@ -1,0 +1,97 @@
+---
+import type { Cat } from '../lib/types';
+import { formatAge, g, isLongWaiting, sexLabel, statusLabel } from '../lib/format';
+import CatImage from './CatImage.astro';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  cat: Cat;
+  /** h2 na liście kotów, h3 w sekcjach strony głównej. */
+  headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
+  sizes?: string;
+}
+
+const {
+  cat,
+  headingLevel = 'h3',
+  priority = false,
+  sizes = '(min-width: 1152px) 352px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw',
+} = Astro.props;
+const Heading = headingLevel;
+const href = `/koty/${cat.slug}`;
+const longWaiting = isLongWaiting(cat);
+
+/** Fakty ważne dla adoptujących — tylko te potwierdzone. */
+const facts: { icon: IconName; label: string }[] = [];
+if (cat.health.neutered) facts.push({ icon: 'shield', label: g(cat, 'wykastrowany', 'wykastrowana') });
+if (cat.health.vaccinated) facts.push({ icon: 'syringe', label: g(cat, 'zaszczepiony', 'zaszczepiona') });
+if (cat.health.microchipped) facts.push({ icon: 'chip', label: g(cat, 'zaczipowany', 'zaczipowana') });
+if (cat.character.goodWith.children === 'tak') facts.push({ icon: 'baby', label: 'lubi dzieci' });
+if (cat.character.goodWith.dogs === 'tak') facts.push({ icon: 'dog', label: 'z psami OK' });
+if (cat.character.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z kotami OK' });
+---
+
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow hover:shadow-[0_12px_32px_-12px_rgb(31_26_23/0.35)] has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ember-700"
+>
+  <div class="relative aspect-square overflow-hidden bg-ember-50 sm:aspect-[4/5]">
+    <CatImage
+      photo={cat.photos[0]}
+      name={cat.name}
+      priority={priority}
+      sizes={sizes}
+      widths={[320, 480, 640, 800]}
+      class="size-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+    />
+    <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+      {
+        cat.status === 'zarezerwowany' && (
+          <span class="rounded-full bg-white px-3 py-1 text-sm font-bold text-ink shadow-sm">{statusLabel(cat)}</span>
+        )
+      }
+      {
+        cat.status === 'adoptowany' && (
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-sm font-bold text-white shadow-sm">
+            <Icon name="heart" class="size-4" />
+            {statusLabel(cat)}
+          </span>
+        )
+      }
+      {
+        longWaiting && (
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-ember-700 px-3 py-1 text-sm font-bold text-white shadow-sm">
+            <Icon name="clock" class="size-4" />
+            Długo czeka na dom
+          </span>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-4 sm:p-5">
+    <Heading class="text-2xl leading-tight sm:text-[1.65rem]">
+      <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">{cat.name}</a>
+    </Heading>
+    <p class="mt-1 font-semibold text-muted">{sexLabel(cat)} · {formatAge(cat.age)}</p>
+    <p class="mt-3 mb-4 line-clamp-2 min-h-[3em] leading-normal text-muted">{cat.shortDescription}</p>
+
+    <ul
+      class="mt-auto grid sm:min-h-[5.4rem] grid-cols-2 content-start gap-x-3 gap-y-1.5 border-t border-line pt-3 text-sm font-medium"
+      aria-label="Najważniejsze informacje"
+    >
+      {
+        facts.length > 0 ? (
+          facts.map((fact) => (
+            <li class="flex items-center gap-1.5">
+              <Icon name={fact.icon} class="size-[1.1rem] shrink-0 text-ember-700" />
+              <span class="truncate">{fact.label}</span>
+            </li>
+          ))
+        ) : (
+          <li class="col-span-2 text-muted">Szczegóły zdrowia na stronie kota</li>
+        )
+      }
+    </ul>
+  </div>
+</article>

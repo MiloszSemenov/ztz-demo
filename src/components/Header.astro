@@ -1,0 +1,75 @@
+---
+import { nav, site } from '../config/site';
+import { Image } from 'astro:assets';
+import logoMark from '../assets/brand/logo-mark.png';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<!-- Nagłówek celowo nie jest „sticky”: zawsze na górze strony, nie zasłania treści na telefonie. -->
+<header class="relative z-40 border-b border-line bg-cream">
+  <div class="container-page flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
+    <a href="/" class="flex min-w-0 items-center gap-2.5 rounded" aria-label={`${site.name} — strona główna`}>
+      <Image src={logoMark} alt="" width={40} height={46} densities={[1, 2]} loading="eager" class="h-10 w-auto shrink-0 lg:h-12" />
+      <span class="text-[1.05rem] leading-[1.1] font-extrabold tracking-[-0.02em] sm:text-lg sm:leading-none sm:whitespace-nowrap">
+        Zwierzęcy Telefon<br class="sm:hidden" /> Zaufania
+      </span>
+    </a>
+
+    <nav aria-label="Główna nawigacja" class="hidden xl:block">
+      <ul class="flex items-center">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="relative block px-3.5 py-6 font-semibold whitespace-nowrap text-ink hover:text-ember-800 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3.5 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-1 aria-[current=page]:after:bg-ember-500"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <a href="/jak-pomoc" class="btn-primary hidden !min-h-11 sm:inline-flex">Wesprzyj nas</a>
+
+      <!-- Menu mobilne bez JavaScriptu -->
+      <details class="group xl:hidden">
+        <summary
+          class="-mr-2 flex size-12 cursor-pointer list-none items-center justify-center rounded-full hover:bg-ember-50 [&::-webkit-details-marker]:hidden"
+          aria-label="Menu"
+        >
+          <Icon name="menu" class="size-7 group-open:hidden" />
+          <Icon name="x" class="hidden size-7 group-open:block" />
+        </summary>
+        <nav aria-label="Menu mobilne" class="absolute inset-x-0 top-full border-b border-line bg-cream shadow-lg">
+          <ul class="container-page flex flex-col py-2">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    class="flex items-center justify-between border-b border-line py-3.5 text-lg font-bold last:border-0 aria-[current=page]:text-ember-800"
+                  >
+                    {item.label}
+                    <Icon name="arrow-right" class="size-5 text-muted" />
+                  </a>
+                </li>
+              ))
+            }
+            <li class="py-3 sm:hidden">
+              <a href="/jak-pomoc" class="btn-primary w-full">Wesprzyj nas</a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

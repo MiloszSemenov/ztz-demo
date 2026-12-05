@@ -1,0 +1,19 @@
+---
+/** Placeholder w miejscu brakującego zdjęcia. */
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+  name: string;
+}
+const { class: className = '', name } = Astro.props;
+---
+
+<div
+  class:list={['flex flex-col items-center justify-center gap-3 bg-ember-50 text-ember-900', className]}
+  role="img"
+  aria-label={`${name} — zdjęcie wkrótce`}
+>
+  <Icon name="cat" class="size-14 text-ember-400" strokeWidth={1.5} />
+  <span class="text-sm font-semibold">Zdjęcie wkrótce</span>
+</div>

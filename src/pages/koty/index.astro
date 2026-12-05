@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CatCard from '../../components/CatCard.astro';
+import CatFilters from '../../components/CatFilters.astro';
+import { getCats } from '../../lib/cats';
+import { ageGroup } from '../../lib/format';
+
+const cats = await getCats();
+const waiting = cats.filter((cat) => cat.status !== 'adoptowany').length;
+---
+
+<BaseLayout
+  title="Koty do adopcji"
+  description="Koty ze Szczecina, które szukają domu: kocięta, dorosłe koty i seniorzy pod opieką Zwierzęcego Telefonu Zaufania."
+>
+  <section>
+    <div class="container-page pt-8 pb-2 lg:pt-12">
+      <h1 class="text-4xl sm:text-5xl">Koty do adopcji</h1>
+      <p class="mt-3 max-w-2xl text-lg leading-snug text-muted">
+        Każdy z tych kotów jest pod opieką naszych wolontariuszy. Kliknij kartę, żeby poznać zdrowie, charakter
+        i to, jakiego domu szuka.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page py-6 lg:py-8" aria-label="Lista kotów">
+    <CatFilters total={waiting} />
+
+    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {
+        cats.map((cat, i) => (
+          <li
+            data-cat
+            data-sex={cat.sex}
+            data-age={ageGroup(cat.age)}
+            data-children={cat.character.goodWith.children}
+            data-dogs={cat.character.goodWith.dogs}
+            data-cats={cat.character.goodWith.cats}
+            data-status={cat.status}
+            hidden={cat.status === 'adoptowany'}
+          >
+            <CatCard cat={cat} headingLevel="h2" priority={i < 2} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div data-empty hidden class="mt-5 rounded-2xl bg-white p-8 text-center ring-1 ring-line">
+      <p class="text-2xl font-extrabold">Brak kotów dla wybranych filtrów</p>
+      <p class="mt-2 text-muted">Spróbuj zmienić kryteria — może Twój kot czeka tuż obok.</p>
+      <button type="button" data-reset-filters class="btn-secondary mt-5">Wyczyść filtry</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/cat-filters';
+</script>

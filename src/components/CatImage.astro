@@ -1,0 +1,68 @@
+---
+/**
+ * Zdjęcie kota przez astro:assets (WebP, wymiary, lazy loading).
+ * Obsługuje lokalne importy i URL-e z CDN (etap 2: Sanity).
+ * Brak zdjęcia → placeholder z sylwetką kota.
+ */
+import { Image } from 'astro:assets';
+import type { CatPhoto } from '../lib/types';
+import CatSilhouette from './CatSilhouette.astro';
+
+interface Props {
+  photo?: CatPhoto;
+  /** Imię kota — do opisu placeholdera. */
+  name: string;
+  class?: string;
+  sizes?: string;
+  widths?: number[];
+  /** true = obraz LCP (bez lazy, fetchpriority high). */
+  priority?: boolean;
+}
+
+const {
+  photo,
+  name,
+  class: className = '',
+  sizes = '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw',
+  widths = [360, 540, 720, 1080],
+  priority = false,
+} = Astro.props;
+
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : 'auto';
+---
+
+{
+  photo ? (
+    typeof photo.src === 'string' ? (
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.width ?? 1200}
+        height={photo.height ?? 900}
+        widths={widths}
+        sizes={sizes}
+        format="webp"
+        loading={loading}
+        fetchpriority={fetchpriority}
+        class:list={['object-cover', className]}
+        style={photo.focus ? `object-position: ${photo.focus}` : undefined}
+      />
+    ) : (
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        widths={widths.filter((w) => typeof photo.src !== 'string' && w <= photo.src.width)}
+        sizes={sizes}
+        format="webp"
+        quality={80}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        class:list={['object-cover', className]}
+        style={photo.focus ? `object-position: ${photo.focus}` : undefined}
+      />
+    )
+  ) : (
+    <CatSilhouette class={className} name={name} />
+  )
+}

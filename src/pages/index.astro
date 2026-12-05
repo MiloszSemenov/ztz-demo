@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CatCard from '../components/CatCard.astro';
+import CatImage from '../components/CatImage.astro';
+import CopyValue from '../components/CopyValue.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import { getCats, getHomeCats } from '../lib/cats';
+import { site } from '../config/site';
+
+const { hero, featured } = await getHomeCats(3);
+const waitingCount = (await getCats({ status: ['do-adopcji', 'zarezerwowany'] })).length;
+
+const ways: { title: string; text: string; href: string; icon: IconName }[] = [
+  {
+    title: 'Dom tymczasowy',
+    text: 'Przyjmij kota pod swój dach na czas, zanim znajdzie stały dom.',
+    href: '/jak-pomoc#dom-tymczasowy',
+    icon: 'home',
+  },
+  {
+    title: 'Dary rzeczowe',
+    text: 'Karma, żwirek, koce i transportery zawsze się przydadzą.',
+    href: '/jak-pomoc#dary',
+    icon: 'gift',
+  },
+  {
+    title: 'Wolontariat',
+    text: 'Masz trochę czasu? Zadzwoń lub napisz, a powiemy, w czym pomóc.',
+    href: '/jak-pomoc#wolontariat',
+    icon: 'hand',
+  },
+];
+---
+
+<BaseLayout title={site.name} description={`${site.tagline} Zobacz koty do adopcji i dowiedz się, jak możesz pomóc.`}>
+  <!-- HERO -->
+  <section class="container-page grid items-center gap-6 pt-8 pb-12 sm:pt-10 md:grid-cols-2 md:gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-14 lg:pb-16">
+    <div>
+      <h1 class="text-[2.5rem] leading-[1.02] sm:text-6xl md:text-5xl lg:text-6xl">Każdy kot zasługuje na dom</h1>
+      <p class="mt-4 max-w-lg text-lg leading-snug text-muted sm:text-xl">{site.tagline}</p>
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:flex md:grid lg:flex">
+        <a href="/koty" class="btn-primary !px-3 sm:!px-6">
+          Koty do adopcji
+          <Icon name="arrow-right" class="hidden sm:block" />
+        </a>
+        <a href="#jak-pomoc" class="btn-secondary !px-3 sm:!px-6">Jak pomóc</a>
+      </div>
+    </div>
+
+    {
+      hero && (
+        <a href={`/koty/${hero.slug}`} class="group relative block">
+          <div class="aspect-[16/10] overflow-hidden rounded-[2rem] bg-ember-50 shadow-xl ring-1 ring-line/60 sm:aspect-[16/9] md:aspect-[4/5] lg:aspect-[5/4]">
+            <CatImage
+              photo={hero.photos[0]}
+              name={hero.name}
+              priority
+              sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
+              widths={[400, 640, 846]}
+              class="size-full transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
+            />
+          </div>
+          <p class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold shadow-md">
+            {hero.name} szuka domu
+            <Icon name="arrow-right" class="size-4" />
+          </p>
+        </a>
+      )
+    }
+  </section>
+
+  <!-- KOTY -->
+  <section class="bg-white py-12 lg:py-20" aria-labelledby="koty-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="koty-heading" class="text-[1.75rem] sm:text-4xl">Czekają na dom</h2>
+        <a href="/koty" class="link">Wszystkie koty ({waitingCount})</a>
+      </div>
+
+      <!-- Telefon/tablet: poziomy karuzel ze scroll-snap; desktop: jeden rząd -->
+      <ul
+        class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
+        aria-label="Wybrane koty do adopcji"
+      >
+        {
+          featured.map((cat) => (
+            <li class="w-[78%] max-w-[22rem] shrink-0 snap-start sm:w-[45%] lg:w-auto lg:max-w-none">
+              <CatCard cat={cat} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- JAK POMÓC -->
+  <section id="jak-pomoc" class="container-page scroll-mt-4 py-12 lg:py-20" aria-labelledby="pomoc-heading">
+    <h2 id="pomoc-heading" class="max-w-2xl text-3xl sm:text-4xl">Utrzymujemy się głównie dzięki Wam</h2>
+    <p class="mt-3 max-w-2xl text-lg text-muted">
+      Nie musisz adoptować, żeby pomóc. Każda forma wsparcia przekłada się na karmę, leczenie i ciepłe miejsce
+      dla kotów.
+    </p>
+
+    <div class="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-6">
+      <!-- 1,5% -->
+      <article class="flex flex-col justify-between gap-8 rounded-[1.5rem] bg-ink p-6 text-white sm:p-10 lg:row-span-2">
+        <div>
+          <h3 class="text-3xl sm:text-4xl">Przekaż 1,5% podatku</h3>
+          <p class="mt-4 text-lg leading-relaxed text-white/85">
+            To nic nie kosztuje, a dla nas to główne źródło utrzymania. Wpisz nasz numer KRS w zeznaniu
+            podatkowym PIT, w części „Wniosek o przekazanie 1,5% podatku”.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white/10 p-4 pl-5 ring-1 ring-white/25">
+          <CopyValue label="Numer KRS" value={site.krs} tone="on-dark" />
+        </div>
+      </article>
+
+      <!-- Wpłata -->
+      <article class="rounded-[1.5rem] bg-ember-100 p-6 sm:p-8">
+        <h3 class="text-2xl">Wpłata na konto</h3>
+        <p class="mt-2 text-ember-900">Każda, nawet najmniejsza wpłata pomaga nam opiekować się kotami.</p>
+        <div class="mt-5 text-ember-900">
+          <CopyValue label="Numer konta" value={site.bankAccount} size="md" />
+        </div>
+        <p class="mt-4 text-[0.95rem] text-ember-900">
+          <span class="font-bold">Tytuł przelewu:</span> Darowizna na cele statutowe
+        </p>
+      </article>
+
+      <ul class="grid gap-4">
+        {
+          ways.map((way) => (
+            <li class="relative flex gap-4 rounded-[1.5rem] bg-white p-5 ring-1 ring-line has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ember-700">
+              <Icon name={way.icon} class="size-8 shrink-0 text-ember-700" strokeWidth={1.8} />
+              <div>
+                <h3 class="text-xl leading-tight whitespace-nowrap">
+                  <a href={way.href} class="after:absolute after:inset-0 hover:text-ember-800 focus-visible:outline-none">
+                    {way.title}
+                  </a>
+                </h3>
+                <p class="mt-1 leading-snug text-muted">{way.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container-page">
+    <div class="rounded-[2rem] bg-ember-700 px-6 py-10 text-white sm:px-12 sm:py-14">
+      <h2 class="max-w-xl text-3xl sm:text-4xl">Szukasz kota do domu?</h2>
+      <p class="mt-3 max-w-xl text-lg text-white/90">
+        Wypełnij formularz adopcyjny, a skontaktujemy się z Tobą i opowiemy więcej o kocie.
+      </p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href="/adopcja" class="btn bg-white text-ink hover:bg-ember-50">Jak wygląda adopcja</a>
+        <a href="/koty" class="btn border-2 border-white/70 text-white hover:bg-white/10">Przeglądaj koty</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

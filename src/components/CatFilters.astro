@@ -1,0 +1,136 @@
+---
+/**
+ * Filtry listy kotów.
+ * Desktop: jeden zwarty rząd. Telefon: przycisk „Filtry (n)” otwiera panel od dołu (<dialog>).
+ * Działają na kartach wyrenderowanych statycznie (atrybuty data-*), stan zapisywany w URL.
+ * Logika: src/scripts/cat-filters.ts.
+ */
+import Icon from './Icon.astro';
+import { pluralPl } from '../lib/format';
+
+interface Props {
+  /** Liczba kotów czekających na dom (bez adoptowanych). */
+  total: number;
+}
+const { total } = Astro.props;
+const initialCount = `${total} ${pluralPl(total, ['kot czeka', 'koty czekają', 'kotów czeka'])} na dom`;
+
+const selectClass =
+  'block h-12 w-full appearance-none rounded-xl border border-[#8c847d] bg-white bg-[url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%231f1a17%27%20stroke-width=%272.5%27%20stroke-linecap=%27round%27%3E%3Cpath%20d=%27m6%209%206%206%206-6%27/%3E%3C/svg%3E")] bg-[length:1.1rem] bg-[right_0.85rem_center] bg-no-repeat pr-10 pl-3.5 font-semibold text-ink hover:border-ink focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-ember-700';
+const labelClass = 'mb-1.5 block text-sm font-bold';
+const toggleClass =
+  'inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-1.5 border border-[#8c847d] bg-white px-3.5 font-semibold select-none first:rounded-l-full last:rounded-r-full not-first:-ml-px hover:z-10 hover:border-ink has-[:checked]:z-10 has-[:checked]:border-ember-700 has-[:checked]:bg-ember-700 has-[:checked]:text-white has-[:focus-visible]:z-20 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-ember-700 lg:flex-none';
+---
+
+<div class="flex items-center justify-between gap-3 lg:hidden">
+  <button type="button" class="btn-primary !min-h-11" data-filters-open aria-haspopup="dialog" aria-controls="filtry">
+    <Icon name="sliders" />
+    Filtry<span data-active-count></span>
+  </button>
+  <p class="text-right font-semibold text-muted" aria-live="polite" data-results-count>{initialCount}</p>
+</div>
+
+<dialog id="filtry" class="filters-sheet" aria-labelledby="filtry-tytul">
+  <div class="flex items-center justify-between border-b border-line px-4 py-3 lg:hidden">
+    <h2 id="filtry-tytul" class="text-xl">Filtry</h2>
+    <button type="button" class="-mr-2 flex size-11 items-center justify-center rounded-full hover:bg-ember-50" data-filters-close aria-label="Zamknij filtry">
+      <Icon name="x" class="size-6" />
+    </button>
+  </div>
+
+  <form
+    class="grid gap-5 overflow-y-auto px-4 py-5 lg:flex lg:flex-wrap lg:items-end lg:gap-x-6 lg:gap-y-4 lg:overflow-visible lg:p-0"
+    data-filters
+    aria-label="Filtry kotów"
+  >
+    <div class="lg:w-44">
+      <label for="f-plec" class={labelClass}>Płeć</label>
+      <select id="f-plec" name="plec" class={selectClass}>
+        <option value="">Wszystkie</option>
+        <option value="kotka">Kotki</option>
+        <option value="kocur">Kocury</option>
+      </select>
+    </div>
+
+    <div class="lg:w-52">
+      <label for="f-wiek" class={labelClass}>Wiek</label>
+      <select id="f-wiek" name="wiek" class={selectClass}>
+        <option value="">Każdy wiek</option>
+        <option value="kocie">Kocię (do roku)</option>
+        <option value="dorosly">Dorosły</option>
+        <option value="senior">Senior (od 10 lat)</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend class={labelClass}>
+        Dogaduje się z <span class="font-normal text-muted">(możesz zaznaczyć kilka)</span>
+      </legend>
+      <div class="flex">
+        <label class={toggleClass}>
+          <input class="peer sr-only" type="checkbox" name="z" value="dzieci" />
+          <Icon name="check" class="hidden size-4 peer-checked:block" strokeWidth={3} />dziećmi
+        </label>
+        <label class={toggleClass}>
+          <input class="peer sr-only" type="checkbox" name="z" value="psy" />
+          <Icon name="check" class="hidden size-4 peer-checked:block" strokeWidth={3} />psami
+        </label>
+        <label class={toggleClass}>
+          <input class="peer sr-only" type="checkbox" name="z" value="koty" />
+          <Icon name="check" class="hidden size-4 peer-checked:block" strokeWidth={3} />kotami
+        </label>
+      </div>
+    </fieldset>
+
+    <label class="inline-flex min-h-12 cursor-pointer items-center gap-3 font-semibold">
+      <input type="checkbox" name="adoptowane" value="1" role="switch" class="peer sr-only" />
+      <span
+        class="relative h-7 w-12 shrink-0 rounded-full bg-[#8c847d] transition-colors peer-checked:bg-ember-700 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember-700 after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"
+        aria-hidden="true"></span>
+      Pokaż adoptowane
+    </label>
+
+    <button type="reset" class="link self-center justify-self-start lg:ml-auto lg:min-h-12">Wyczyść</button>
+  </form>
+
+  <div class="border-t border-line p-4 lg:hidden">
+    <button type="button" class="btn-primary w-full" data-filters-close data-apply-label>Pokaż koty</button>
+  </div>
+</dialog>
+
+<p class="mt-5 hidden font-semibold text-muted lg:block" aria-live="polite" data-results-count>{initialCount}</p>
+
+<style>
+  .filters-sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem 1rem 0 0;
+    background: #fff;
+    color: inherit;
+  }
+  .filters-sheet[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .filters-sheet::backdrop {
+    background: rgb(31 26 23 / 0.55);
+  }
+  @media (min-width: 1024px) {
+    .filters-sheet {
+      display: block;
+      position: static;
+      inset: auto;
+      margin: 0;
+      max-height: none;
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--color-line);
+      border-radius: 1.5rem;
+      padding: 1.25rem 1.5rem;
+    }
+  }
+</style>

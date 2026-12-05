@@ -1,0 +1,61 @@
+---
+/**
+ * Wartość do skopiowania jednym kliknięciem (KRS, numer konta).
+ * Bez JS przycisk się nie pojawia, a wartość można zaznaczyć ręcznie.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  value: string;
+  /** Tekst trafiający do schowka (domyślnie value bez spacji). */
+  copyText?: string;
+  size?: 'lg' | 'md';
+  tone?: 'on-dark' | 'on-light';
+}
+const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 'on-light' } = Astro.props;
+---
+
+<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3" data-copy={copyText}>
+  <p class="min-w-0">
+    <span class:list={['block text-sm font-bold', tone === 'on-dark' ? 'text-white/80' : 'text-muted']}>{label}</span>
+    <span
+      class:list={[
+        'block font-extrabold tracking-[0.02em] tabular-nums select-all',
+        size === 'lg' ? 'text-4xl leading-tight sm:text-5xl' : 'text-xl leading-snug sm:text-2xl',
+      ]}
+    >
+      {value}
+    </span>
+  </p>
+  <button
+    type="button"
+    class:list={['invisible !min-h-11', tone === 'on-dark' ? 'btn bg-white text-ink hover:bg-ember-50' : 'btn-primary']}
+    data-copy-button
+  >
+    <Icon name="copy" class="size-5" />
+    <span data-copy-label>Kopiuj</span>
+  </button>
+  <span class="sr-only" aria-live="polite" data-copy-status></span>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+    const button = box.querySelector<HTMLButtonElement>('[data-copy-button]');
+    const label = box.querySelector<HTMLElement>('[data-copy-label]');
+    const status = box.querySelector<HTMLElement>('[data-copy-status]');
+    const text = box.dataset.copy ?? '';
+    if (!button || !navigator.clipboard) continue;
+    button.classList.remove('invisible');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (label) label.textContent = 'Skopiowano';
+        if (status) status.textContent = `Skopiowano: ${text}`;
+        setTimeout(() => label && (label.textContent = 'Kopiuj'), 2000);
+      } catch {
+        if (status) status.textContent = 'Nie udało się skopiować. Zaznacz i skopiuj ręcznie.';
+      }
+    });
+  }
+</script>

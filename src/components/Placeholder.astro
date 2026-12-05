@@ -1,0 +1,28 @@
+---
+/**
+ * Wyraźnie oznaczone miejsce na brakujące dane.
+ * Jeśli `value` jest ustawione, wyświetla wartość; jeśli nie — znacznik „do uzupełnienia”.
+ */
+interface Props {
+  value?: string | null;
+  label: string;
+  tone?: 'light' | 'dark';
+}
+const { value, label, tone = 'light' } = Astro.props;
+---
+
+{
+  value ? (
+    <span>{value}</span>
+  ) : (
+    <span
+      class:list={[
+        'inline-block rounded border border-dashed px-1.5 py-0.5 font-mono text-[0.85em]',
+        tone === 'light' ? 'border-amber-700/70 bg-amber-50 text-amber-900' : 'border-amber-300/70 bg-amber-300/10 text-amber-200',
+      ]}
+      title="Placeholder — dane do uzupełnienia w src/config/site.ts"
+    >
+      [do uzupełnienia: {label}]
+    </span>
+  )
+}
