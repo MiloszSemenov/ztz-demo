@@ -212,18 +212,16 @@ export default function CatList({ cats: initialCats, isAdmin, archivedId }: Prop
     </th>
   );
 
-  const meta = (cat: ListCat) => {
-    const age = ageShort(cat.birth_date, cat.birth_date_approx);
-    return `${cat.sex === 'kotka' ? 'Kotka' : 'Kocur'}${age ? ` · ${age}` : ''}`;
-  };
-
   const mobileRow = (cat: ListCat) => (
     <li class="flex items-center gap-3 border-b border-line last:border-0">
       <a href={`/panel/koty/${cat.id}`} class="flex min-h-[4.5rem] min-w-0 flex-1 items-center gap-3 py-2">
         {thumb(cat, 'size-14')}
         <span class="min-w-0">
           <span class="block text-lg leading-tight font-extrabold break-words">{cat.name}</span>
-          <span class="block text-base text-muted">{meta(cat)}</span>
+          <span class="block text-base leading-snug text-muted">{cat.sex === 'kotka' ? 'Kotka' : 'Kocur'}</span>
+          {ageShort(cat.birth_date, cat.birth_date_approx) && (
+            <span class="block text-base leading-snug text-muted">{ageShort(cat.birth_date, cat.birth_date_approx)}</span>
+          )}
         </span>
       </a>
       {tab === 'active' ? (
