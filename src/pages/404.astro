@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Nie ma takiej strony" description="Pod tym adresem nie ma strony." noindex>
+  <section class="container-page py-16 text-center lg:py-24">
+    <Icon name="cat" class="mx-auto size-16 text-ember-400" strokeWidth={1.5} />
+    <h1 class="mt-4 text-4xl sm:text-5xl">Nie ma takiej strony</h1>
+    <p class="mx-auto mt-3 max-w-md text-lg text-muted">
+      Jeśli szukasz konkretnego kota, mógł już znaleźć dom. Zobacz koty, które wciąż czekają.
+    </p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/koty" class="btn-primary">
+        Koty do adopcji
+        <Icon name="arrow-right" class="size-5" />
+      </a>
+      <a href="/" class="btn-secondary">Strona główna</a>
+    </div>
+  </section>
+</BaseLayout>

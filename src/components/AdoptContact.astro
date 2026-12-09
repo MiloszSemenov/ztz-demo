@@ -1,0 +1,50 @@
+---
+/**
+ * Przyciski „zadzwoń” i „napisz e-mail” w sprawie adopcji konkretnego kota.
+ * Dane kontaktowe z panelu (site_content → contact), temat maila z imieniem kota.
+ */
+import Icon from './Icon.astro';
+import { mailtoHref, telHref, type ContactContent } from '../lib/content';
+
+interface Props {
+  contact: ContactContent;
+  catName: string;
+}
+
+const { contact, catName } = Astro.props;
+const subject = `Adopcja: ${catName}`;
+---
+
+<ul class="grid gap-3">
+  {
+    contact.phones.map((phone, i) => (
+      <li>
+        <a
+          href={telHref(phone.number)}
+          class:list={[
+            'flex min-h-14 items-center gap-3 rounded-full px-5 py-2 font-bold transition-colors',
+            i === 0 ? 'bg-ember-700 text-white hover:bg-ember-800' : 'border-2 border-ember-700 text-ember-800 hover:bg-ember-50',
+          ]}
+        >
+          <Icon name="phone" class="size-5 shrink-0" />
+          <span class="text-lg tabular-nums">{phone.number}</span>
+          {phone.person && <span class:list={['ml-auto font-semibold', i === 0 ? 'text-white/85' : 'text-muted']}>{phone.person}</span>}
+        </a>
+      </li>
+    ))
+  }
+  {
+    contact.email && (
+      <li>
+        <a
+          href={mailtoHref(contact.email, subject)}
+          class="flex min-h-14 items-center gap-3 rounded-full border-2 border-ember-700 px-5 py-2 font-bold text-ember-800 transition-colors hover:bg-ember-50"
+        >
+          <Icon name="mail" class="size-5 shrink-0" />
+          <span>Napisz e-mail</span>
+          <span class="ml-auto min-w-0 truncate font-semibold text-muted">{contact.email}</span>
+        </a>
+      </li>
+    )
+  }
+</ul>
