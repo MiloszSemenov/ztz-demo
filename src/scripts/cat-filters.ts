@@ -26,8 +26,16 @@ function init() {
 
   // ── Panel od dołu na telefonie ────────────────────────────────
   document.querySelector('[data-filters-open]')?.addEventListener('click', () => dialog?.showModal());
-  for (const button of document.querySelectorAll('[data-filters-close]')) {
-    button.addEventListener('click', () => dialog?.close());
+  for (const button of document.querySelectorAll<HTMLElement>('[data-filters-close]')) {
+    button.addEventListener('click', () => {
+      // Przy 0 wynikach przycisk na dole panelu czyści filtry zamiast zamykać panel.
+      if (button.dataset.mode === 'reset') {
+        form!.reset();
+        requestAnimationFrame(apply);
+        return;
+      }
+      dialog?.close();
+    });
   }
   // Kliknięcie w tło zamyka panel.
   dialog?.addEventListener('click', (event) => {
@@ -91,12 +99,18 @@ function init() {
     }
 
     const visible = waiting + adopted;
-    let text = `${waiting} ${pluralPl(waiting, ['kot czeka', 'koty czekają', 'kotów czeka'])} na dom`;
-    if (adopted > 0) text += ` · ${adopted} ${pluralPl(adopted, ['adoptowany', 'adoptowane', 'adoptowanych'])}`;
+    const adoptedText = `${adopted} ${pluralPl(adopted, ['adoptowany', 'adoptowane', 'adoptowanych'])}`;
+    let text: string;
+    if (visible === 0) text = 'Brak kotów dla tych filtrów';
+    else if (waiting === 0) text = adoptedText;
+    else {
+      text = `${waiting} ${pluralPl(waiting, ['kot czeka', 'koty czekają', 'kotów czeka'])} na dom`;
+      if (adopted > 0) text += ` · ${adoptedText}`;
+    }
     for (const el of countEls) el.textContent = text;
     if (applyButton) {
-      applyButton.textContent =
-        visible === 0 ? 'Brak kotów — zmień filtry' : `Pokaż ${visible} ${pluralPl(visible, ['kota', 'koty', 'kotów'])}`;
+      applyButton.textContent = visible === 0 ? 'Wyczyść filtry' : `Pokaż ${visible} ${pluralPl(visible, ['kota', 'koty', 'kotów'])}`;
+      applyButton.dataset.mode = visible === 0 ? 'reset' : 'close';
     }
     if (emptyEl) emptyEl.hidden = visible > 0;
 
