@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T22:00:00Z",
+  "title": "Design System: Zwierzęcy Telefon Zaufania",
+  "extensions": {
+    "colorMeta": {
+      "ember-burnt": { "role": "primary", "displayName": "Palony karmel", "canonical": "#a3560d", "tonalRamp": ["#6b3912", "#844512", "#a3560d", "#c96f12", "#e98c22", "#f2a141", "#f8bd73", "#fcd9ad"] },
+      "ember-deep": { "role": "primary", "displayName": "Głęboki karmel", "canonical": "#844512" },
+      "ember-orange": { "role": "primary", "displayName": "Pomarańcz z logo", "canonical": "#e98c22" },
+      "ember-darkest": { "role": "secondary", "displayName": "Ciemny karmel", "canonical": "#6b3912" },
+      "ember-peach": { "role": "secondary", "displayName": "Brzoskwinia", "canonical": "#feeed9" },
+      "ember-milk": { "role": "secondary", "displayName": "Mleczny pomarańcz", "canonical": "#fff8ef" },
+      "ember-apricot": { "role": "secondary", "displayName": "Morela", "canonical": "#fcd9ad" },
+      "cream-paper": { "role": "neutral", "displayName": "Kremowy papier", "canonical": "#fffbf5" },
+      "warm-ink": { "role": "neutral", "displayName": "Ciepła czerń", "canonical": "#1f1a17", "tonalRamp": ["#1f1a17", "#2e2824", "#3f3833", "#5c534c", "#857b73", "#b3a99f", "#ece3d8", "#fffbf5"] },
+      "warm-ink-soft": { "role": "neutral", "displayName": "Ciepła czerń miękka", "canonical": "#2e2824" },
+      "warm-muted": { "role": "neutral", "displayName": "Ciepły szary", "canonical": "#5c534c" },
+      "warm-line": { "role": "neutral", "displayName": "Ciepła linia", "canonical": "#ece3d8" },
+      "white": { "role": "neutral", "displayName": "Biel", "canonical": "#ffffff" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Nagłówek hero." },
+      "headline": { "displayName": "Headline", "purpose": "Nagłówki sekcji." },
+      "title": { "displayName": "Title", "purpose": "Imiona kotów, tytuły bloków wsparcia." },
+      "body": { "displayName": "Body", "purpose": "Opisy i akapity, maks. ok. 65ch." },
+      "label": { "displayName": "Label", "purpose": "Etykiety pól i znaczki statusu." }
+    },
+    "shadows": [
+      { "name": "card-lift", "value": "0 12px 32px -12px rgb(31 26 23 / 0.35)", "purpose": "Hover karty kota." },
+      { "name": "menu", "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)", "purpose": "Rozwinięte menu mobilne." }
+    ],
+    "motion": [
+      { "name": "card-photo-zoom", "value": "transform 500ms", "purpose": "Lekkie przybliżenie zdjęcia na hover karty kota; wyłączone przy prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Przycisk główny",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Główne działanie na ekranie, np. „Koty do adopcji”.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Koty do adopcji</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 9999px; background: #a3560d; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s; } .ds-btn-primary:hover { background: #844512; } .ds-btn-primary:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Przycisk drugorzędny",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Działanie obok głównego, np. „Jak pomóc”.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Jak pomóc</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 9999px; border: 2px solid #a3560d; color: #844512; background: transparent; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s; } .ds-btn-secondary:hover { background: #fff8ef; } .ds-btn-secondary:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Znaczek statusu",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Status kota na zdjęciu karty.",
+      "html": "<span class=\"ds-chip\">Długo czeka na dom</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: #a3560d; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 700; font-size: 14px; }"
+    },
+    {
+      "name": "Karta kota",
+      "kind": "card",
+      "refersTo": "cat-card",
+      "description": "Klikalna karta kota na liście i na stronie głównej.",
+      "html": "<article class=\"ds-cat\"><div class=\"ds-cat-ph\"></div><div class=\"ds-cat-body\"><h3>Rysiu</h3><p class=\"ds-cat-meta\">Kocurek · 6 miesięcy</p><p class=\"ds-cat-desc\">Przyjazny i zawsze chętny do zabawy.</p></div></article>",
+      "css": ".ds-cat { width: 260px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #ece3d8; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; color: #1f1a17; transition: box-shadow .2s; } .ds-cat:hover { box-shadow: 0 0 0 1px #ece3d8, 0 12px 32px -12px rgb(31 26 23 / .35); } .ds-cat-ph { aspect-ratio: 1; background: #fff8ef; } .ds-cat-body { padding: 16px; } .ds-cat h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; } .ds-cat-meta { margin: 4px 0 0; font-weight: 600; color: #5c534c; } .ds-cat-desc { margin: 12px 0 0; color: #5c534c; }"
+    },
+    {
+      "name": "Karta 1,5%",
+      "kind": "custom",
+      "refersTo": "support-dark-card",
+      "description": "Sygnaturowa ciemna karta z dużym numerem KRS do skopiowania.",
+      "html": "<article class=\"ds-krs\"><h3>Przekaż 1,5% podatku</h3><div class=\"ds-krs-box\"><span>Numer KRS</span><strong>0000054167</strong><button>Kopiuj</button></div></article>",
+      "css": ".ds-krs { max-width: 420px; padding: 32px; border-radius: 24px; background: #1f1a17; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; } .ds-krs h3 { margin: 0 0 24px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; } .ds-krs-box { display: grid; gap: 8px; padding: 16px 20px; border-radius: 16px; background: rgb(255 255 255 / .1); box-shadow: 0 0 0 1px rgb(255 255 255 / .25); } .ds-krs-box span { font-size: 14px; font-weight: 700; color: rgb(255 255 255 / .8); } .ds-krs-box strong { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-krs-box button { justify-self: start; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 9999px; background: #fff; color: #1f1a17; font: inherit; font-weight: 700; cursor: pointer; } .ds-krs-box button:hover { background: #fff8ef; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ciepła kociarnia",
+    "overview": "Strona ma działać jak wizyta w kociarni stowarzyszenia: ciepło, domowo, z kotami na pierwszym planie i ludźmi w tle. Kremowe tło jak ciepłe światło, pomarańcz wzięty z logo i ciepła, prawie brązowa czerń zamiast zimnej szarości. Typografia jest gruba i pewna siebie (Schibsted Grotesk 800), a tekst prosty i mówi na „Ty”.\n\nKompozycja jest przewiewna i czytelna na telefonie: duże cele dotyku (48 px), sekcje oddzielone oddechem i tłem (krem / biel), zdjęcia kotów w zaokrąglonych kadrach. W sekcji wsparcia celowo używamy kilku powierzchni (ciemna karta 1,5%, brzoskwiniowa karta wpłaty, pomarańczowy pas CTA): to jedyne miejsce, gdzie bloki tworzą „bento”, i jest to świadomy wybór.\n\nOdrzucone: płaski, redakcyjny układ z samych linii i list (testowany w makiecie, oceniony jako nieczytelny); wygląd szablonu z AI (dzielony hero z ogólnym sloganem, cień i pływająca pigułka bez powodu).",
+    "keyCharacteristics": [
+      "Krem, ciepła czerń i pomarańcz z logo; zero zimnych szarości.",
+      "Grube, zwarte nagłówki (800, -0.02em), czytelne ciało 18 px.",
+      "Pełne zaokrąglenia przycisków, miękkie zaokrąglenia kart i zdjęć.",
+      "Koty i ich zdjęcia są głównym elementem każdej strony.",
+      "Telefon w ręku: cele dotyku ≥ 44–48 px, układ jednokolumnowy do 768 px."
+    ],
+    "rules": [
+      { "name": "Zasada ciepłej czerni", "body": "Tekst i ciemne powierzchnie zawsze w #1f1a17, nigdy w czystej czerni ani zimnej szarości.", "section": "colors" },
+      { "name": "Zasada jednego pomarańczu", "body": "Jasny pomarańcz z logo (#e98c22) to akcent, nie tło pod tekstem. Tła z tekstem używają palonego karmelu (#a3560d) lub ciemniejszych.", "section": "colors" },
+      { "name": "Zasada płaskości w spoczynku", "body": "Powierzchnie są płaskie, dopóki ktoś z nimi nie wchodzi w interakcję.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do trzymać koty i ich zdjęcia na pierwszym planie każdej strony.",
+      "Do używać palonego karmelu (#a3560d) dla przycisków głównych i ciepłej czerni (#1f1a17) dla tekstu.",
+      "Do dawać cele dotyku co najmniej 44 px (przyciski 48 px).",
+      "Do projektować dla 0, 1 i wielu kotów.",
+      "Do wyłączać ruch przy prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't spłaszczać sekcji wsparcia do list z liniami; jej bento jest celowe.",
+      "Don't używać zimnych szarości ani czystej czerni.",
+      "Don't wymyślać opinii, statystyk ani zdjęć zespołu.",
+      "Don't eksponować numeru telefonu na górze strony głównej.",
+      "Don't dodawać cieni i pływających pigułek tylko dla ozdoby."
+    ]
+  }
+}
