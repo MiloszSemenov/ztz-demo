@@ -28,7 +28,7 @@ const subject = `Adopcja: ${catName}`;
         >
           <Icon name="phone" class="size-5 shrink-0" />
           <span class="text-lg tabular-nums">{phone.number}</span>
-          {phone.person && <span class:list={['ml-auto font-semibold', i === 0 ? 'text-white/85' : 'text-muted']}>{phone.person}</span>}
+          {phone.person && <span class:list={['ml-auto font-semibold', i === 0 ? 'text-ember-100' : 'text-muted']}>{phone.person}</span>}
         </a>
       </li>
     ))
@@ -41,8 +41,10 @@ const subject = `Adopcja: ${catName}`;
           class="flex min-h-14 items-center gap-3 rounded-full border-2 border-ember-700 px-5 py-2 font-bold text-ember-800 transition-colors hover:bg-ember-50"
         >
           <Icon name="mail" class="size-5 shrink-0" />
-          <span>Napisz e-mail</span>
-          <span class="ml-auto min-w-0 truncate font-semibold text-muted">{contact.email}</span>
+          <span class="flex min-w-0 flex-col leading-tight">
+            <span class="whitespace-nowrap">Napisz e-mail</span>
+            <span class="truncate text-sm font-semibold text-muted">{contact.email}</span>
+          </span>
         </a>
       </li>
     )
