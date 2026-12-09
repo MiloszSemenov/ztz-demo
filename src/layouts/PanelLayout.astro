@@ -1,0 +1,153 @@
+---
+/**
+ * Układ panelu wolontariusza.
+ * Telefon: dolny pasek zakładek (jak w aplikacji Facebooka), duży tekst (18 px), cele dotykowe ≥ 48 px.
+ * Komputer: zakładki w nagłówku.
+ */
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logoMark from '../assets/brand/logo-mark.png';
+import Icon, { type IconName } from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  /** Ekran logowania: bez zakładek i menu konta. */
+  bare?: boolean;
+  /** Ekrany z własnym paskiem na dole (formularz kota): bez dolnych zakładek na telefonie. */
+  hideBottomNav?: boolean;
+  /** Przycisk „wstecz” w nagłówku zamiast logo (np. z formularza do listy). */
+  back?: { href: string; label: string };
+}
+
+const { title, bare = false, hideBottomNav = false, back } = Astro.props;
+const user = Astro.locals.user;
+
+const tabs: { href: string; label: string; icon: IconName }[] = [
+  { href: '/panel', label: 'Koty', icon: 'cat' },
+  { href: '/panel/zbiorka', label: 'Zbiórka', icon: 'coins' },
+  { href: '/panel/wolontariat', label: 'Wolontariat', icon: 'hand' },
+  { href: '/panel/kontakt', label: 'Kontakt', icon: 'phone' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/panel' ? path === '/panel' || path.startsWith('/panel/koty') : path.startsWith(href);
+const showNav = !bare && Boolean(user);
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fffbf5" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{title} · Panel ZTZ</title>
+  </head>
+  <body class="panel flex min-h-dvh flex-col text-[1.125rem] leading-normal">
+    {
+      showNav && user && (
+        <header class="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
+          <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 lg:px-8">
+            {back ? (
+              <a href={back.href} class="-ml-2 flex min-h-12 items-center gap-2 rounded-full px-2 pr-4 text-lg font-bold hover:bg-ember-50">
+                <Icon name="arrow-left" class="size-6" />
+                {back.label}
+              </a>
+            ) : (
+              <a href="/" class="flex min-h-12 min-w-0 items-center gap-2.5 rounded-lg" aria-label="Zwierzęcy Telefon Zaufania — strona główna">
+                <Image src={logoMark} alt="" width={36} height={41} densities={[1, 2]} class="h-10 w-auto shrink-0" />
+                <span class="text-[1.05rem] leading-[1.1] font-extrabold tracking-[-0.02em] sm:text-lg sm:leading-none sm:whitespace-nowrap lg:leading-[1.1] lg:whitespace-normal xl:leading-none xl:whitespace-nowrap">
+                  Zwierzęcy Telefon<br class="sm:hidden lg:inline xl:hidden" /> Zaufania
+                </span>
+              </a>
+            )}
+
+            <nav aria-label="Sekcje panelu" class="hidden lg:block">
+              <ul class="flex gap-1">
+                {tabs.map((tab) => (
+                  <li>
+                    <a
+                      href={tab.href}
+                      aria-current={isActive(tab.href) ? 'page' : undefined}
+                      class="flex min-h-12 items-center gap-2 rounded-full px-4 font-semibold text-muted hover:bg-ember-50 hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
+                    >
+                      <Icon name={tab.icon} class="size-5" />
+                      {tab.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <details class="relative">
+              <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-full px-3 font-semibold hover:bg-ember-50 [&::-webkit-details-marker]:hidden">
+                <span class="grid size-9 place-items-center rounded-full bg-ember-100 text-ember-900">
+                  <Icon name="user" class="size-5" />
+                </span>
+                <span class="hidden max-w-[9rem] truncate sm:inline">{user.displayName}</span>
+                <span class="sr-only sm:hidden">Konto: {user.displayName}</span>
+              </summary>
+              <div class="absolute right-0 mt-2 w-64 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line">
+                <p class="px-3 py-2 text-base text-muted">
+                  Zalogowano jako
+                  <span class="block truncate font-semibold text-ink">{user.email}</span>
+                  {user.role === 'admin' && <span class="mt-1 inline-block rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white">admin</span>}
+                </p>
+                <a href="/" class="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold hover:bg-ember-50">
+                  <Icon name="external" class="size-5" />
+                  Zobacz stronę
+                </a>
+                <form method="post" action="/api/panel/wyloguj">
+                  <button type="submit" class="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left font-semibold hover:bg-ember-50">
+                    <Icon name="log-out" class="size-5" />
+                    Wyloguj się
+                  </button>
+                </form>
+              </div>
+            </details>
+          </div>
+        </header>
+      )
+    }
+
+    <main
+      id="tresc"
+      class:list={[
+        'mx-auto w-full flex-1 px-4 lg:px-8',
+        bare ? 'flex max-w-md flex-col justify-center py-10' : 'max-w-6xl py-6 lg:py-10',
+        showNav && !hideBottomNav && 'pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-10',
+      ]}
+    >
+      <slot />
+    </main>
+
+    {
+      showNav && !hideBottomNav && (
+        <nav
+          aria-label="Sekcje panelu"
+          class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+        >
+          <ul class="mx-auto grid max-w-lg grid-cols-4">
+            {tabs.map((tab) => (
+              <li>
+                <a
+                  href={tab.href}
+                  aria-current={isActive(tab.href) ? 'page' : undefined}
+                  class="flex min-h-[4.25rem] flex-col items-center justify-center gap-1 text-[0.9rem] font-semibold text-muted aria-[current=page]:text-ember-800"
+                >
+                  <span class="grid h-8 w-14 place-items-center rounded-full [[aria-current=page]_&]:bg-ember-100">
+                    <Icon name={tab.icon} class="size-6" />
+                  </span>
+                  {tab.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </body>
+</html>

@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Icon from '../../components/Icon.astro';
+import logoMark from '../../assets/brand/logo-mark.png';
+import { authErrorMessage, GENERIC_ERROR, safeNext } from '../../lib/panel/auth-errors';
+
+const supabase = Astro.locals.supabase!;
+const next = safeNext(Astro.url.searchParams.get('next'));
+
+// Już zalogowana: od razu do panelu.
+if (Astro.locals.user) return Astro.redirect(next, 303);
+
+let error: string | null = null;
+let email = '';
+
+if (Astro.request.method === 'POST') {
+  try {
+    const form = await Astro.request.formData();
+    email = String(form.get('email') ?? '').trim();
+    const password = String(form.get('password') ?? '');
+    const formNext = safeNext(String(form.get('next') ?? ''));
+
+    if (!email || !password) {
+      error = 'Wpisz adres e-mail i hasło.';
+    } else {
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+      if (signInError) {
+        error = authErrorMessage(signInError);
+        // Nietypowe błędy do logów serwera (np. zła konfiguracja), zwykłe „złe hasło” pomijamy.
+        if (signInError.code !== 'invalid_credentials') console.error('[logowanie]', signInError.code, signInError.message);
+      } else {
+        return Astro.redirect(formNext, 303);
+      }
+    }
+  } catch {
+    error = GENERIC_ERROR;
+  }
+  if (error) Astro.response.status = 400;
+}
+
+const reason = Astro.url.searchParams.get('blad');
+const info = Astro.url.searchParams.has('wylogowano') ? 'Wylogowano. Do zobaczenia!' : null;
+if (!error && reason === 'brak-dostepu') {
+  error = 'To konto nie ma dostępu do panelu. Skontaktuj się z administratorem.';
+}
+if (!error && reason === 'link') {
+  error = 'Link z wiadomości wygasł albo był już użyty. Poproś o nowy.';
+}
+---
+
+<PanelLayout title="Logowanie" bare>
+  <div class="text-center">
+    <Image src={logoMark} alt="" width={64} height={74} densities={[1, 2]} class="mx-auto h-16 w-auto" loading="eager" />
+    <h1 class="mt-4 text-3xl">Panel wolontariusza</h1>
+    <p class="mt-1 text-muted">Zwierzęcy Telefon Zaufania</p>
+  </div>
+
+  <form method="post" class="mt-8 space-y-5 rounded-3xl bg-white p-5 ring-1 ring-line sm:p-7" novalidate>
+    <input type="hidden" name="next" value={next} />
+
+    {
+      error && (
+        <p role="alert" class="flex gap-3 rounded-2xl bg-red-50 p-4 font-semibold text-red-900 ring-1 ring-red-200">
+          <Icon name="alert" class="mt-0.5 size-6 shrink-0" />
+          <span>{error}</span>
+        </p>
+      )
+    }
+    {
+      info && !error && (
+        <p role="status" class="flex gap-3 rounded-2xl bg-emerald-50 p-4 font-semibold text-emerald-900 ring-1 ring-emerald-200">
+          <Icon name="check" class="mt-0.5 size-6 shrink-0" />
+          <span>{info}</span>
+        </p>
+      )
+    }
+
+    <div>
+      <label for="email" class="field-label">Adres e-mail</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        required
+        value={email}
+        class="field"
+      />
+    </div>
+
+    <div>
+      <label for="password" class="field-label">Hasło</label>
+      <div class="relative">
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          class="field pr-[7.5rem]"
+        />
+        <button
+          type="button"
+          data-toggle-password
+          class="absolute inset-y-1 right-1 hidden min-w-[6.5rem] items-center justify-center gap-1.5 rounded-lg px-3 text-base font-semibold text-ember-800 hover:bg-ember-50"
+          aria-controls="password"
+          aria-pressed="false"
+        >
+          <Icon name="eye" class="size-5" />
+          <span data-label>Pokaż</span>
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary w-full !min-h-14 text-lg">Zaloguj się</button>
+  </form>
+
+  <p class="mt-6 text-center">
+    <a href="/panel/reset" class="link inline-flex min-h-12 items-center">Zapomniałem hasła</a>
+  </p>
+</PanelLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-toggle-password]');
+  const input = document.querySelector<HTMLInputElement>('#password');
+  const label = button?.querySelector<HTMLElement>('[data-label]');
+  if (button && input) {
+    button.classList.remove('hidden');
+    button.classList.add('inline-flex');
+    button.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(show));
+      if (label) label.textContent = show ? 'Ukryj' : 'Pokaż';
+      input.focus();
+    });
+  }
+</script>

@@ -1,0 +1,57 @@
+---
+/**
+ * Ustawienie nowego hasła po kliknięciu linku z maila (reset albo zaproszenie).
+ * Wymaga zalogowania (link z maila loguje). NIEAKTYWNE, dopóki AUTH_EMAILS_ENABLED=false.
+ */
+import { AUTH_EMAILS_ENABLED } from 'astro:env/server';
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { authErrorMessage, GENERIC_ERROR } from '../../lib/panel/auth-errors';
+
+if (!AUTH_EMAILS_ENABLED) {
+  return new Response(null, { status: 404 });
+}
+
+let error: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  try {
+    const form = await Astro.request.formData();
+    const password = String(form.get('password') ?? '');
+    const repeat = String(form.get('repeat') ?? '');
+    if (password.length < 8) error = 'Hasło musi mieć co najmniej 8 znaków.';
+    else if (password !== repeat) error = 'Hasła się różnią. Wpisz to samo hasło w obu polach.';
+    else {
+      const { error: updateError } = await Astro.locals.supabase!.auth.updateUser({ password });
+      if (updateError) error = authErrorMessage(updateError);
+      else return Astro.redirect('/panel?haslo=zmienione', 303);
+    }
+  } catch {
+    error = GENERIC_ERROR;
+  }
+}
+---
+
+<PanelLayout title="Nowe hasło" bare>
+  <h1 class="text-3xl">Ustaw nowe hasło</h1>
+  <form method="post" class="mt-6 space-y-5 rounded-3xl bg-white p-5 ring-1 ring-line sm:p-7">
+    <p class="text-muted">Co najmniej 8 znaków. Najłatwiej zapamiętać kilka słów, np. „zielony kot na dachu”.</p>
+    {
+      error && (
+        <p role="alert" class="flex gap-3 rounded-2xl bg-red-50 p-4 font-semibold text-red-900 ring-1 ring-red-200">
+          <Icon name="alert" class="mt-0.5 size-6 shrink-0" />
+          {error}
+        </p>
+      )
+    }
+    <div>
+      <label for="password" class="field-label">Nowe hasło</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required class="field" />
+    </div>
+    <div>
+      <label for="repeat" class="field-label">Powtórz nowe hasło</label>
+      <input id="repeat" name="repeat" type="password" autocomplete="new-password" minlength="8" required class="field" />
+    </div>
+    <button type="submit" class="btn-primary w-full !min-h-14 text-lg">Zapisz hasło</button>
+  </form>
+</PanelLayout>

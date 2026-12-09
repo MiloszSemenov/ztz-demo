@@ -66,3 +66,11 @@
 @utility link {
   @apply font-semibold text-ember-800 underline underline-offset-4 hover:text-ember-900;
 }
+
+/* ── Panel: duże pola formularza (min. 18 px, wysokość 56 px) ── */
+@utility field {
+  @apply block min-h-14 w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-[1.125rem] text-ink placeholder:text-muted/70 focus:border-ember-700 focus:outline-none;
+}
+@utility field-label {
+  @apply mb-2 block text-[1.05rem] font-bold;
+}
