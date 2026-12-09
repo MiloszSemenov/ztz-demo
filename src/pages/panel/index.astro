@@ -1,0 +1,41 @@
+---
+/** Ekran główny panelu: lista kotów (w tym archiwum). */
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Icon from '../../components/Icon.astro';
+import CatList, { type ListCat } from '../../components/panel/CatList';
+import { storagePublicBase } from '../../lib/supabase/config';
+import { publicUrl, variantsOf } from '../../lib/photos';
+import type { CatRow } from '../../lib/panel/cat-model';
+
+const { supabase, user } = Astro.locals;
+
+const { data, error } = await supabase!
+  .from('cats')
+  .select('id, slug, name, sex, status, archived_at, intake_date, updated_at, birth_date, birth_date_approx, cat_photos(storage_path, position)')
+  .order('name')
+  .order('position', { referencedTable: 'cat_photos' });
+
+const base = storagePublicBase();
+type Row = Pick<CatRow, 'id' | 'slug' | 'name' | 'sex' | 'status' | 'archived_at' | 'intake_date' | 'updated_at' | 'birth_date' | 'birth_date_approx'> & {
+  cat_photos: { storage_path: string; position: number }[];
+};
+const cats: ListCat[] = ((data ?? []) as Row[]).map(({ cat_photos, ...cat }) => ({
+  ...cat,
+  thumb: cat_photos[0] ? publicUrl(base, variantsOf(cat_photos[0].storage_path).sm) : null,
+}));
+
+const archivedId = Astro.url.searchParams.get('zarchiwizowano');
+---
+
+<PanelLayout title="Koty">
+  {
+    error ? (
+      <p role="alert" class="flex gap-3 rounded-3xl bg-red-50 p-5 font-semibold text-red-900 ring-1 ring-red-200">
+        <Icon name="alert" class="mt-0.5 size-6 shrink-0" />
+        Nie udało się wczytać listy kotów. Sprawdź internet i odśwież stronę.
+      </p>
+    ) : (
+      <CatList client:load cats={cats} isAdmin={user!.role === 'admin'} archivedId={archivedId} />
+    )
+  }
+</PanelLayout>

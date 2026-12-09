@@ -1,0 +1,42 @@
+---
+/** Edycja kota. */
+import { z } from 'astro/zod';
+import PanelLayout from '../../../layouts/PanelLayout.astro';
+import CatForm from '../../../components/panel/CatForm';
+import Icon from '../../../components/Icon.astro';
+import { formFromRow, type CatRow } from '../../../lib/panel/cat-model';
+import { storagePublicBase } from '../../../lib/supabase/config';
+
+const id = z.uuid().safeParse(Astro.params.id);
+let row: CatRow | null = null;
+if (id.success) {
+  const { data } = await Astro.locals.supabase!
+    .from('cats')
+    .select('*, cat_photos(id, storage_path, width, height, position)')
+    .eq('id', id.data)
+    .maybeSingle();
+  row = data as CatRow | null;
+}
+if (!row) Astro.response.status = 404;
+---
+
+<PanelLayout title={row?.name ?? 'Nie znaleziono'} hideBottomNav={Boolean(row)} back={{ href: '/panel', label: 'Koty' }}>
+  {
+    row ? (
+      <>
+        {row.archived_at && (
+          <p class="mb-5 flex items-center gap-3 rounded-2xl bg-stone-100 p-4 font-semibold ring-1 ring-stone-300">
+            <Icon name="archive" class="size-6 shrink-0" />
+            Ten kot jest w archiwum i nie widać go na stronie. Przywrócisz go na liście kotów, w zakładce „Archiwum”.
+          </p>
+        )}
+        <CatForm client:load initial={formFromRow(row)} isNew={false} slug={row.slug} publicBase={storagePublicBase()} />
+      </>
+    ) : (
+      <div class="rounded-3xl bg-white p-8 text-center ring-1 ring-line">
+        <p class="text-xl font-bold">Nie znaleziono tego kota.</p>
+        <a href="/panel" class="btn-primary mt-5">Wróć do listy</a>
+      </div>
+    )
+  }
+</PanelLayout>

@@ -1,0 +1,13 @@
+---
+/** Dodawanie kota. Identyfikator nadaje serwer od razu, żeby zdjęcia miały gdzie trafić. */
+import PanelLayout from '../../../layouts/PanelLayout.astro';
+import CatForm from '../../../components/panel/CatForm';
+import { emptyForm } from '../../../lib/panel/cat-model';
+import { storagePublicBase } from '../../../lib/supabase/config';
+
+const initial = emptyForm(crypto.randomUUID());
+---
+
+<PanelLayout title="Nowy kot" hideBottomNav back={{ href: '/panel', label: 'Koty' }}>
+  <CatForm client:load initial={initial} isNew slug={null} publicBase={storagePublicBase()} />
+</PanelLayout>
