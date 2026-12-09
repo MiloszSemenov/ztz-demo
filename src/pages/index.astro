@@ -33,11 +33,11 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
 
 <BaseLayout title={site.name} description={`${site.tagline} Zobacz koty do adopcji i dowiedz się, jak możesz pomóc.`}>
   <!-- HERO -->
-  <section class="container-page grid items-center gap-6 pt-8 pb-12 sm:pt-10 md:grid-cols-2 md:gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-14 lg:pb-16">
+  <section class="container-page hero">
     <div>
-      <h1 class="text-[2.5rem] leading-[1.02] sm:text-6xl md:text-5xl lg:text-6xl">Każdy kot zasługuje na dom</h1>
-      <p class="mt-4 max-w-lg text-lg leading-snug text-muted sm:text-xl">{site.tagline}</p>
-      <div class="mt-6 grid grid-cols-2 gap-3 sm:flex md:grid lg:flex">
+      <h1 class="hero-title">Każdy kot zasługuje <span class="text-ember-700">na dom</span></h1>
+      <p class="hero-lead">{site.tagline}</p>
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:flex md:grid lg:flex">
         <a href="/koty" class="btn-primary !px-3 sm:!px-6">
           Koty do adopcji
           <Icon name="arrow-right" class="hidden sm:block" />
@@ -46,56 +46,64 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
       </div>
     </div>
 
+    {/* Stos zdjęć kota z hero: z przodu pierwsze zdjęcie, za nim kolejne; brakujące zdjęcia zastępuje pusta morelowa kartka */}
     {
       hero && (
-        <a href={`/koty/${hero.slug}`} class="group relative block">
-          <div class="aspect-[16/10] overflow-hidden rounded-[2rem] bg-ember-50 shadow-xl ring-1 ring-line/60 sm:aspect-[16/9] md:aspect-[4/5] lg:aspect-[5/4]">
-            <CatImage
-              photo={hero.photos[0]}
-              name={hero.name}
-              priority
-              sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
-              class="size-full transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
-            />
-          </div>
-          <p class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold shadow-md">
-            {hero.name} szuka domu
-            <Icon name="arrow-right" class="size-4" />
+        <a href={`/koty/${hero.slug}`} class="hero-stack">
+          {[2, 1, 0].map((n) => (
+            <div class:list={['hero-card', `hero-card-${n}`, { 'hero-card-blank': !hero.photos[n] }]} aria-hidden={n === 0 ? undefined : 'true'}>
+              <div class="hero-card-photo">
+                {hero.photos[n] && (
+                  <CatImage photo={hero.photos[n]} name={hero.name} priority={n === 0} sizes="(min-width: 768px) 36vw, 55vw" class="size-full" />
+                )}
+              </div>
+            </div>
+          ))}
+          <p class="hero-tag">
+            <strong>{hero.name}</strong>
+            <span>
+              szuka domu
+              <Icon name="arrow-right" class="size-4" />
+            </span>
           </p>
         </a>
       )
     }
   </section>
 
-  <!-- KOTY -->
-  <section class="bg-white py-12 lg:py-20" aria-labelledby="koty-heading">
-    <div class="container-page">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="koty-heading" class="text-[1.75rem] sm:text-4xl">Czekają na dom</h2>
-        <a href="/koty" class="link">Wszystkie koty ({waitingCount})</a>
-      </div>
+  <!-- KOTY: gdy poza kotem z hero nie ma innych kotów ze zdjęciem, sekcji nie pokazujemy -->
+  {
+    (featured.length > 0 || !hero) && (
+      <section class="bg-white py-12 lg:py-20" aria-labelledby="koty-heading">
+        <div class="container-page">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="koty-heading" class="text-[1.75rem] sm:text-4xl">Czekają na dom</h2>
+            <a href="/koty" class="link">Wszystkie koty ({waitingCount})</a>
+          </div>
 
-      {/* Telefon/tablet: poziomy karuzel ze scroll-snap; desktop: jeden rząd */}
-      {
-        featured.length > 0 ? (
-          <ul
-            class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
-            aria-label="Wybrane koty do adopcji"
-          >
-            {featured.map((cat) => (
-              <li class="w-[78%] max-w-[22rem] shrink-0 snap-start sm:w-[45%] lg:w-auto lg:max-w-none">
-                <CatCard cat={cat} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="mt-6 max-w-xl text-lg text-muted">
-            Wkrótce pokażemy tu koty, które szukają domu. Zajrzyj na listę wszystkich kotów albo zadzwoń do nas.
-          </p>
-        )
-      }
-    </div>
-  </section>
+          {/* Telefon/tablet: poziomy karuzel ze scroll-snap; desktop: jeden rząd */}
+          {
+            featured.length > 0 ? (
+              <ul
+                class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
+                aria-label="Wybrane koty do adopcji"
+              >
+                {featured.map((cat) => (
+                  <li class="w-[85%] max-w-[22rem] shrink-0 snap-start sm:w-[45%] lg:w-auto lg:max-w-none">
+                    <CatCard cat={cat} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-6 max-w-xl text-lg text-muted">
+                Wkrótce pokażemy tu koty, które szukają domu. Zajrzyj na listę wszystkich kotów albo zadzwoń do nas.
+              </p>
+            )
+          }
+        </div>
+      </section>
+    )
+  }
 
   <!-- JAK POMÓC -->
   <section id="jak-pomoc" class="container-page scroll-mt-4 py-12 lg:py-20" aria-labelledby="pomoc-heading">
@@ -132,19 +140,23 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
         </p>
       </article>
 
-      <ul class="grid gap-4">
+      <ul class="grid gap-2.5">
         {
           ways.map((way) => (
-            <li class="relative flex gap-4 rounded-[1.5rem] bg-white p-5 ring-1 ring-line has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ember-700">
+            <li class="group relative flex items-center gap-4 rounded-2xl bg-white px-5 py-4.5 transition-colors hover:bg-ember-100 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ember-700 motion-reduce:transition-none">
               <Icon name={way.icon} class="size-8 shrink-0 text-ember-700" strokeWidth={1.8} />
-              <div>
+              <div class="min-w-0 flex-1">
                 <h3 class="text-xl leading-tight whitespace-nowrap">
-                  <a href={way.href} class="after:absolute after:inset-0 hover:text-ember-800 focus-visible:outline-none">
+                  <a href={way.href} class="after:absolute after:inset-0 focus-visible:outline-none">
                     {way.title}
                   </a>
                 </h3>
                 <p class="mt-1 leading-snug text-muted">{way.text}</p>
               </div>
+              <Icon
+                name="arrow-right"
+                class="size-5 shrink-0 text-ember-700 transition-transform duration-300 group-hover:translate-x-[3px] motion-reduce:transition-none"
+              />
             </li>
           ))
         }
@@ -166,3 +178,127 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* HERO: nagłówek i stos zdjęć kota, delikatnie unoszący się */
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: 2rem 3.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 0.6rem + 5.2vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .hero-lead {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+  /* Telefon: najpierw zdjęcia kota, potem nagłówek i przyciski */
+  .hero-stack {
+    position: relative;
+    display: block;
+    order: -1;
+    aspect-ratio: 5 / 4;
+  }
+  .hero-card {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 54%;
+    aspect-ratio: 4 / 5;
+    padding: 0.5rem;
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 18px 40px -24px rgb(31 26 23 / 0.5);
+    rotate: var(--r);
+    animation: hero-bob 6.5s ease-in-out infinite alternate both;
+    animation-delay: var(--delay);
+    transition: rotate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-card-photo {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--color-ember-50);
+  }
+  .hero-card-blank .hero-card-photo {
+    background: var(--color-ember-200);
+  }
+  .hero-card-0 { --x: 6%; --y: 9%; --r: -2.4deg; --delay: 0s; }
+  .hero-card-1 { --x: 40%; --y: 2%; --r: 6deg; --delay: -2.2s; }
+  .hero-card-2 { --x: 24%; --y: 5%; --r: -7.2deg; --delay: -4.4s; }
+  .hero-stack:hover .hero-card-0 {
+    rotate: 0deg;
+  }
+  @keyframes hero-bob {
+    from { translate: 0 0; }
+    to { translate: 0 -6px; }
+  }
+  .hero-tag {
+    position: absolute;
+    right: 0;
+    bottom: 2%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.75rem 1.1rem;
+    background: #fff;
+    border-radius: 1rem;
+    line-height: 1.15;
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 12px 28px -18px rgb(31 26 23 / 0.5);
+    rotate: -2deg;
+  }
+  .hero-tag strong {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero-tag span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-ember-800);
+  }
+  .hero-stack:hover .hero-tag span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 640px) {
+    .hero-lead { font-size: 1.25rem; }
+  }
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding-block: 3rem 4.5rem;
+    }
+    .hero-stack { order: 0; aspect-ratio: 1 / 1; }
+    .hero-card { width: 72%; }
+    .hero-card-0 { --x: 3%; --y: 6%; }
+    .hero-card-1 { --x: 24%; --y: 1%; }
+    .hero-card-2 { --x: 13%; --y: 3%; }
+  }
+  @media (min-width: 1024px) {
+    .hero { gap: 4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>

@@ -179,15 +179,15 @@ export async function getCatBySlug(slug: string): Promise<Cat | undefined> {
 
 /**
  * Strona główna: kot do hero (wyróżniony albo pierwszy ze zdjęciem)
- * oraz `count` kolejnych kotów do adopcji ze zdjęciem, bez powtórzenia kota z hero
- * (chyba że poza nim nie ma żadnego: wtedy lepiej powtórzyć niż pokazać pustą sekcję).
+ * oraz `count` kolejnych kotów do adopcji ze zdjęciem, nigdy z powtórzonym kotem z hero
+ * (gdy poza nim nie ma żadnego, `featured` jest puste i strona nie pokazuje sekcji „Czekają na dom”).
  */
 export async function getHomeCats(count = 3): Promise<{ hero?: Cat; featured: Cat[]; waitingCount: number }> {
   const all = await getCats();
   const available = all.filter((cat) => cat.status === 'do_adopcji' && hasPhoto(cat));
   const hero = available.find((cat) => cat.featured) ?? available[0];
   const others = available.filter((cat) => cat !== hero);
-  const featured = (others.length > 0 ? others : available).slice(0, count);
+  const featured = others.slice(0, count);
   const waitingCount = all.filter((cat) => cat.status !== 'adoptowany').length;
   return { hero, featured, waitingCount };
 }
