@@ -4,11 +4,10 @@ import CatCard from '../components/CatCard.astro';
 import CatImage from '../components/CatImage.astro';
 import CopyValue from '../components/CopyValue.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
-import { getCats, getHomeCats } from '../lib/cats';
+import { getHomeCats } from '../lib/cats';
 import { site } from '../config/site';
 
-const { hero, featured } = await getHomeCats(3);
-const waitingCount = (await getCats({ status: ['do-adopcji', 'zarezerwowany'] })).length;
+const { hero, featured, waitingCount } = await getHomeCats(3);
 
 const ways: { title: string; text: string; href: string; icon: IconName }[] = [
   {
@@ -56,7 +55,6 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
               name={hero.name}
               priority
               sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
-              widths={[400, 640, 846]}
               class="size-full transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
             />
           </div>
@@ -77,19 +75,25 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
         <a href="/koty" class="link">Wszystkie koty ({waitingCount})</a>
       </div>
 
-      <!-- Telefon/tablet: poziomy karuzel ze scroll-snap; desktop: jeden rząd -->
-      <ul
-        class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
-        aria-label="Wybrane koty do adopcji"
-      >
-        {
-          featured.map((cat) => (
-            <li class="w-[78%] max-w-[22rem] shrink-0 snap-start sm:w-[45%] lg:w-auto lg:max-w-none">
-              <CatCard cat={cat} />
-            </li>
-          ))
-        }
-      </ul>
+      {/* Telefon/tablet: poziomy karuzel ze scroll-snap; desktop: jeden rząd */}
+      {
+        featured.length > 0 ? (
+          <ul
+            class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
+            aria-label="Wybrane koty do adopcji"
+          >
+            {featured.map((cat) => (
+              <li class="w-[78%] max-w-[22rem] shrink-0 snap-start sm:w-[45%] lg:w-auto lg:max-w-none">
+                <CatCard cat={cat} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-6 max-w-xl text-lg text-muted">
+            Wkrótce pokażemy tu koty, które szukają domu. Zajrzyj na listę wszystkich kotów albo zadzwoń do nas.
+          </p>
+        )
+      }
     </div>
   </section>
 

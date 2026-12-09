@@ -1,6 +1,6 @@
 ---
 import type { Cat } from '../lib/types';
-import { formatAge, g, isLongWaiting, sexLabel, statusLabel } from '../lib/format';
+import { g, isLongWaiting, sexAndAge, statusLabel } from '../lib/format';
 import CatImage from './CatImage.astro';
 import Icon, { type IconName } from './Icon.astro';
 
@@ -22,14 +22,14 @@ const Heading = headingLevel;
 const href = `/koty/${cat.slug}`;
 const longWaiting = isLongWaiting(cat);
 
-/** Fakty ważne dla adoptujących — tylko te potwierdzone. */
+/** Fakty ważne dla adoptujących: tylko te potwierdzone („tak”). */
 const facts: { icon: IconName; label: string }[] = [];
-if (cat.health.neutered) facts.push({ icon: 'shield', label: g(cat, 'wykastrowany', 'wykastrowana') });
-if (cat.health.vaccinated) facts.push({ icon: 'syringe', label: g(cat, 'zaszczepiony', 'zaszczepiona') });
-if (cat.health.microchipped) facts.push({ icon: 'chip', label: g(cat, 'zaczipowany', 'zaczipowana') });
-if (cat.character.goodWith.children === 'tak') facts.push({ icon: 'baby', label: 'lubi dzieci' });
-if (cat.character.goodWith.dogs === 'tak') facts.push({ icon: 'dog', label: 'z psami OK' });
-if (cat.character.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z kotami OK' });
+if (cat.health.neutered) facts.push({ icon: 'shield', label: g(cat.sex, 'wykastrowany', 'wykastrowana') });
+if (cat.health.vaccinated) facts.push({ icon: 'syringe', label: g(cat.sex, 'zaszczepiony', 'zaszczepiona') });
+if (cat.health.chipped) facts.push({ icon: 'chip', label: g(cat.sex, 'zaczipowany', 'zaczipowana') });
+if (cat.goodWith.kids === 'tak') facts.push({ icon: 'baby', label: 'lubi dzieci' });
+if (cat.goodWith.dogs === 'tak') facts.push({ icon: 'dog', label: 'z psami OK' });
+if (cat.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z kotami OK' });
 ---
 
 <article
@@ -41,20 +41,19 @@ if (cat.character.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z k
       name={cat.name}
       priority={priority}
       sizes={sizes}
-      widths={[320, 480, 640, 800]}
       class="size-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
     />
     <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
       {
         cat.status === 'zarezerwowany' && (
-          <span class="rounded-full bg-white px-3 py-1 text-sm font-bold text-ink shadow-sm">{statusLabel(cat)}</span>
+          <span class="rounded-full bg-white px-3 py-1 text-sm font-bold text-ink shadow-sm">{statusLabel(cat.status, cat.sex)}</span>
         )
       }
       {
         cat.status === 'adoptowany' && (
           <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-sm font-bold text-white shadow-sm">
             <Icon name="heart" class="size-4" />
-            {statusLabel(cat)}
+            {statusLabel(cat.status, cat.sex)}
           </span>
         )
       }
@@ -73,7 +72,7 @@ if (cat.character.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z k
     <Heading class="text-2xl leading-tight sm:text-[1.65rem]">
       <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">{cat.name}</a>
     </Heading>
-    <p class="mt-1 font-semibold text-muted">{sexLabel(cat)} · {formatAge(cat.age)}</p>
+    <p class="mt-1 font-semibold text-muted">{sexAndAge(cat)}</p>
     <p class="mt-3 mb-4 line-clamp-2 min-h-[3em] leading-normal text-muted">{cat.shortDescription}</p>
 
     <ul

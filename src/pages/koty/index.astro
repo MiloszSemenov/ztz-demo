@@ -32,10 +32,10 @@ const waiting = cats.filter((cat) => cat.status !== 'adoptowany').length;
           <li
             data-cat
             data-sex={cat.sex}
-            data-age={ageGroup(cat.age)}
-            data-children={cat.character.goodWith.children}
-            data-dogs={cat.character.goodWith.dogs}
-            data-cats={cat.character.goodWith.cats}
+            data-age={ageGroup(cat) ?? ''}
+            data-children={cat.goodWith.kids}
+            data-dogs={cat.goodWith.dogs}
+            data-cats={cat.goodWith.cats}
             data-status={cat.status}
             hidden={cat.status === 'adoptowany'}
           >
@@ -44,6 +44,14 @@ const waiting = cats.filter((cat) => cat.status !== 'adoptowany').length;
         ))
       }
     </ul>
+
+    {
+      cats.length === 0 && (
+        <p class="mt-5 rounded-2xl bg-white p-8 text-center text-lg text-muted ring-1 ring-line">
+          Wkrótce pokażemy tu koty, które szukają domu.
+        </p>
+      )
+    }
 
     <div data-empty hidden class="mt-5 rounded-2xl bg-white p-8 text-center ring-1 ring-line">
       <p class="text-2xl font-extrabold">Brak kotów dla wybranych filtrów</p>

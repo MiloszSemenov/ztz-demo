@@ -1,20 +1,21 @@
 ---
 /**
- * Zdjęcie kota przez astro:assets (WebP, wymiary, lazy loading).
- * Obsługuje lokalne importy i URL-e z CDN (etap 2: Sanity).
- * Brak zdjęcia → placeholder z sylwetką kota.
+ * Zdjęcie kota prosto z Supabase Storage: zwykły <img> z dwiema wersjami
+ * (miniatura do 800 px i duże do 1600 px), bez optymalizacji Vercela.
+ * width/height z bazy rezerwują miejsce, więc układ nie skacze.
+ * Brak zdjęcia → sylwetka „Zdjęcie wkrótce”.
  */
-import { Image } from 'astro:assets';
 import type { CatPhoto } from '../lib/types';
 import CatSilhouette from './CatSilhouette.astro';
 
 interface Props {
   photo?: CatPhoto;
-  /** Imię kota — do opisu placeholdera. */
+  /** Imię kota: do opisu sylwetki. */
   name: string;
+  /** Opis zdjęcia; domyślnie imię kota. */
+  alt?: string;
   class?: string;
   sizes?: string;
-  widths?: number[];
   /** true = obraz LCP (bez lazy, fetchpriority high). */
   priority?: boolean;
 }
@@ -22,46 +23,34 @@ interface Props {
 const {
   photo,
   name,
+  alt,
   class: className = '',
   sizes = '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw',
-  widths = [360, 540, 720, 1080],
   priority = false,
 } = Astro.props;
 
-const loading = priority ? 'eager' : 'lazy';
-const fetchpriority = priority ? 'high' : 'auto';
+// Gdy oryginał był mały, miniatura i duże zdjęcie mają ten sam rozmiar: wystarczy jedno.
+const srcset = photo
+  ? photo.widthSm < photo.width
+    ? `${photo.srcSm} ${photo.widthSm}w, ${photo.src} ${photo.width}w`
+    : `${photo.src} ${photo.width}w`
+  : undefined;
 ---
 
 {
   photo ? (
-    typeof photo.src === 'string' ? (
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width ?? 1200}
-        height={photo.height ?? 900}
-        widths={widths}
-        sizes={sizes}
-        format="webp"
-        loading={loading}
-        fetchpriority={fetchpriority}
-        class:list={['object-cover', className]}
-        style={photo.focus ? `object-position: ${photo.focus}` : undefined}
-      />
-    ) : (
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        widths={widths.filter((w) => typeof photo.src !== 'string' && w <= photo.src.width)}
-        sizes={sizes}
-        format="webp"
-        quality={80}
-        loading={loading}
-        fetchpriority={fetchpriority}
-        class:list={['object-cover', className]}
-        style={photo.focus ? `object-position: ${photo.focus}` : undefined}
-      />
-    )
+    <img
+      src={photo.src}
+      srcset={srcset}
+      sizes={sizes}
+      width={photo.width}
+      height={photo.height}
+      alt={alt ?? photo.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding={priority ? 'sync' : 'async'}
+      class:list={['object-cover', className]}
+    />
   ) : (
     <CatSilhouette class={className} name={name} />
   )
