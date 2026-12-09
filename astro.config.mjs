@@ -1,7 +1,9 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
+import preact from '@astrojs/preact';
 
 // Adres produkcyjny: SITE_URL albo domena nadana przez Vercel.
 const site =
@@ -13,19 +15,35 @@ const site =
 // https://astro.build/config
 export default defineConfig({
   site,
-  output: 'static',
+  // Strony renderowane na żądanie (dane z Supabase), z krótkim cache na CDN Vercela.
+  output: 'server',
+  adapter: vercel({
+    // Optymalizacja Vercela tylko dla lokalnych grafik (logo, obraz OG).
+    // Zdjęcia kotów są zmniejszane w przeglądarce przed wysłaniem i serwowane wprost z Supabase.
+    imageService: true,
+  }),
   trailingSlash: 'never',
-  build: { format: 'file' },
-  image: {
-    // Etap 2: zdjęcia z Sanity CDN
-    domains: ['cdn.sanity.io'],
-  },
   integrations: [
+    preact(),
     sitemap({
-      filter: (page) => !page.includes('/polityka-prywatnosci'),
+      filter: (page) => !page.includes('/polityka-prywatnosci') && !page.includes('/panel'),
       i18n: { defaultLocale: 'pl', locales: { pl: 'pl-PL' } },
     }),
   ],
+  env: {
+    // Wszystkie zmienne są serwerowe i sekretne: nie trafiają do kodu w przeglądarce.
+    // Opcjonalne, żeby strona publiczna budowała się także bez skonfigurowanego Supabase.
+    schema: {
+      SUPABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      SUPABASE_PUBLISHABLE_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      SUPABASE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Reset hasła i zaproszenia mailem: włączyć dopiero po podpięciu SMTP (README).
+      AUTH_EMAILS_ENABLED: envField.boolean({ context: 'server', access: 'secret', default: false }),
+      // Adres administratora pokazywany na ekranie „Zapomniałem hasła”.
+      ADMIN_CONTACT_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
