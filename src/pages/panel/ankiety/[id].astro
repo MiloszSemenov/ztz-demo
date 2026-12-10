@@ -1,0 +1,194 @@
+---
+/**
+ * Otwarta ankieta: kontakt i decyzja (wyspa SurveyActions), pod spodem wszystkie odpowiedzi według kroków formularza.
+ * Komputer: odpowiedzi po lewej, akcje przyklejone po prawej.
+ */
+import { z } from 'astro/zod';
+import PanelLayout from '../../../layouts/PanelLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import SurveyActions, { type ActionCat } from '../../../components/panel/SurveyActions';
+import type { Sex, Status } from '../../../lib/cat-common';
+import { formatDateTime, type SurveyStatus } from '../../../lib/panel/survey-model';
+import { publicUrl, variantsOf } from '../../../lib/photos';
+import { storagePublicBase } from '../../../lib/supabase/config';
+import { answerLabel, COMMENT_KEY, moreKey, NO, STEPS, YES, type Answers } from '../../../lib/survey/questions';
+
+interface CatJoin {
+  id: string;
+  name: string;
+  sex: Sex;
+  status: Status;
+  archived_at: string | null;
+  cat_photos: { storage_path: string; position: number }[];
+}
+
+interface Row {
+  id: string;
+  created_at: string;
+  full_name: string;
+  phone: string;
+  email: string | null;
+  address: string;
+  age: number;
+  answers: Answers;
+  status: SurveyStatus;
+  decided_at: string | null;
+  decided_by_name: string | null;
+  cat_name: string | null;
+  cats: CatJoin | null;
+}
+
+const supabase = Astro.locals.supabase!;
+const user = Astro.locals.user!;
+const base = storagePublicBase();
+const thumbOf = (photos: CatJoin['cat_photos']) => {
+  const photo = [...photos].sort((a, b) => a.position - b.position)[0];
+  return photo ? publicUrl(base, variantsOf(photo.storage_path).sm) : null;
+};
+const toActionCat = (c: CatJoin): ActionCat => ({ id: c.id, name: c.name, sex: c.sex, status: c.status, thumb: thumbOf(c.cat_photos ?? []) });
+
+const id = z.uuid().safeParse(Astro.params.id);
+let row: Row | null = null;
+if (id.success) {
+  const { data } = await supabase
+    .from('adoption_surveys')
+    .select('*, cats(id, name, sex, status, archived_at, cat_photos(storage_path, position))')
+    .eq('id', id.data)
+    .maybeSingle();
+  row = data as Row | null;
+}
+if (!row) Astro.response.status = 404;
+
+const cat = row?.cats && !row.cats.archived_at ? toActionCat(row.cats) : null;
+
+// Koty do przypisania: tylko gdy w ankiecie nie ma kota.
+let catOptions: ActionCat[] = [];
+if (row && !cat) {
+  const { data } = await supabase
+    .from('cats')
+    .select('id, name, sex, status, archived_at, cat_photos(storage_path, position)')
+    .is('archived_at', null)
+    .in('status', ['do_adopcji', 'zarezerwowany'])
+    .order('name');
+  catOptions = ((data ?? []) as CatJoin[]).map(toActionCat);
+}
+
+const answers = row?.answers ?? {};
+/** Znacznik przy odpowiedzi Tak/Nie, jak w wierszach zdrowia na stronie kota. */
+const mark = (value: string | undefined) => (value === YES ? 'yes' : value === NO ? 'no' : null);
+---
+
+<PanelLayout title={row ? `Ankieta: ${row.full_name}` : 'Nie znaleziono'} back={{ href: '/panel/ankiety', label: 'Ankiety' }}>
+  {
+    row ? (
+      <div class="grid gap-x-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <header class="lg:col-span-2">
+          <h1 class="text-3xl break-words lg:text-4xl">{row.full_name}</h1>
+          <p class="mt-1 text-muted">
+            Wysłana {formatDateTime(row.created_at)} ·{' '}
+            {row.cat_name ? (
+              <>
+                ankieta o kocie <strong class="text-ink">{row.cat_name}</strong>
+              </>
+            ) : (
+              'kot jeszcze niewybrany'
+            )}
+          </p>
+        </header>
+
+        <div class="mt-5 lg:sticky lg:top-24 lg:order-2 lg:self-start">
+          <SurveyActions
+            client:load
+            survey={{
+              id: row.id,
+              fullName: row.full_name,
+              phone: row.phone,
+              email: row.email,
+              status: row.status,
+              decidedAt: row.decided_at,
+              decidedByName: row.decided_by_name,
+            }}
+            cat={cat}
+            catOptions={catOptions}
+            isAdmin={user.role === 'admin'}
+          />
+        </div>
+
+        <div class="mt-8 lg:order-1 lg:mt-5">
+          <section aria-labelledby="krok-dane">
+            <h2 id="krok-dane" class="text-xl">Dane kontaktowe</h2>
+            <dl class="mt-2 grid gap-x-6 sm:grid-cols-2">
+              <div class="border-b border-line py-3">
+                <dt class="text-base text-muted">Adres</dt>
+                <dd class="font-bold whitespace-pre-line">{row.address}</dd>
+              </div>
+              <div class="border-b border-line py-3">
+                <dt class="text-base text-muted">Wiek</dt>
+                <dd class="font-bold">{row.age}</dd>
+              </div>
+            </dl>
+          </section>
+
+          {
+            STEPS.map((step, i) => {
+              const answered = step.questions.filter((q) => answers[q.id]);
+              if (answered.length === 0) return null;
+              return (
+                <section class="mt-8" aria-labelledby={`krok-${i}`}>
+                  <h2 id={`krok-${i}`} class="text-xl">
+                    {step.title}
+                  </h2>
+                  <dl class="mt-2">
+                    {answered.map((question) => {
+                      const m = mark(answers[question.id]);
+                      const more = answers[moreKey(question.id)];
+                      return (
+                        <div class="border-b border-line py-3">
+                          <dt class="text-base text-muted">{question.label}</dt>
+                          <dd class="mt-0.5 flex items-start gap-2 font-bold">
+                            {m && (
+                              <span
+                                class:list={[
+                                  'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full',
+                                  m === 'yes' ? 'bg-[#e6eed3] text-[#3f6212]' : 'bg-line text-muted',
+                                ]}
+                                aria-hidden="true"
+                              >
+                                <Icon name={m === 'yes' ? 'check' : 'x'} class="size-3.5" strokeWidth={3} />
+                              </span>
+                            )}
+                            <span class="min-w-0 break-words whitespace-pre-line">
+                              {answerLabel(question, answers)}
+                              {more && <span class="font-semibold">: {more}</span>}
+                            </span>
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                </section>
+              );
+            })
+          }
+
+          {
+            answers[COMMENT_KEY] && (
+              <section class="mt-8" aria-labelledby="uwagi">
+                <h2 id="uwagi" class="text-xl">
+                  Dodatkowe uwagi
+                </h2>
+                <p class="mt-2 font-semibold break-words whitespace-pre-line">{answers[COMMENT_KEY]}</p>
+              </section>
+            )
+          }
+        </div>
+      </div>
+    ) : (
+      <div class="rounded-3xl bg-white p-8 text-center ring-1 ring-line">
+        <p class="text-xl font-bold">Nie znaleziono tej ankiety.</p>
+        <p class="mt-2 text-muted">Mogła zostać usunięta.</p>
+        <a href="/panel/ankiety" class="btn-primary mt-5">Wróć do listy</a>
+      </div>
+    )
+  }
+</PanelLayout>

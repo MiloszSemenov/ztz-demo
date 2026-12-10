@@ -1,0 +1,47 @@
+---
+/** Wiersz na liście ankiet w panelu: kot, osoba, kiedy wysłana, status. */
+import Icon from '../Icon.astro';
+import { formatWhen, SURVEY_STATUS_SHORT, SURVEY_STATUS_STYLE, type SurveyStatus } from '../../lib/panel/survey-model';
+
+interface Props {
+  survey: {
+    id: string;
+    created_at: string;
+    full_name: string;
+    cat_name: string | null;
+    status: SurveyStatus;
+    thumb: string | null;
+  };
+}
+
+const { survey } = Astro.props;
+---
+
+<li class="border-b border-line last:border-0">
+  <a href={`/panel/ankiety/${survey.id}`} class="flex min-h-[4.5rem] items-center gap-3 py-2 hover:text-ember-800">
+    {
+      survey.thumb ? (
+        <img src={survey.thumb} alt="" loading="lazy" decoding="async" class="size-14 shrink-0 rounded-xl bg-ember-50 object-cover" />
+      ) : (
+        <span class:list={['grid size-14 shrink-0 place-items-center rounded-xl', survey.cat_name ? 'bg-ember-100 text-ember-700' : 'bg-line text-muted']}>
+          <Icon name="cat" class="size-6" />
+        </span>
+      )
+    }
+    <span class="min-w-0 flex-1">
+      <span class="block text-lg leading-tight font-extrabold break-words">{survey.full_name}</span>
+      <span class="block text-base leading-snug text-muted">
+        {survey.cat_name ?? 'Kot jeszcze niewybrany'} · {formatWhen(survey.created_at)}
+      </span>
+      {
+        survey.status !== 'nowa' && (
+          <span class:list={['mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-bold', SURVEY_STATUS_STYLE[survey.status].chip]}>
+            <span class:list={['size-2 rounded-full', SURVEY_STATUS_STYLE[survey.status].dot]} aria-hidden="true" />
+            {SURVEY_STATUS_SHORT[survey.status]}
+          </span>
+        )
+      }
+    </span>
+    <Icon name="chevron-right" class="size-5 shrink-0 text-muted" />
+  </a>
+</li>

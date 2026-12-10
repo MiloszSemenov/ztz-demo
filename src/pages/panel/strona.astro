@@ -1,0 +1,34 @@
+---
+/** Zakładka „Strona”: teksty na stronie publicznej, zmieniane rzadziej niż koty i ankiety. */
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+
+const pages: { href: string; label: string; description: string; icon: IconName }[] = [
+  { href: '/panel/zbiorka', label: 'Zbiórka', description: 'Aktualna zbiórka na stronie głównej', icon: 'coins' },
+  { href: '/panel/wolontariat', label: 'Wolontariat', description: 'Jak zostać wolontariuszem lub domem tymczasowym', icon: 'hand' },
+  { href: '/panel/kontakt', label: 'Dane kontaktowe i do wpłat', description: 'Telefony, e-mail, numer konta', icon: 'phone' },
+];
+---
+
+<PanelLayout title="Strona">
+  <h1 class="text-3xl lg:text-4xl">Strona</h1>
+  <p class="mt-2 text-muted">Teksty widoczne na stronie stowarzyszenia.</p>
+  <ul class="mt-4 max-w-2xl">
+    {
+      pages.map((page) => (
+        <li class="border-b border-line last:border-0">
+          <a href={page.href} class="flex min-h-[4.5rem] items-center gap-4 py-3 hover:text-ember-800">
+            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-ember-100 text-ember-800">
+              <Icon name={page.icon} class="size-6" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-lg leading-tight font-extrabold">{page.label}</span>
+              <span class="block text-base text-muted">{page.description}</span>
+            </span>
+            <Icon name="chevron-right" class="size-5 shrink-0 text-muted" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</PanelLayout>

@@ -1,0 +1,104 @@
+---
+/**
+ * Lista ankiet przedadopcyjnych: najpierw do rozpatrzenia (najnowsze na górze),
+ * rozpatrzone zwinięte niżej. Bez JS: zwykłe linki i <details>.
+ */
+import PanelLayout from '../../../layouts/PanelLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import SurveyRow from '../../../components/panel/SurveyRow.astro';
+import { RETENTION_LABEL } from '../../../lib/survey/config';
+import type { SurveyStatus } from '../../../lib/panel/survey-model';
+import { publicUrl, variantsOf } from '../../../lib/photos';
+import { storagePublicBase } from '../../../lib/supabase/config';
+
+interface Row {
+  id: string;
+  created_at: string;
+  full_name: string;
+  cat_name: string | null;
+  status: SurveyStatus;
+  cats: { cat_photos: { storage_path: string; position: number }[] } | null;
+}
+
+const { data, error } = await Astro.locals.supabase!
+  .from('adoption_surveys')
+  .select('id, created_at, full_name, cat_name, status, cats(cat_photos(storage_path, position))')
+  .order('created_at', { ascending: false });
+
+const base = storagePublicBase();
+const surveys = ((data ?? []) as unknown as Row[]).map((row) => {
+  const photo = [...(row.cats?.cat_photos ?? [])].sort((a, b) => a.position - b.position)[0];
+  return { ...row, thumb: photo ? publicUrl(base, variantsOf(photo.storage_path).sm) : null };
+});
+
+const pending = surveys.filter((s) => s.status === 'nowa');
+const decided = surveys.filter((s) => s.status !== 'nowa');
+const deleted = Astro.url.searchParams.has('usunieto');
+---
+
+<PanelLayout title="Ankiety">
+  <h1 class="text-3xl lg:text-4xl">Ankiety</h1>
+
+  {
+    deleted && (
+      <p role="status" class="mt-4 flex items-center gap-3 rounded-2xl bg-emerald-50 p-4 font-semibold text-emerald-900 ring-1 ring-emerald-200">
+        <Icon name="check" class="size-6 shrink-0" />
+        Ankieta została usunięta.
+      </p>
+    )
+  }
+
+  {
+    error ? (
+      <p role="alert" class="mt-4 flex gap-3 rounded-3xl bg-red-50 p-5 font-semibold text-red-900 ring-1 ring-red-200">
+        <Icon name="alert" class="mt-0.5 size-6 shrink-0" />
+        Nie udało się wczytać ankiet. Sprawdź internet i odśwież stronę.
+      </p>
+    ) : surveys.length === 0 ? (
+      <div class="py-10 text-center">
+        <p class="text-xl font-bold">Nie ma jeszcze żadnej ankiety.</p>
+        <p class="mt-2 text-muted">Ankiety wysłane ze strony pojawią się tutaj.</p>
+      </div>
+    ) : (
+      <div class="max-w-3xl">
+        <section class="mt-5" aria-labelledby="do-rozpatrzenia">
+          <h2 id="do-rozpatrzenia" class="flex items-center gap-2 text-base font-bold tracking-normal text-ember-800">
+            <span class="size-2.5 rounded-full bg-ember-600" aria-hidden="true" />
+            Do rozpatrzenia · {pending.length}
+          </h2>
+          {pending.length === 0 ? (
+            <p class="py-4 text-muted">Wszystkie ankiety są rozpatrzone.</p>
+          ) : (
+            <ul class="mt-1">
+              {pending.map((survey) => (
+                <SurveyRow survey={survey} />
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {decided.length > 0 && (
+          <details class="group mt-6 border-t border-line">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center gap-2 text-base font-bold text-muted [&::-webkit-details-marker]:hidden">
+              <span class="size-2.5 rounded-full bg-stone-400" aria-hidden="true" />
+              <span class="flex-1">Rozpatrzone · {decided.length}</span>
+              <span class="flex items-center gap-1 font-semibold">
+                <span class="group-open:hidden">Pokaż</span>
+                <span class="hidden group-open:inline">Ukryj</span>
+                <Icon name="chevron-down" class="size-4 transition-transform group-open:rotate-180" />
+              </span>
+            </summary>
+            <ul>
+              {decided.map((survey) => (
+                <SurveyRow survey={survey} />
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <p class="mt-8 text-base text-muted">Ankiety starsze niż {RETENTION_LABEL} usuwają się same.</p>
+      </div>
+    )
+  }
+</PanelLayout>
+
