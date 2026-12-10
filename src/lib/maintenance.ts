@@ -3,6 +3,7 @@
  * Bez importów z astro:*, żeby działało też w skryptach (scripts/).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { SURVEY_RETENTION_MONTHS } from './survey/config';
 
 export const PHOTOS_BUCKET = 'cat-photos';
 const ORPHAN_MIN_AGE_HOURS = 24;
@@ -64,4 +65,35 @@ export async function cleanupOrphanPhotos(admin: SupabaseClient, { dryRun = fals
     }
   }
   return { checked, removed: orphans };
+}
+
+export interface SurveyCleanupResult {
+  deleted: number;
+  ipCleared: number;
+}
+
+/**
+ * Ankiety przedadopcyjne: usuwa starsze niż SURVEY_RETENTION_MONTHS (RODO: dane nie leżą bez końca)
+ * i czyści skrót IP starszy niż 1 dzień (potrzebny tylko do limitu wysyłek).
+ */
+export async function cleanupSurveys(admin: SupabaseClient, now = new Date()): Promise<SurveyCleanupResult> {
+  const cutoff = new Date(now);
+  cutoff.setMonth(cutoff.getMonth() - SURVEY_RETENTION_MONTHS);
+  const { data: deleted, error } = await admin
+    .from('adoption_surveys')
+    .delete()
+    .lt('created_at', cutoff.toISOString())
+    .select('id');
+  if (error) throw new Error(`adoption_surveys delete: ${error.message}`);
+
+  const dayAgo = new Date(now.getTime() - 86_400_000).toISOString();
+  const { data: cleared, error: ipError } = await admin
+    .from('adoption_surveys')
+    .update({ ip_hash: null })
+    .lt('created_at', dayAgo)
+    .not('ip_hash', 'is', null)
+    .select('id');
+  if (ipError) throw new Error(`adoption_surveys ip_hash: ${ipError.message}`);
+
+  return { deleted: deleted?.length ?? 0, ipCleared: cleared?.length ?? 0 };
 }

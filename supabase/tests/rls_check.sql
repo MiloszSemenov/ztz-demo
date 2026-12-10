@@ -28,6 +28,8 @@ set local role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', true);
 
 do $$
+declare
+  i int;
 begin
   if not exists (select 1 from public.cats where id = '00000000-0000-4000-8000-0000000000c1') then
     raise exception 'BŁĄD: gość nie widzi zwykłego kota';
@@ -49,6 +51,38 @@ begin
   begin
     update public.site_content set value = '{}'::jsonb where key = 'donation';
     if found then raise exception 'BŁĄD: gość może zmienić numer konta'; end if;
+  exception when insufficient_privilege then null;
+  end;
+
+  -- Ankiety: gość wysyła (3 razy), ale nie czyta; czwarta wysyłka w godzinie odpada.
+  for i in 1..3 loop
+    insert into public.adoption_surveys (cat_id, full_name, phone, address, age, answers, ip_hash)
+    values ('00000000-0000-4000-8000-0000000000c1', 'RLS Ankieta', '600000000', 'Szczecin', 30, '{}'::jsonb, 'rls-test');
+  end loop;
+  -- Gość nie ma nawet prawa SELECT do tabeli: baza odpowiada „permission denied”.
+  begin
+    if exists (select 1 from public.adoption_surveys) then
+      raise exception 'BŁĄD: gość widzi ankiety';
+    end if;
+    raise exception 'BŁĄD: gość może czytać tabelę ankiet';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.adoption_surveys (full_name, phone, address, age, answers, ip_hash)
+    values ('RLS Ankieta', '600000000', 'Szczecin', 30, '{}'::jsonb, 'rls-test');
+    raise exception 'BŁĄD: limit wysyłek ankiet nie działa';
+  exception when raise_exception then
+    if sqlerrm <> 'ankieta_limit' then raise; end if;
+  end;
+  begin
+    insert into public.adoption_surveys (full_name, phone, address, age, answers, status)
+    values ('RLS Ankieta', '600000000', 'Szczecin', 30, '{}'::jsonb, 'pozytywna');
+    raise exception 'BŁĄD: gość może ustawić status ankiety';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    update public.adoption_surveys set status = 'pozytywna' where ip_hash = 'rls-test';
+    raise exception 'BŁĄD: gość może rozpatrzyć ankietę';
   exception when insufficient_privilege then null;
   end;
 end $$;
@@ -107,6 +141,19 @@ begin
   if not exists (select 1 from public.cats where name = 'RLS Nowy') then
     raise exception 'BŁĄD: edytorka nie może dodać kota przez save_cat';
   end if;
+
+  if (select count(*) from public.adoption_surveys where ip_hash = 'rls-test') <> 3 then
+    raise exception 'BŁĄD: edytorka nie widzi ankiet';
+  end if;
+  if exists (select 1 from public.adoption_surveys where ip_hash = 'rls-test' and (status <> 'nowa' or cat_name <> 'RLS Widoczny')) then
+    raise exception 'BŁĄD: nowa ankieta ma zły status albo brak imienia kota';
+  end if;
+  update public.adoption_surveys set status = 'pozytywna', decided_at = now() where ip_hash = 'rls-test';
+  get diagnostics n = row_count;
+  if n <> 3 then raise exception 'BŁĄD: edytorka nie może rozpatrzyć ankiety'; end if;
+  delete from public.adoption_surveys where ip_hash = 'rls-test';
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'BŁĄD: edytorka może usunąć ankietę'; end if;
 end $$;
 
 reset role;
@@ -130,6 +177,10 @@ begin
   delete from public.cats where id = '00000000-0000-4000-8000-0000000000c2';
   get diagnostics n = row_count;
   if n <> 1 then raise exception 'BŁĄD: admin nie może trwale usunąć kota'; end if;
+
+  delete from public.adoption_surveys where ip_hash = 'rls-test';
+  get diagnostics n = row_count;
+  if n <> 3 then raise exception 'BŁĄD: admin nie może usunąć ankiety'; end if;
 end $$;
 
 reset role;

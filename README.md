@@ -40,14 +40,16 @@ Test na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i otwórz na 
 
 ### 2. Baza danych (migracja, dane startowe, test uprawnień)
 
-W menu po lewej: **SQL Editor** → **New query**. Każdy z czterech plików wklej w osobne zapytanie i kliknij **Run**:
+W menu po lewej: **SQL Editor** → **New query**. Każdy z pięciu plików wklej w osobne zapytanie i kliknij **Run**:
 
 1. `supabase/migrations/20261209000000_init.sql`: tabele, zabezpieczenia (RLS), bucket na zdjęcia.
    Oczekiwany wynik: *Success. No rows returned*.
 2. `supabase/seed.sql`: kot testowy „Rysiu” i teksty strony (telefony, numer konta, wolontariat).
 3. `supabase/migrations/20261209000100_service_role_grants.sql`: uprawnienia dla klucza secret (skrypty, cron)
    i profile dla kont założonych przed migracją.
-4. `supabase/tests/rls_check.sql`: test uprawnień. Oczekiwany wynik: **Wszystkie testy RLS przeszły ✓**.
+4. `supabase/migrations/20261210000000_adoption_surveys.sql`: tabela ankiet przedadopcyjnych (wysyła każdy,
+   czyta tylko zespół), limit wysyłek.
+5. `supabase/tests/rls_check.sql`: test uprawnień. Oczekiwany wynik: **Wszystkie testy RLS przeszły ✓**.
    Skrypt niczego nie zostawia w bazie (na końcu cofa zmiany). Błąd „BŁĄD: …” mówi, która zasada nie działa.
 
 Sprawdź **Storage**: powinien być bucket `cat-photos` z oznaczeniem *Public*.
@@ -131,7 +133,9 @@ Po zmianie zmiennych: **Deployments → … → Redeploy**.
 
 Cron (`vercel.json`): codziennie o 4:00 UTC `/api/cron/daily`, który:
 - robi lekkie zapytanie do bazy (darmowy Supabase usypia projekt po tygodniu bez ruchu),
-- usuwa z bucketu zdjęcia bez kota, starsze niż 24 h (np. wysłane do formularza, którego nikt nie zapisał).
+- usuwa z bucketu zdjęcia bez kota, starsze niż 24 h (np. wysłane do formularza, którego nikt nie zapisał),
+- usuwa ankiety przedadopcyjne starsze niż 6 miesięcy (`SURVEY_RETENTION_MONTHS` w `src/lib/survey/config.ts`)
+  i skróty IP (do limitu wysyłek) starsze niż dzień.
 
 Ręcznie: `npm run cleanup:photos` (podgląd bez usuwania: `npm run cleanup:photos -- --dry`).
 
