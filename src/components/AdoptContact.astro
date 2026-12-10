@@ -9,41 +9,45 @@ import { mailtoHref, telHref, type ContactContent } from '../lib/content';
 interface Props {
   contact: ContactContent;
   catName: string;
+  /** Wszystkie przyciski drugorzędne (gdy głównym przyciskiem obok jest „Wypełnij ankietę”). */
+  secondaryOnly?: boolean;
 }
 
-const { contact, catName } = Astro.props;
+const { contact, catName, secondaryOnly = false } = Astro.props;
 const subject = `Adopcja: ${catName}`;
+/** Wspólny styl przycisków (btn-primary / btn-secondary), tu na całą szerokość, wyższe, treść od lewej. */
+const contactClass = '!flex w-full !min-h-14 !justify-start !gap-3 !px-5 !py-2';
 ---
 
 <ul class="grid gap-3">
   {
-    contact.phones.map((phone, i) => (
+    contact.phones.map((phone, i) => {
+      const primary = i === 0 && !secondaryOnly;
+      return (
       <li>
         <a
           href={telHref(phone.number)}
-          class:list={[
-            'flex min-h-14 items-center gap-3 rounded-full px-5 py-2 font-bold transition-colors',
-            i === 0 ? 'bg-ember-700 text-white hover:bg-ember-800' : 'border-2 border-ember-700 text-ember-800 hover:bg-ember-50',
-          ]}
+          class:list={[contactClass, primary ? 'btn-primary' : 'btn-secondary']}
         >
           <Icon name="phone" class="size-5 shrink-0" />
           <span class="text-lg tabular-nums">{phone.number}</span>
-          {phone.person && <span class:list={['ml-auto font-semibold', i === 0 ? 'text-ember-100' : 'text-muted']}>{phone.person}</span>}
+          {phone.person && <span class:list={['ml-auto font-semibold', primary ? 'text-white' : 'text-muted']}>{phone.person}</span>}
         </a>
       </li>
-    ))
+      );
+    })
   }
   {
     contact.email && (
       <li>
         <a
           href={mailtoHref(contact.email, subject)}
-          class="flex min-h-14 items-center gap-3 rounded-full border-2 border-ember-700 px-5 py-2 font-bold text-ember-800 transition-colors hover:bg-ember-50"
+          class:list={[contactClass, 'btn-secondary']}
         >
           <Icon name="mail" class="size-5 shrink-0" />
           <span class="flex min-w-0 flex-col leading-tight">
             <span class="whitespace-nowrap">Napisz e-mail</span>
-            <span class="truncate text-sm font-semibold text-muted">{contact.email}</span>
+            <span class="truncate font-semibold text-muted">{contact.email}</span>
           </span>
         </a>
       </li>

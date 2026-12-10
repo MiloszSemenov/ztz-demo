@@ -5,9 +5,11 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdoptContact from '../../components/AdoptContact.astro';
+import CatCard from '../../components/CatCard.astro';
 import CatImage from '../../components/CatImage.astro';
 import Icon from '../../components/Icon.astro';
-import { getCatBySlug } from '../../lib/cats';
+import { adoptionSteps, surveyHref } from '../../lib/adoption';
+import { getCatBySlug, getOtherCats } from '../../lib/cats';
 import { getContent } from '../../lib/content';
 import { g, isLongWaiting, paragraphs, sexAndAge, statusLabel, TEST_LABEL, YES_NO_LABEL } from '../../lib/format';
 import type { TestResult, YesNo } from '../../lib/types';
@@ -15,6 +17,7 @@ import type { TestResult, YesNo } from '../../lib/types';
 const slug = Astro.params.slug ?? '';
 const [cat, contact] = await Promise.all([getCatBySlug(slug), getContent('contact')]);
 if (!cat) return new Response(null, { status: 404 });
+const others = await getOtherCats(cat.id, 3);
 
 const adopted = cat.status === 'adoptowany';
 const mainPhoto = cat.photos[0];
@@ -54,14 +57,24 @@ const character: Row[] = [
   { label: 'Z innymi kotami', ...goodWith(cat.goodWith.cats) },
 ];
 
+/** Proces adopcji (src/lib/adoption.ts), ten sam co na /adopcja. */
+const steps = adoptionSteps(cat.sex);
+const survey = surveyHref(cat.slug);
+/** Nad przyciskiem ankiety: mówi, po co ją wypełnić (imię w mianowniku pasuje do każdego kota). */
+const likeQuestion = `${g(cat.sex, 'Spodobał', 'Spodobała')} Ci się ${cat.name}?`;
+const longWaiting = isLongWaiting(cat);
 const story = paragraphs(cat.description);
 const specialNeeds = paragraphs(cat.specialNeeds);
 const sectionClass = 'border-t border-line pt-6';
 const h2Class = 'text-2xl sm:text-[1.75rem]';
 const rowsClass = 'mt-4 grid gap-x-8 sm:grid-cols-2';
+/**
+ * Znaczniki bez zimnej mięty i bez ciężkiego brązu: „tak” ciepła, oliwkowa zieleń w jasnym tle,
+ * „nie wiadomo” brzoskwinia, „nie” ciepła szarość. Znaczenie niesie też tekst.
+ */
 const markClass: Record<Mark, string> = {
-  yes: 'bg-emerald-100 text-emerald-800',
-  no: 'bg-stone-200 text-stone-700',
+  yes: 'bg-[#e6eed3] text-[#3f6212]',
+  no: 'bg-line text-muted',
   unknown: 'bg-ember-100 text-ember-900',
 };
 ---
@@ -144,16 +157,16 @@ const markClass: Record<Mark, string> = {
 
       {
         cat.photos.length > 1 && (
-          <div class="mt-2 flex justify-center gap-1">
+          <div class="mt-1 flex justify-center">
             {cat.photos.map((_, i) => (
               <button
                 type="button"
                 data-dot={i}
                 aria-label={`Pokaż zdjęcie ${i + 1}`}
                 aria-current={i === 0 ? 'true' : undefined}
-                class="group flex size-7 items-center justify-center rounded-full"
+                class="group flex size-11 items-center justify-center rounded-full"
               >
-                <span class="size-2.5 rounded-full bg-[#c9bfb5] transition-colors group-hover:bg-muted group-aria-[current]:bg-ember-700" />
+                <span class="size-3 rounded-full bg-[#8c847d] transition-colors group-hover:bg-muted group-aria-[current]:bg-ember-700" />
               </button>
             ))}
           </div>
@@ -163,29 +176,31 @@ const markClass: Record<Mark, string> = {
 
     <!-- INFORMACJE -->
     <div class="min-w-0">
-      <div class="flex flex-wrap gap-2">
-        <span
-          class:list={[
-            'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold',
-            cat.status === 'do_adopcji' && 'bg-ember-100 text-ember-900',
-            cat.status === 'zarezerwowany' && 'bg-sky-100 text-sky-900',
-            adopted && 'bg-emerald-700 text-white',
-          ]}
-        >
-          {adopted && <Icon name="heart" class="size-4" />}
-          {statusLabel(cat.status, cat.sex)}
-        </span>
-        {
-          isLongWaiting(cat) && (
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-ember-700 px-3 py-1 text-sm font-bold text-white">
-              <Icon name="clock" class="size-4" />
-              Długo czeka na dom
-            </span>
-          )
-        }
-      </div>
+      {
+        (cat.status !== 'do_adopcji' || longWaiting) && (
+          <div class="mb-3 flex flex-wrap gap-2">
+            {cat.status === 'zarezerwowany' && (
+              <span class="inline-flex items-center rounded-full bg-white px-3 py-1 text-sm font-bold text-ink ring-1 ring-line">
+                {statusLabel(cat.status, cat.sex)}
+              </span>
+            )}
+            {adopted && (
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-sm font-bold text-white">
+                <Icon name="heart" class="size-4" />
+                {statusLabel(cat.status, cat.sex)}
+              </span>
+            )}
+            {longWaiting && (
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-ember-700 px-3 py-1 text-sm font-bold text-white">
+                <Icon name="clock" class="size-4" />
+                Długo czeka na dom
+              </span>
+            )}
+          </div>
+        )
+      }
 
-      <h1 class="mt-3 text-[2.5rem] leading-[1.05] sm:text-5xl">{cat.name}</h1>
+      <h1 class="text-[2.5rem] leading-[1.05] sm:text-5xl">{cat.name}</h1>
       <p class="mt-2 text-lg font-semibold text-muted">
         {sexAndAge(cat)}{cat.color && <> · {cat.color}</>}
       </p>
@@ -193,10 +208,13 @@ const markClass: Record<Mark, string> = {
 
       {
         !adopted && (
-          <a href="#zapytaj" class="btn-primary mt-6 hidden lg:inline-flex">
-            <Icon name="phone" class="size-5" />
-            Zapytaj o adopcję
-          </a>
+          <div class="mt-6 hidden lg:block">
+            <p class="text-lg font-bold">{likeQuestion}</p>
+            <a href={survey} class="btn-primary mt-2">
+              <Icon name="clipboard" class="size-5" />
+              Wypełnij ankietę adopcyjną
+            </a>
+          </div>
         )
       }
 
@@ -206,7 +224,7 @@ const markClass: Record<Mark, string> = {
           <dl class={rowsClass}>
             {
               health.map((row) => (
-                <div class="flex items-center gap-3 border-b border-line py-3">
+                <div class="flex items-center gap-3 border-b border-line py-3 text-lg">
                   <span class:list={['flex size-7 shrink-0 items-center justify-center rounded-full font-extrabold', markClass[row.mark]]} aria-hidden="true">
                     {row.mark === 'yes' && <Icon name="check" class="size-4" strokeWidth={3} />}
                     {row.mark === 'no' && <Icon name="x" class="size-4" strokeWidth={3} />}
@@ -218,15 +236,15 @@ const markClass: Record<Mark, string> = {
               ))
             }
           </dl>
-          <p class="mt-3 text-sm text-muted">FIV i FeLV to testy na wirusowe choroby kotów.</p>
+          <p class="mt-3 text-muted">FIV i FeLV to testy na wirusowe choroby kotów.</p>
         </section>
 
         <section class={sectionClass} aria-labelledby="charakter">
           <h2 id="charakter" class={h2Class}>Charakter</h2>
-          <dl class={rowsClass}>
+          <dl class="mt-4 grid sm:max-w-md">
             {
               character.map((row) => (
-                <div class="flex items-center gap-3 border-b border-line py-3">
+                <div class="flex items-center gap-3 border-b border-line py-3 text-lg">
                   <span class:list={['flex size-7 shrink-0 items-center justify-center rounded-full font-extrabold', markClass[row.mark]]} aria-hidden="true">
                     {row.mark === 'yes' && <Icon name="check" class="size-4" strokeWidth={3} />}
                     {row.mark === 'no' && <Icon name="x" class="size-4" strokeWidth={3} />}
@@ -303,11 +321,27 @@ const markClass: Record<Mark, string> = {
             </section>
           ) : (
             <section id="zapytaj" class:list={[sectionClass, 'scroll-mt-6']} aria-labelledby="zapytaj-tytul">
-              <h2 id="zapytaj-tytul" class={h2Class}>Zapytaj o adopcję</h2>
-              <p class="mt-2 mb-5 text-lg text-muted">
-                Zadzwoń albo napisz. Opowiemy więcej o kocie i o tym, jak wygląda adopcja.
-              </p>
-              <AdoptContact contact={contact} catName={cat.name} />
+              <h2 id="zapytaj-tytul" class={h2Class}>{g(cat.sex, 'Chcesz go adoptować?', 'Chcesz ją adoptować?')}</h2>
+              <h3 class="mt-4 text-lg">Jak wygląda adopcja</h3>
+              <ol class="mt-3 mb-6 grid gap-3">
+                {steps.map((step, i) => (
+                  <li class="flex items-start gap-3 text-lg">
+                    <span
+                      class="flex size-7 shrink-0 items-center justify-center rounded-full bg-ember-100 font-extrabold text-ember-900 tabular-nums"
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <a href={survey} class="btn-primary w-full !min-h-14 text-lg">
+                <Icon name="clipboard" class="size-5" />
+                Wypełnij ankietę adopcyjną
+              </a>
+              <h3 class="mt-8 mb-3 text-lg">Masz pytania o {g(cat.sex, 'niego', 'nią')}?</h3>
+              <AdoptContact contact={contact} catName={cat.name} secondaryOnly />
             </section>
           )
         }
@@ -315,37 +349,42 @@ const markClass: Record<Mark, string> = {
     </div>
   </div>
 
+  <!-- Inne koty: żeby strona kota nie kończyła się ślepym zaułkiem -->
+  {
+    others.cats.length > 0 && (
+      <section class="mt-16 bg-white py-12 lg:mt-24 lg:py-16" aria-labelledby="poznaj-tez">
+        <div class="container-page">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="poznaj-tez" class="text-[1.75rem] sm:text-4xl">{adopted ? 'Te koty wciąż czekają' : 'Poznaj też'}</h2>
+            <a href="/koty" class="link inline-flex min-h-11 items-center">Wszystkie koty ({others.waitingCount})</a>
+          </div>
+          <ul
+            class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
+            aria-label="Inne koty do adopcji"
+          >
+            {others.cats.map((other) => (
+              <li class="w-[85%] max-w-[22rem] shrink-0 snap-start sm:w-[45%] lg:w-auto lg:max-w-none">
+                <CatCard cat={other} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Telefon: przycisk przyklejony do dołu ekranu, prowadzi prosto do ankiety (jak przycisk na desktopie) -->
   {
     !adopted && (
-      <>
-        <!-- Telefon: przycisk przyklejony do dołu ekranu, otwiera arkusz z kontaktem -->
-        <div class="adopt-bar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(31_26_23/0.25)] backdrop-blur lg:hidden">
-          <div class="container-page py-3">
-            <a href="#zapytaj" class="btn-primary w-full" data-adopt-open aria-haspopup="dialog" aria-controls="kontakt-adopcja">
-              <Icon name="phone" class="size-5" />
-              Zapytaj o adopcję
-            </a>
-          </div>
+      <div class="adopt-bar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(31_26_23/0.25)] backdrop-blur lg:hidden">
+        <div class="container-page pt-2.5 pb-3">
+          <p class="mb-2 truncate text-center font-bold">{likeQuestion}</p>
+          <a href={survey} class="btn-primary w-full">
+            <Icon name="clipboard" class="size-5" />
+            Wypełnij ankietę adopcyjną
+          </a>
         </div>
-
-        <dialog id="kontakt-adopcja" class="adopt-sheet" aria-labelledby="kontakt-adopcja-tytul">
-          <div class="flex items-center justify-between border-b border-line px-4 py-3">
-            <h2 id="kontakt-adopcja-tytul" class="text-xl">Zapytaj o adopcję: {cat.name}</h2>
-            <button
-              type="button"
-              class="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-ember-50"
-              data-adopt-close
-              aria-label="Zamknij"
-            >
-              <Icon name="x" class="size-6" />
-            </button>
-          </div>
-          <div class="px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-            <p class="mb-4 text-muted">Zadzwoń albo napisz. Opowiemy więcej o kocie.</p>
-            <AdoptContact contact={contact} catName={cat.name} />
-          </div>
-        </dialog>
-      </>
+      </div>
     )
   }
 </BaseLayout>
@@ -357,24 +396,25 @@ const markClass: Record<Mark, string> = {
   .gallery-track::-webkit-scrollbar {
     display: none;
   }
-  .adopt-sheet {
-    margin: auto 0 0;
-    width: 100%;
-    max-width: 100%;
-    max-height: 88dvh;
-    padding: 0;
-    border: 0;
-    border-radius: 1rem 1rem 0 0;
-    background: #fff;
-    color: inherit;
+  /* Pasek chowa się, gdy sekcja adopcji (z tym samym przyciskiem) jest już na ekranie albo nad nim. */
+  .adopt-bar {
+    transition:
+      translate 0.25s ease,
+      visibility 0.25s;
   }
-  .adopt-sheet::backdrop {
-    background: rgb(31 26 23 / 0.55);
+  .adopt-bar[data-hidden] {
+    translate: 0 100%;
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .adopt-bar {
+      transition: none;
+    }
   }
   /* Miejsce na przyklejony przycisk, żeby nie zasłaniał końca stopki. */
   @media (max-width: 1023.98px) {
     :global(body:has(.adopt-bar)) {
-      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
     }
   }
 </style>
@@ -413,20 +453,13 @@ const markClass: Record<Mark, string> = {
     update();
   }
 
-  // ── Arkusz „Zapytaj o adopcję” (telefon) ──────────────────────────
-  const sheet = document.querySelector<HTMLDialogElement>('#kontakt-adopcja');
-  if (sheet) {
-    document.querySelector('[data-adopt-open]')?.addEventListener('click', (event) => {
-      event.preventDefault();
-      sheet.showModal();
-    });
-    sheet.querySelector('[data-adopt-close]')?.addEventListener('click', () => sheet.close());
-    // Kliknięcie w tło zamyka arkusz.
-    sheet.addEventListener('click', (event) => {
-      if (event.target === sheet) sheet.close();
-    });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
-      if (e.matches && sheet.open) sheet.close();
-    });
+  // ── Przyklejony pasek „Wypełnij ankietę” (telefon) ────────────────
+  const bar = document.querySelector<HTMLElement>('.adopt-bar');
+  const contactSection = document.querySelector<HTMLElement>('#zapytaj');
+  if (bar && contactSection && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      // Ukryty, gdy kontakt jest widoczny albo już przewinięty w górę (niżej są tylko inne koty i stopka).
+      bar.toggleAttribute('data-hidden', entry.isIntersecting || entry.boundingClientRect.top < 0);
+    }).observe(contactSection);
   }
 </script>
