@@ -22,14 +22,22 @@ const Heading = headingLevel;
 const href = `/koty/${cat.slug}`;
 const longWaiting = isLongWaiting(cat);
 
-/** Fakty ważne dla adoptujących: tylko te potwierdzone („tak”). */
+/**
+ * Do 4 faktów, które odróżniają koty na liście: najpierw z kim się dogaduje (tylko „tak”),
+ * potem kastracja (o nią adoptujący pytają najczęściej), resztę miejsc wypełnia charakter.
+ * Szczepienie i czip ma prawie każdy kot z kociarni, więc są dopiero na stronie kota.
+ */
+const MAX_FACTS = 4;
 const facts: { icon: IconName; label: string }[] = [];
-if (cat.health.neutered) facts.push({ icon: 'shield', label: g(cat.sex, 'wykastrowany', 'wykastrowana') });
-if (cat.health.vaccinated) facts.push({ icon: 'syringe', label: g(cat.sex, 'zaszczepiony', 'zaszczepiona') });
-if (cat.health.chipped) facts.push({ icon: 'chip', label: g(cat.sex, 'zaczipowany', 'zaczipowana') });
 if (cat.goodWith.kids === 'tak') facts.push({ icon: 'baby', label: 'lubi dzieci' });
 if (cat.goodWith.dogs === 'tak') facts.push({ icon: 'dog', label: 'z psami OK' });
 if (cat.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z kotami OK' });
+if (cat.health.neutered) facts.push({ icon: 'shield', label: g(cat.sex, 'wykastrowany', 'wykastrowana') });
+for (const trait of cat.traits) {
+  if (facts.length >= MAX_FACTS) break;
+  facts.push({ icon: 'heart', label: trait });
+}
+facts.splice(MAX_FACTS);
 ---
 
 <article
@@ -73,22 +81,22 @@ if (cat.goodWith.cats === 'tak') facts.push({ icon: 'cat', label: 'z kotami OK' 
       <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">{cat.name}</a>
     </Heading>
     <p class="mt-1 font-semibold text-muted">{sexAndAge(cat)}</p>
-    <p class="mt-3 mb-4 line-clamp-2 min-h-[3em] leading-normal text-muted">{cat.shortDescription}</p>
+    <p class="mt-3 mb-4 line-clamp-2 min-h-[3em] text-lg leading-normal text-muted">{cat.shortDescription}</p>
 
     <ul
-      class="mt-auto grid grid-cols-1 content-start sm:min-h-[5.4rem] @min-[15.25rem]:grid-cols-2 gap-x-2 gap-y-1.5 border-t border-line pt-3 text-sm font-medium"
+      class="mt-auto grid grid-cols-1 content-start sm:min-h-[6.1rem] @min-[17.5rem]:grid-cols-2 gap-x-2 gap-y-1.5 border-t border-line pt-3 text-base font-medium"
       aria-label="Najważniejsze informacje"
     >
       {
         facts.length > 0 ? (
           facts.map((fact) => (
             <li class="flex items-center gap-1">
-              <Icon name={fact.icon} class="size-[1.1rem] shrink-0 text-ember-700" />
+              <Icon name={fact.icon} class="size-5 shrink-0 text-ember-700" />
               <span class="min-w-0">{fact.label}</span>
             </li>
           ))
         ) : (
-          <li class="col-span-full text-muted">Szczegóły zdrowia na stronie kota</li>
+          <li class="col-span-full text-muted">Więcej o charakterze na stronie kota</li>
         )
       }
     </ul>

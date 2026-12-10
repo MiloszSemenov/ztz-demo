@@ -66,6 +66,7 @@ const toggleClass =
       <legend class={labelClass}>
         Dogaduje się z <span class="font-normal text-muted">(możesz zaznaczyć kilka)</span>
       </legend>
+      <div class="flex flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-5">
       <div class="flex">
         <label class={toggleClass}>
           <input class="peer sr-only" type="checkbox" name="z" value="dzieci" />
@@ -80,6 +81,12 @@ const toggleClass =
           <Icon name="check" class="hidden size-4 peer-checked:block" strokeWidth={3} />kotami
         </label>
       </div>
+      <!-- Bez tego filtr po cichu chowa koty, których jeszcze nie sprawdzano (np. z psami) -->
+      <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 font-semibold">
+        <input type="checkbox" name="niesprawdzone" value="1" class="size-5 shrink-0 accent-ember-700" />
+        Pokaż też te z „nie wiadomo”
+      </label>
+      </div>
     </fieldset>
 
     <label class="inline-flex min-h-12 cursor-pointer items-center gap-3 font-semibold">
@@ -90,7 +97,7 @@ const toggleClass =
       Pokaż adoptowane
     </label>
 
-    <button type="reset" class="link self-center justify-self-start lg:ml-auto lg:min-h-12">Wyczyść</button>
+    <button type="reset" class="link inline-flex min-h-11 items-center justify-self-start lg:ml-auto lg:min-h-12 lg:self-end" data-clear hidden>Wyczyść</button>
   </form>
 
   <div class="border-t border-line p-4 lg:hidden">

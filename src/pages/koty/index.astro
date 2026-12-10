@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CatCard from '../../components/CatCard.astro';
 import CatFilters from '../../components/CatFilters.astro';
+import Icon from '../../components/Icon.astro';
 import { getCats } from '../../lib/cats';
 import { ageGroup } from '../../lib/format';
 
@@ -54,12 +55,43 @@ const waiting = cats.filter((cat) => cat.status !== 'adoptowany').length;
     }
 
     <div data-empty hidden class="mt-5 rounded-2xl bg-white p-8 text-center ring-1 ring-line">
-      <p class="text-2xl font-extrabold">Brak kotów dla wybranych filtrów</p>
-      <p class="mt-2 text-muted">Spróbuj zmienić kryteria — może Twój kot czeka tuż obok.</p>
+      <p class="text-2xl font-extrabold">Żaden kot nie pasuje do wybranych filtrów</p>
+      <p class="mt-2 text-lg text-muted">Odznacz jeden z filtrów albo wyczyść wszystkie.</p>
       <button type="button" data-reset-filters class="btn-secondary mt-5">Wyczyść filtry</button>
     </div>
+
+    <!-- Telefon: przyklejony przycisk filtrów, gdy górny zniknie z ekranu (długa lista) -->
+    <button
+      type="button"
+      class="filters-float btn-secondary fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 bg-white !min-h-12 shadow-[0_8px_24px_-10px_rgb(31_26_23/0.45)] lg:hidden"
+      data-filters-float
+      aria-haspopup="dialog"
+      aria-controls="filtry"
+    >
+      <Icon name="sliders" />
+      Filtry<span data-float-count></span>
+    </button>
   </section>
 </BaseLayout>
+
+<style>
+  .filters-float {
+    translate: 0 calc(100% + 2rem);
+    visibility: hidden;
+    transition:
+      translate 0.25s ease,
+      visibility 0.25s;
+  }
+  .filters-float[data-visible] {
+    translate: 0 0;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filters-float {
+      transition: none;
+    }
+  }
+</style>
 
 <script>
   import '../../scripts/cat-filters';
