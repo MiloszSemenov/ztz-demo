@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # kopie danych (npm run backup)
 backups/
+
+# zrzuty i logi narzędzia Playwright MCP
+.playwright-mcp/

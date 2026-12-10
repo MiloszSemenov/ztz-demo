@@ -9,4 +9,5 @@
 - **Bento w sekcji „Utrzymujemy się głównie dzięki Wam”** (kilka stylów bloków): świadomy wybór.
 - **Kremowe tło** (reguła `cream-palette`): token marki `cream-paper` (#fffbf5).
 - **„Wypełnij formularz adopcyjny” w pasie CTA:** ankieta adopcyjna na stronie jest w budowie (zob. PRODUCT.md), tekst jest docelowy.
+- **Stos zdjęć w hero** (cień pod kartkami, zaokrąglenie, lekkie przechylenie i unoszenie, biała etykieta z imieniem kota): wybrany z wariantów na żywo 2026-12-09, użytkownik go lubi. Nie zgłaszać jako „cień i pływająca pigułka”.
 - **Pasek i znacznik „Wersja demonstracyjna”** oraz tekst kota testowego: dane przykładowe do czasu wdrożenia.

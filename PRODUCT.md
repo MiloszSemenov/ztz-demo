@@ -29,17 +29,17 @@ Stowarzyszenie działa od 1997 roku i pomaga szczecińskim kotom wolno żyjącym
   2. po pozytywnym rozpatrzeniu spotkanie w kociarni i poznanie kota,
   3. stowarzyszenie osobiście zawozi kota do nowego domu, gdzie podpisuje się umowę adopcyjną.
 - Dziś ankietę wysyła e-mailem wolontariuszka, a wypełniona wraca e-mailem.
-- Ustalone ze stowarzyszeniem (2026-12-09): ankieta jako formularz na stronie (na `/adopcja` i przy każdym kocie, z wpisanym kotem), zapisywana w bazie i przeglądana w panelu w zakładce „Ankiety”, bez wysyłki e-mailem. Czekamy na plik z prawdziwymi pytaniami ankiety.
+- Ustalone ze stowarzyszeniem (2026-12-09): ankieta jako formularz na stronie (na `/adopcja` i przy każdym kocie, z wpisanym kotem), zapisywana w bazie i przeglądana w panelu w zakładce „Ankiety”, bez wysyłki e-mailem. Zrobione (2026-12-10): formularz na `/adopcja` z pytaniami z prawdziwej ankiety (`src/lib/survey/questions.ts`), zakładka „Ankiety” w panelu.
 - Koty publikuje wolontariuszka w panelu, z telefonu.
 
 ## Capabilities and Constraints
 
-- Astro (SSR na Vercelu), Tailwind, Supabase. Strony publiczne: `/`, `/koty`, `/koty/[slug]`, 404.
-- Podstrony `/adopcja`, `/jak-pomoc`, `/o-nas`, `/kontakt`, `/polityka-prywatnosci` są w budowie. Linki do nich zostają.
+- Astro (SSR na Vercelu), Tailwind, Supabase. Strony publiczne: `/`, `/koty`, `/koty/[slug]`, `/adopcja` (kroki adopcji i ankieta), 404.
+- Podstrony `/jak-pomoc`, `/o-nas`, `/kontakt`, `/polityka-prywatnosci` są w budowie. Linki do nich zostają.
 - Telefon celowo nie jest na pierwszym planie: kociarnia jest przepełniona, a numer wyeksponowany na górze ściąga telefony od osób, które chcą oddać kota. Numery są w stopce i na stronie konkretnego kota.
-- Liczba kotów jest zmienna, od 0 do kilkunastu (obecnie 1, testowy). Strona musi dobrze działać przy 0, 1 i wielu kotach.
+- Kotów do adopcji jest ok. 50 i przybywa (w bazie deweloperskiej na razie 1, testowy). Filtry na `/koty` zostają zawsze widoczne.
 - Do czasu wdrożenia: wersja demo (`isDemo`) i blokada indeksowania (`noindex`) w `src/config/site.ts`.
-- Otwarte: pytania ankiety (czekamy na plik), adres stowarzyszenia, nazwa odbiorcy przelewu.
+- Otwarte: adres i pełna nazwa stowarzyszenia (też do klauzuli RODO ankiety), nazwa odbiorcy przelewu, reszta w `docs/do-ustalenia-ze-stowarzyszeniem.md`.
 
 ## Brand Commitments
 
