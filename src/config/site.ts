@@ -34,10 +34,20 @@ export const site = {
   noindex: true,
 } as const;
 
+/** Menu w nagłówku. „Jak pomóc” jest tam przyciskiem „Wesprzyj nas”, więc nie powtarzamy go w menu. */
 export const nav = [
   { href: '/koty', label: 'Koty do adopcji' },
-  { href: '/adopcja', label: 'Adopcja' },
+  { href: '/adopcja', label: 'Jak adoptować' },
+  { href: '/o-nas', label: 'O nas' },
+  { href: '/kontakt', label: 'Kontakt' },
+] as const;
+
+/** Linki w stopce: pełna lista, razem z „Jak pomóc”. */
+export const footerNav = [
+  { href: '/koty', label: 'Koty do adopcji' },
+  { href: '/adopcja', label: 'Jak adoptować' },
   { href: '/jak-pomoc', label: 'Jak pomóc' },
   { href: '/o-nas', label: 'O nas' },
   { href: '/kontakt', label: 'Kontakt' },
+  { href: '/polityka-prywatnosci', label: 'Polityka prywatności' },
 ] as const;

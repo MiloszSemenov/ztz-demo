@@ -22,7 +22,7 @@ const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 
     <span
       class:list={[
         'block font-extrabold tracking-[0.02em] tabular-nums select-all',
-        size === 'lg' ? 'text-4xl leading-tight sm:text-5xl' : 'text-xl leading-snug sm:text-2xl',
+        size === 'lg' ? 'text-[clamp(1.75rem,9vw,2.25rem)] leading-tight sm:text-5xl' : 'text-xl leading-snug sm:text-2xl',
       ]}
     >
       {value}

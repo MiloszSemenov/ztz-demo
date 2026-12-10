@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { nav, site } from '../config/site';
+import { footerNav, site } from '../config/site';
 import Placeholder from './Placeholder.astro';
 import logoMark from '../assets/brand/logo-mark.png';
 
 const year = new Date().getFullYear();
-const linkClass = 'text-muted underline-offset-4 hover:text-ink hover:underline';
+const isHome = Astro.url.pathname === '/';
+const linkClass = 'inline-flex min-h-11 items-center text-muted underline-offset-4 hover:text-ink hover:underline';
+// Cele dotyku co najmniej 44 px (osoby starsze, telefon).
+const contactLinkClass = 'inline-flex min-h-11 items-center font-semibold text-ink underline-offset-4 hover:underline';
 ---
 
 <footer class="mt-16 border-t border-line bg-white lg:mt-24">
@@ -15,19 +18,24 @@ const linkClass = 'text-muted underline-offset-4 hover:text-ink hover:underline'
         <Image src={logoMark} alt="" width={36} height={42} densities={[1, 2]} class="h-10 w-auto" />
         {site.name}
       </p>
-      <p class="mt-3 max-w-sm text-muted">{site.mission}</p>
-      <p class="mt-4 text-muted">
-        1,5% podatku: KRS <span class="font-bold text-ink tabular-nums">{site.krs}</span>
-      </p>
+      <p class="mt-3 max-w-sm text-lg text-muted">{site.mission}</p>
+      {
+        // Na stronie głównej KRS jest już w karcie 1,5% i w linii faktów tuż nad stopką.
+        !isHome && (
+          <p class="mt-4 text-muted">
+            1,5% podatku: KRS <span class="font-bold text-ink tabular-nums">{site.krs}</span>
+          </p>
+        )
+      }
     </div>
 
     <div>
       <h2 class="text-base font-bold">Kontakt</h2>
-      <ul class="mt-3 space-y-2 text-muted">
+      <ul class="mt-2 text-lg text-muted">
         {
           site.phones.map((phone) => (
             <li>
-              <a href={phone.href} class="font-semibold text-ink underline-offset-4 hover:underline">
+              <a href={phone.href} class={contactLinkClass}>
                 {phone.number}
               </a>{' '}
               ({phone.person})
@@ -35,12 +43,12 @@ const linkClass = 'text-muted underline-offset-4 hover:text-ink hover:underline'
           ))
         }
         <li>
-          <a href={`mailto:${site.email}`} class="font-semibold text-ink underline-offset-4 hover:underline">{site.email}</a>
+          <a href={`mailto:${site.email}`} class={contactLinkClass}>{site.email}</a>
         </li>
         <li>
           {
             site.facebookUrl ? (
-              <a href={site.facebookUrl} class="font-semibold text-ink underline-offset-4 hover:underline" rel="noopener">
+              <a href={site.facebookUrl} class={contactLinkClass} rel="noopener">
                 Facebook: /ztzszczecin
               </a>
             ) : (
@@ -53,9 +61,8 @@ const linkClass = 'text-muted underline-offset-4 hover:text-ink hover:underline'
 
     <nav aria-label="Stopka" class="sm:col-span-2 lg:col-span-1">
       <h2 class="text-base font-bold">Na stronie</h2>
-      <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-1">
-        {nav.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
-        <li><a href="/polityka-prywatnosci" class={linkClass}>Polityka prywatności</a></li>
+      <ul class="mt-2 grid grid-cols-2 gap-x-4 text-lg lg:grid-cols-1">
+        {footerNav.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
       </ul>
     </nav>
   </div>

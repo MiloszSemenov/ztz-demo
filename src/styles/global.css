@@ -46,19 +46,63 @@
   ::selection {
     @apply bg-ember-200;
   }
+  /* Strona publiczna: przyciski (Kopiuj, kropki galerii, filtry) pokazują „łapkę”, Tailwind domyślnie daje zwykły kursor. */
+  :where([data-site='public']) :is(button, summary, [role='button']):not(:disabled) {
+    cursor: pointer;
+  }
+  /* Strona publiczna: bez pojedynczych słów w ostatniej linii akapitów. */
+  :where([data-site='public']) p {
+    text-wrap: pretty;
+  }
 }
 
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
+/*
+  Przyciski. Panel zostaje przy miękkich pigułkach; strona publiczna (BaseLayout,
+  <html data-site="public">) ma przyciski wyraziste: zaokrąglony prostokąt, 800,
+  a główny ma twardy cień, który na hover lekko się unosi, a przy kliknięciu „wciska”.
+  Twardy cień tylko na przycisku głównym, nigdzie indziej.
+*/
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold whitespace-nowrap transition-colors;
+
+  :where([data-site='public']) & {
+    border-radius: 0.875rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition-property: color, background-color, border-color, box-shadow, translate;
+    transition-duration: 150ms;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: color, background-color, border-color;
+    }
+  }
 }
 @utility btn-primary {
   @apply btn bg-ember-700 text-white hover:bg-ember-800;
+
+  :where([data-site='public']) & {
+    box-shadow: 0 3px 0 var(--color-ember-900);
+
+    &:hover {
+      translate: 0 -1px;
+      box-shadow: 0 4px 0 var(--color-ember-900);
+    }
+    &:active {
+      translate: 0 2px;
+      box-shadow: 0 1px 0 var(--color-ember-900);
+    }
+  }
 }
 @utility btn-secondary {
   @apply btn border-2 border-ember-700 text-ember-800 hover:bg-ember-50;
+
+  :where([data-site='public']) & {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
 }
 @utility btn-dark {
   @apply btn bg-ink text-white hover:bg-ink-soft;

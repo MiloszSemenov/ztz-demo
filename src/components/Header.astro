@@ -11,7 +11,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 <!-- Nagłówek celowo nie jest „sticky”: zawsze na górze strony, nie zasłania treści na telefonie -->
 <header class="relative z-40 border-b border-line bg-cream">
   <div class="container-page flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
-    <a href="/" class="flex min-w-0 items-center gap-2.5 rounded" aria-label={`${site.name} — strona główna`}>
+    <a href="/" class="flex min-h-11 min-w-0 items-center gap-2.5 rounded" aria-label={`${site.name} — strona główna`}>
       <Image src={logoMark} alt="" width={40} height={46} densities={[1, 2]} loading="eager" class="h-10 w-auto shrink-0 lg:h-12" />
       <span class="text-[1.05rem] leading-[1.1] font-extrabold tracking-[-0.02em] sm:text-lg sm:leading-none sm:whitespace-nowrap">
         Zwierzęcy Telefon<br class="sm:hidden" /> Zaufania
@@ -37,10 +37,10 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     </nav>
 
     <div class="flex shrink-0 items-center gap-2">
-      <a href="/jak-pomoc" class="btn-primary hidden !min-h-11 sm:inline-flex">Wesprzyj nas</a>
+      <a href="/jak-pomoc" class="btn-secondary hidden !min-h-11 sm:inline-flex">Wesprzyj nas</a>
 
       <!-- Menu mobilne bez JavaScriptu -->
-      <details class="group xl:hidden">
+      <details class="group xl:hidden" data-mobile-menu>
         <summary
           class="-mr-2 flex size-12 cursor-pointer list-none items-center justify-center rounded-full hover:bg-ember-50 [&::-webkit-details-marker]:hidden"
           aria-label="Menu"
@@ -73,3 +73,19 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     </div>
   </div>
 </header>
+
+<script>
+  // Menu mobilne działa bez JS (<details>); skrypt tylko domyka je klawiszem Esc i dotknięciem poza menu.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  if (menu) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+  }
+</script>
