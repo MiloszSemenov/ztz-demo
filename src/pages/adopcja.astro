@@ -1,0 +1,111 @@
+---
+/**
+ * Jak adoptować: 3 kroki adopcji i ankieta przedadopcyjna (wysyłana do panelu, zakładka „Ankiety”).
+ * /adopcja?kot=slug#ankieta otwiera formularz z wpisanym kotem (tylko kot do adopcji albo zarezerwowany).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SurveyForm, { type SurveyCat } from '../components/survey/SurveyForm';
+import { adoptionSteps } from '../lib/adoption';
+import { monthsSince } from '../lib/cat-common';
+import { getCats } from '../lib/cats';
+import { getContent } from '../lib/content';
+import { sexAndAge } from '../lib/format';
+
+const [cats, contact] = await Promise.all([
+  getCats({ status: ['do_adopcji', 'zarezerwowany'] }).catch((error) => {
+    console.error('[adopcja] lista kotów', error);
+    return [];
+  }),
+  getContent('contact'),
+]);
+
+const surveyCats: SurveyCat[] = cats.map((cat) => ({
+  slug: cat.slug,
+  name: cat.name,
+  meta: sexAndAge(cat),
+  thumb: cat.photos[0]?.srcSm ?? null,
+  reserved: cat.status === 'zarezerwowany',
+  isKitten: cat.birthDate ? monthsSince(cat.birthDate) < 12 : null,
+}));
+
+const requested = Astro.url.searchParams.get('kot') ?? '';
+const initialCat = surveyCats.some((cat) => cat.slug === requested) ? requested : '';
+const steps = adoptionSteps();
+const firstPhone = contact.phones[0]?.number ?? null;
+---
+
+<BaseLayout
+  title="Jak adoptować kota"
+  description="Adopcja kota ze Zwierzęcego Telefonu Zaufania w Szczecinie w trzech krokach. Zacznij od ankiety przedadopcyjnej na stronie."
+>
+  <div class="container-page grid gap-10 pt-6 pb-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:pt-12 lg:pb-24">
+    <div class="lg:sticky lg:top-8 lg:self-start">
+      <h1 class="text-[2.6rem] leading-[0.98] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]">Jak adoptować kota</h1>
+      <p class="mt-4 max-w-xl text-lg sm:text-xl">
+        Każdy kot od nas trafia do nowego domu w trzech krokach. Zaczynamy od ankiety, którą wypełnisz na tej stronie.
+      </p>
+
+      <h2 class="sr-only">Jak wygląda adopcja</h2>
+      <ol class="mt-6 grid gap-4">
+        {
+          steps.map((step, i) => (
+            <li class="flex items-start gap-3 text-lg">
+              <span
+                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-ember-100 font-extrabold text-ember-900 tabular-nums"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <span class:list={[i === 0 && 'font-semibold']}>{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-7 grid gap-3 sm:flex lg:hidden">
+        <a href="#ankieta" class="btn-primary">
+          Wypełnij ankietę
+          <Icon name="arrow-down" class="size-5" />
+        </a>
+        <a href="/koty" class="btn-secondary">Zobacz koty do adopcji</a>
+      </div>
+      <p class="mt-6 hidden text-muted lg:block">
+        Nie wybrałeś/aś jeszcze kota? <a href="/koty" class="link">Zobacz koty do adopcji</a>. Kota możesz też wskazać później.
+      </p>
+    </div>
+
+    <section id="ankieta" class="scroll-mt-4 border-t border-line pt-8 lg:border-0 lg:pt-0" aria-labelledby="ankieta-tytul">
+      <h2 id="ankieta-tytul" class="text-[1.75rem] sm:text-4xl">Ankieta przedadopcyjna</h2>
+      <div class="mt-3 max-w-2xl text-lg">
+        <p>
+          Ten kwestionariusz został stworzony po to, abyś naprawdę zrozumiał/a odpowiedzialność, jaką na siebie bierzesz. Nie ma na celu
+          zniechęcić Cię w jakikolwiek sposób, ale pomóc podjąć świadomą, dojrzałą decyzję.
+        </p>
+        <details class="group mt-2">
+          <summary class="link inline-flex min-h-11 list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
+            <span class="group-open:hidden">Czytaj dalej</span>
+            <span class="hidden group-open:inline">Zwiń</span>
+            <Icon name="chevron-down" class="size-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <p class="mt-1">
+            Prosimy o szczerą odpowiedź na wszystkie pytania. Każda udzielona przez Ciebie odpowiedź zostanie przeanalizowana przez osobę
+            przeprowadzającą adopcję, tak by być pewnym, że jest to decyzja słuszna — zarówno dla zwierzaka, jak i dla Ciebie.
+          </p>
+          <p class="mt-3">Rezerwujemy sobie prawo nieprzeprowadzenia adopcji, jeśli uznamy, że nie jest ona korzystna dla kota.</p>
+        </details>
+        <p class="mt-2 text-base text-muted">5 krótkich kroków, ok. 15 minut. Wszystkie pytania są obowiązkowe, chyba że przy pytaniu jest inaczej.</p>
+      </div>
+
+      <div class="-mx-4 mt-6 border-y border-line bg-white px-4 py-6 sm:mx-0 sm:rounded-[1.5rem] sm:border-0 sm:p-8 sm:ring-1 sm:ring-line">
+        <SurveyForm client:load cats={surveyCats} initialCat={initialCat} phone={firstPhone} />
+        <noscript>
+          <p class="text-lg">
+            Ankieta działa tylko z włączonym JavaScriptem. Możesz też zadzwonić{firstPhone && <> pod numer <strong class="tabular-nums">{firstPhone}</strong></>}
+            {contact.email && <> albo napisać na <strong>{contact.email}</strong></>}.
+          </p>
+        </noscript>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
