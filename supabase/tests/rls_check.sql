@@ -40,9 +40,14 @@ begin
   if exists (select 1 from public.fundraisers where id = '00000000-0000-4000-8000-0000000000f1') then
     raise exception 'BŁĄD: gość widzi wyłączoną zbiórkę';
   end if;
-  if exists (select 1 from public.profiles) then
-    raise exception 'BŁĄD: gość widzi profile użytkowników';
-  end if;
+  -- Gość nie ma prawa SELECT do profili: baza odpowiada „permission denied”.
+  begin
+    if exists (select 1 from public.profiles) then
+      raise exception 'BŁĄD: gość widzi profile użytkowników';
+    end if;
+    raise exception 'BŁĄD: gość może czytać tabelę profili';
+  exception when insufficient_privilege then null;
+  end;
   begin
     insert into public.cats (name, sex) values ('RLS Włamanie', 'kotka');
     raise exception 'BŁĄD: gość może dodać kota';
