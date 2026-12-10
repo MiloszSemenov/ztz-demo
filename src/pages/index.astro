@@ -29,13 +29,28 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
     icon: 'hand',
   },
 ];
+
+/**
+ * Słowa w nagłówku hero: wjeżdżają od dołu, jeden obieg i zatrzymanie na „domu”.
+ * Wszystkie leżą w jednej komórce siatki, więc miejsce ma szerokość najdłuższego
+ * i nagłówek nigdy nie zmienia układu ani wysokości. Pierwsze słowo = to, co widać bez JS.
+ */
+const heroWords = ['domu', 'rodziny', 'opieki', 'przyjaciela'];
 ---
 
 <BaseLayout title={site.name} description={`${site.tagline} Zobacz koty do adopcji i dowiedz się, jak możesz pomóc.`}>
   <!-- HERO -->
   <section class="container-page hero">
     <div>
-      <h1 class="hero-title">Każdy kot zasługuje <span class="text-ember-700">na dom</span></h1>
+      <h1 class="hero-title">
+        <span class="sr-only">Koty z naszej kociarni szukają domu</span>
+        <span aria-hidden="true">
+          Koty z naszej kociarni szukają
+          <span class="hero-words" data-hero-words>
+            {heroWords.map((word, i) => <span class:list={['hero-word', i === 0 && 'is-active']}>{word}</span>)}
+          </span>
+        </span>
+      </h1>
       <p class="hero-lead">{site.tagline}</p>
       <div class="mt-7 grid grid-cols-2 gap-3 sm:flex md:grid lg:flex">
         <a href="/koty" class="btn-primary !px-3 sm:!px-6">
@@ -78,7 +93,7 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
         <div class="container-page">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 id="koty-heading" class="text-[1.75rem] sm:text-4xl">Czekają na dom</h2>
-            <a href="/koty" class="link">Wszystkie koty ({waitingCount})</a>
+            <a href="/koty" class="link inline-flex min-h-11 items-center">Wszystkie koty ({waitingCount})</a>
           </div>
 
           {/* Telefon/tablet: poziomy karuzel ze scroll-snap; desktop: jeden rząd */}
@@ -96,7 +111,15 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
               </ul>
             ) : (
               <p class="mt-6 max-w-xl text-lg text-muted">
-                Wkrótce pokażemy tu koty, które szukają domu. Zajrzyj na listę wszystkich kotów albo zadzwoń do nas.
+                Wkrótce pokażemy tu koty, które szukają domu.
+                {site.facebookUrl ? (
+                  <>
+                    Nowe koty pokazujemy też na naszym{' '}
+                    <a href={site.facebookUrl} class="link" rel="noopener">Facebooku</a>.
+                  </>
+                ) : (
+                  'Nowe koty pokazujemy też na naszym Facebooku.'
+                )}
               </p>
             )
           }
@@ -115,13 +138,29 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
 
     <div class="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-6">
       <!-- 1,5% -->
-      <article class="flex flex-col justify-between gap-8 rounded-[1.5rem] bg-ink p-6 text-white sm:p-10 lg:row-span-2">
+      <article class="flex flex-col gap-7 rounded-[1.5rem] bg-ink p-6 text-white sm:p-10 lg:row-span-2">
         <div>
           <h3 class="text-3xl sm:text-4xl">Przekaż 1,5% podatku</h3>
-          <p class="mt-4 text-lg leading-relaxed text-white/85">
-            To nic nie kosztuje, a dla nas to główne źródło utrzymania. Wpisz nasz numer KRS w zeznaniu
-            podatkowym PIT, w części „Wniosek o przekazanie 1,5% podatku”.
-          </p>
+          <p class="mt-4 text-lg leading-relaxed text-white/85">To nic Cię nie kosztuje, a dla kotów znaczy bardzo dużo.</p>
+          <ol class="mt-6 grid gap-3 text-lg text-white/90">
+            {
+              [
+                'Otwórz zeznanie PIT, także w usłudze Twój e-PIT.',
+                'Znajdź część „Wniosek o przekazanie 1,5% podatku”.',
+                'Wpisz nasz numer KRS:',
+              ].map((step, i) => (
+                <li class="flex items-start gap-3">
+                  <span
+                    class="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/15 font-extrabold text-white tabular-nums"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))
+            }
+          </ol>
         </div>
         <div class="rounded-2xl bg-white/10 p-4 pl-5 ring-1 ring-white/25">
           <CopyValue label="Numer KRS" value={site.krs} tone="on-dark" />
@@ -135,7 +174,7 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
         <div class="mt-5 text-ember-900">
           <CopyValue label="Numer konta" value={site.bankAccount} size="md" />
         </div>
-        <p class="mt-4 text-[0.95rem] text-ember-900">
+        <p class="mt-4 text-ember-900">
           <span class="font-bold">Tytuł przelewu:</span> Darowizna na cele statutowe
         </p>
       </article>
@@ -146,12 +185,12 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
             <li class="group relative flex items-center gap-4 rounded-2xl bg-white px-5 py-4.5 transition-colors hover:bg-ember-100 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ember-700 motion-reduce:transition-none">
               <Icon name={way.icon} class="size-8 shrink-0 text-ember-700" strokeWidth={1.8} />
               <div class="min-w-0 flex-1">
-                <h3 class="text-xl leading-tight whitespace-nowrap">
+                <h3 class="text-xl leading-tight">
                   <a href={way.href} class="after:absolute after:inset-0 focus-visible:outline-none">
                     {way.title}
                   </a>
                 </h3>
-                <p class="mt-1 leading-snug text-muted">{way.text}</p>
+                <p class="mt-1 text-lg leading-snug text-muted">{way.text}</p>
               </div>
               <Icon
                 name="arrow-right"
@@ -172,10 +211,18 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
         Wypełnij formularz adopcyjny, a skontaktujemy się z Tobą i opowiemy więcej o kocie.
       </p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-        <a href="/adopcja" class="btn bg-white text-ink hover:bg-ember-50">Jak wygląda adopcja</a>
-        <a href="/koty" class="btn border-2 border-white/70 text-white hover:bg-white/10">Przeglądaj koty</a>
+        <!-- Na karmelowym tle domyślny karmelowy obrys fokusu byłby niewidoczny, więc tu jest biały -->
+        <a href="/adopcja" class="btn bg-white text-ink hover:bg-ember-50 focus-visible:outline-white">Jak wygląda adopcja</a>
+        <a href="/koty" class="btn border-2 border-white/70 text-white hover:bg-white/10 focus-visible:outline-white">Przeglądaj koty</a>
       </div>
     </div>
+
+    <!-- Prawdziwe fakty o stowarzyszeniu, spokojnie, jak podpis (bez opinii i statystyk) -->
+    <ul class="mt-6 flex flex-col gap-1.5 font-semibold text-muted sm:flex-row sm:flex-wrap sm:gap-y-1.5" aria-label="O stowarzyszeniu">
+      <li>Działamy w Szczecinie od {site.foundedYear} roku</li>
+      <li class="sm:before:mx-3 sm:before:font-extrabold sm:before:text-ember-500 sm:before:content-['·']">Organizacja pożytku publicznego</li>
+      <li class="tabular-nums sm:before:mx-3 sm:before:font-extrabold sm:before:text-ember-500 sm:before:content-['·']">KRS {site.krs}</li>
+    </ul>
   </section>
 </BaseLayout>
 
@@ -262,6 +309,8 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
     rotate: -2deg;
   }
   .hero-tag strong {
+    max-width: 14ch;
+    text-wrap: balance;
     font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -270,7 +319,7 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--color-ember-800);
   }
@@ -295,10 +344,58 @@ const ways: { title: string; text: string; href: string; icon: IconName }[] = [
   @media (min-width: 1024px) {
     .hero { gap: 4rem; }
   }
+  /* Słowa w hero: wszystkie w jednej komórce, widoczne tylko aktywne */
+  .hero-words {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: top;
+    /* miejsce na ogonki (j, p, y) bez zmiany wysokości linii */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .hero-word {
+    grid-area: 1 / 1;
+    translate: 0 100%;
+    opacity: 0;
+    transition:
+      translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s ease;
+  }
+  .hero-word.is-active {
+    translate: 0 0;
+    opacity: 1;
+  }
+  .hero-word.is-out {
+    translate: 0 -100%;
+  }
   @media (prefers-reduced-motion: reduce) {
     .hero-card {
       animation: none;
       transition: none;
     }
+    .hero-word {
+      transition: none;
+    }
   }
 </style>
+
+<script>
+  // Jeden obieg: domu → rodziny → opieki → przyjaciela → domu, potem stoi. Przy „ogranicz ruch” zostaje „domu”.
+  const box = document.querySelector<HTMLElement>('[data-hero-words]');
+  const words = box ? [...box.children] : [];
+  if (words.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const order = [...words.keys(), 0].slice(1);
+    let current = 0;
+    const step = () => {
+      const next = order.shift();
+      if (next === undefined) return;
+      const leaving = words[current];
+      leaving.classList.replace('is-active', 'is-out');
+      words[next].classList.add('is-active');
+      setTimeout(() => leaving.classList.remove('is-out'), 600);
+      current = next;
+      setTimeout(step, 2600);
+    };
+    setTimeout(step, 2600);
+  }
+</script>

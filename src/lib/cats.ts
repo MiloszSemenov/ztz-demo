@@ -6,6 +6,7 @@
  */
 import { publicUrl, variantsOf } from './photos';
 import type { Sex, Status, TestResult, YesNo } from './cat-common';
+import { isLongWaiting } from './format';
 import { storagePublicBase } from './supabase/config';
 import { getPublicSupabase } from './supabase/public';
 import type { Cat, CatPhoto } from './types';
@@ -187,7 +188,31 @@ export async function getHomeCats(count = 3): Promise<{ hero?: Cat; featured: Ca
   const available = all.filter((cat) => cat.status === 'do_adopcji' && hasPhoto(cat));
   const hero = available.find((cat) => cat.featured) ?? available[0];
   const others = available.filter((cat) => cat !== hero);
-  const featured = others.slice(0, count);
+  const featured = pickWithLongWaiting(others, count);
   const waitingCount = all.filter((cat) => cat.status !== 'adoptowany').length;
   return { hero, featured, waitingCount };
+}
+
+/**
+ * `count` kotów z listy w jej kolejności, ale jeśli wśród nich nie ma żadnego
+ * „długo czeka na dom”, a na liście jest, to ostatnie miejsce dostaje najdłużej czekający.
+ */
+function pickWithLongWaiting(cats: Cat[], count: number): Cat[] {
+  const picked = cats.slice(0, count);
+  if (picked.length < count || picked.some((cat) => isLongWaiting(cat))) return picked;
+  const longWaiting = cats.find((cat) => isLongWaiting(cat));
+  return longWaiting ? [...picked.slice(0, count - 1), longWaiting] : picked;
+}
+
+/**
+ * „Poznaj też” na stronie kota: inne koty do adopcji ze zdjęciem (bez tego kota),
+ * z pierwszeństwem dla długo czekających. Zwraca też, ile kotów czeka na dom.
+ */
+export async function getOtherCats(excludeId: string, count = 3): Promise<{ cats: Cat[]; waitingCount: number }> {
+  const all = await getCats();
+  const available = all.filter((cat) => cat.id !== excludeId && cat.status === 'do_adopcji' && hasPhoto(cat));
+  const longWaiting = available.filter((cat) => isLongWaiting(cat));
+  const rest = available.filter((cat) => !isLongWaiting(cat));
+  const waitingCount = all.filter((cat) => cat.status !== 'adoptowany').length;
+  return { cats: [...longWaiting.slice(0, 1), ...rest, ...longWaiting.slice(1)].slice(0, count), waitingCount };
 }
