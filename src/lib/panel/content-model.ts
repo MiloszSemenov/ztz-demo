@@ -43,7 +43,7 @@ export function validateContact(form: ContactFormValue): ContactErrors {
   });
   if (Object.keys(phoneErrors).length) errors.phones = phoneErrors;
   if (!isEmail(form.email)) errors.email = 'Wpisz adres e-mail, np. ztzszczecin@wp.pl.';
-  if (!formatAccount(form.bankAccount)) errors.bankAccount = 'Numer konta ma 26 cyfr. Sprawdź, czy żadnej nie brakuje.';
+  if (!formatAccount(form.bankAccount)) errors.bankAccount = 'Numer konta ma 26 cyfr. Sprawdź, czy żadnej nie brakuje ani nie ma za dużo.';
   if (!form.transferTitle.trim()) errors.transferTitle = 'Wpisz tytuł przelewu.';
   else if (form.transferTitle.trim().length > TRANSFER_TITLE_MAX) errors.transferTitle = `Tytuł może mieć najwyżej ${TRANSFER_TITLE_MAX} znaków.`;
   if (form.recipient.trim().length > RECIPIENT_MAX) errors.recipient = `Nazwa może mieć najwyżej ${RECIPIENT_MAX} znaków.`;

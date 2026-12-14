@@ -16,6 +16,13 @@ import {
   type FundraiserRow,
 } from '../../lib/panel/fundraiser-model';
 import { ConfirmDialog, Icon, postJson, Toast, useToast } from './ui';
+import { shelter } from '../../config/shelter';
+
+/** Podpowiedź o tytule przelewu według wzoru z src/config/shelter.ts. */
+const TRANSFER_TITLE_HINT =
+  shelter.fundraiserTransferTitle.value === '{zbiórka}'
+    ? 'tytułem przelewu będzie tytuł zbiórki'
+    : `tytułem przelewu będzie „${shelter.fundraiserTransferTitle.value.replace('{zbiórka}', 'tytuł zbiórki')}”`;
 
 export interface FundraiserCatOption {
   id: string;
@@ -195,7 +202,7 @@ export default function FundraiserForm({ initial, cats }: Props) {
           </select>
         </Field>
 
-        <Field id="f-pomagamUrl" label="Link do zbiórki na pomagam.pl" hint="Bez linku przy zbiórce pokażemy numer konta, a tytułem przelewu będzie tytuł zbiórki." error={errors.pomagamUrl}>
+        <Field id="f-pomagamUrl" label="Link do zbiórki na pomagam.pl" hint={`Bez linku przy zbiórce pokażemy numer konta, a ${TRANSFER_TITLE_HINT}.`} error={errors.pomagamUrl}>
           <input
             id="f-pomagamUrl"
             type="url"
