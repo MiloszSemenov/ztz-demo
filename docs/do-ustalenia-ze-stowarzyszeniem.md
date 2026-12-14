@@ -23,8 +23,18 @@ Jedna lista pytań do stowarzyszenia, do zadania naraz. Przy każdym punkcie: co
 
 12. **Dary rzeczowe: gdzie i kiedy można je przynieść** (adres, godziny, czy trzeba się wcześniej umówić). Teraz na karcie „Przynieś dary” jest żółte „[do uzupełnienia]”. Zmiana: `src/pages/jak-pomoc.astro`, karta `#dary`.
 13. **Lista zadań wolontariusza.** Na stronie: dowożenie kotów do weterynarza, dokarmianie kotów wolno żyjących, pomoc przy zbiórkach karmy. Czy jest aktualna i czy czegoś brakuje? Zmiana: panel → Strona → Wolontariat.
-14. **Kot do oddania albo znaleziony kot: co mówimy takim osobom** i dokąd je kierujemy (np. schronisko, inne organizacje). Teraz na /kontakt jest zdanie „Nasza kociarnia jest teraz pełna.” i żółte „[do uzupełnienia]”. Czy kociarnia jest pełna na stałe, czy to zdanie trzeba będzie zmieniać? Zmiana: `src/pages/kontakt.astro`.
+14. **Kot do oddania albo znaleziony kot: co mówicie takim osobom, zwłaszcza gdy kociarnia jest pełna?** Dokąd je odsyłacie (np. schronisko, inne organizacje)? Czy mimo wszystko czasem bierzecie kota? Teraz na /kontakt jest tylko: „Zadzwoń do nas. Powiemy, co możesz zrobić i jakie są kolejne kroki.” Zmiana: `src/pages/kontakt.astro`.
+    - **Pytanie uzupełniające (po odpowiedzi):** czy pokazywać to na stronie na bieżąco? Na przykład przy 50 kotach /kontakt pisze, że kociarnia jest pełna i dokąd się zwrócić, a poniżej tej liczby tylko „zadzwoń”. Jaka liczba kotów oznacza pełną kociarnię?
 15. **Tekst „Kim jesteśmy”** na /o-nas: kilka zdań o stowarzyszeniu (kto je tworzy, jak powstało, co jest ważne). Zmiana: `src/pages/o-nas.astro`.
 16. **Jak pomagacie kotom wolno żyjącym** (np. dokarmianie, kastracje, leczenie), 2–4 zdania na /o-nas. Mile widziane zdjęcie kociarni albo karmiska. Zmiana: `src/pages/o-nas.astro`.
 17. **Tytuł przelewu przy zbiórce.** Gdy zbiórka nie ma linku do pomagam.pl, strona pokazuje przy niej numer konta, a jako tytuł przelewu tytuł zbiórki (np. „Zbieramy na operację łapy”). Czy taki tytuł wystarczy, żeby rozpoznać wpłatę, czy wolą inny (np. „Darowizna: zbiórka …”)? Zmiana: `src/components/FundraiserBlock.astro`.
 18. **Jak długo trzymacie e-maile i wiadomości z Facebooka.** Potrzebne do polityki prywatności („Gdy do nas piszesz”). Zmiana: `src/pages/polityka-prywatnosci.astro`, sekcja `#wiadomosci`.
+
+## Polityka prywatności (wszystkie niewiadome w jednym miejscu)
+
+Strona `/polityka-prywatnosci` czeka na odpowiedzi z punktów **1** (nazwa i adres), **2** (kontakt w sprawie danych), **5** (jak długo trzymać ankiety) i **18** (jak długo trzymać e-maile i wiadomości). Do tego:
+
+19. **Kto w stowarzyszeniu czyta ankiety?** Strona pisze: „tylko osoby ze stowarzyszenia, które prowadzą adopcje”. Czy to prawda, czy czytają je wszyscy wolontariusze?
+20. **Czy dane z ankiety trafiają gdzieś poza panel?** Na przykład wydruk, przesłanie w Messengerze albo mailem, przekazanie innej organizacji lub weterynarzowi. Jeśli tak, trzeba to dopisać w polityce.
+21. **Wiadomości przez Facebooka.** Czy prowadzicie rozmowy w Messengerze? Strona pisze o nich razem z e-mailami. Jeśli z Messengera nie korzystacie, zdanie trzeba usunąć.
+22. **Telefony.** Czy zapisujecie gdzieś dane osób, które dzwonią (imię, numer, sprawa)? Jeśli tak, trzeba to dopisać w polityce.

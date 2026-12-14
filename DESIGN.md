@@ -222,18 +222,18 @@ components:
 
 Strona ma działać jak wizyta w kociarni stowarzyszenia: ciepło, domowo, z kotami na pierwszym planie i ludźmi w tle. Kremowe tło jak ciepłe światło, pomarańcz wzięty z logo i ciepła, prawie brązowa czerń zamiast zimnej szarości. Typografia jest gruba i pewna siebie (Schibsted Grotesk 800), a tekst prosty i mówi na „Ty”.
 
-Kompozycja jest przewiewna i czytelna na telefonie: duże cele dotyku (48 px), sekcje oddzielone oddechem i tłem (krem / biel), zdjęcia kotów w zaokrąglonych kadrach. Tam, gdzie strona zbiera kilka sposobów działania (wsparcie na stronie głównej, „Jak pomóc”, „Kontakt”), bloki tworzą kolorowe „bento”: karty w karmelu, złocistym i bieli, z przechylonymi naklejkami-ikonami i prawdziwymi zdjęciami kotów.
+Kompozycja jest przewiewna i czytelna na telefonie: duże cele dotyku (48 px), sekcje oddzielone oddechem i tłem (krem / biel), zdjęcia kotów w zaokrąglonych kadrach. Strona oddycha: luźny tekst na kremie przeplata się z kilkoma kontenerami tam, gdzie naprawdę coś grupują. Wzorcem balansu są strona główna i /adopcja.
 
-Odrzucone: płaski, redakcyjny układ z samych linii i list (testowany w makiecie, oceniony jako nieczytelny); wygląd szablonu z AI (dzielony hero z ogólnym sloganem, cień i pływająca pigułka bez powodu); białe „kapsułki z AI” (biała karta z cienką obwódką, bez ikony i bez koloru).
+Odrzucone: płaski, redakcyjny układ z samych linii i list (testowany w makiecie, oceniony jako nieczytelny); wygląd szablonu z AI (dzielony hero z ogólnym sloganem, cień i pływająca pigułka bez powodu); białe „kapsułki z AI” (biała karta z cienką obwódką, bez ikony i bez koloru); „tęcza” kolorowych kart i wszystko zamknięte w kontenerach, bez hierarchii (podstrony z 2026-12-14, odrzucone przez właściciela).
 
-**Zasada „Żywe, nie płaskie”.** Każda nowa strona publiczna jest żywa: kolorowe powierzchnie kart (karmel z białym tekstem, złocisty z ciemnym tekstem, biel), przechylone naklejki z ikonami i prawdziwe zdjęcia kotów. Decyzja właściciela (2026-12) dla nowej pracy.
+**Zasada „Żywe, ale spokojne”.** Kolor jest akcentem i pomaga czytać, nie wypełnia każdej powierzchni. Życie dają prawdziwe zdjęcia kotów, ikony i pojedyncze akcenty (karmel, pomarańcz z logo), a nie tęcza kolorowych kart. Na stronie najwyżej jedna mocna powierzchnia oprócz wyróżnienia w ciepłej czerni. Każda strona ma jedno wyraźne pierwsze działanie; reszta jest mniej głośna. Zanim dodasz kontener, sprawdź, czy wystarczy nagłówek, linia albo odstęp. Decyzja właściciela (2026-12-14), zastępuje wcześniejsze „Żywe, nie płaskie”.
 
 **Key Characteristics:**
 - Krem, ciepła czerń i pomarańcz z logo; zero zimnych szarości.
 - Grube, zwarte nagłówki (800, -0.02em), czytelne ciało 18 px.
 - Wyraziste przyciski (zaokrąglony prostokąt, 800, główny z twardym cieniem), miękkie zaokrąglenia kart i zdjęć.
 - Koty i ich zdjęcia są głównym elementem każdej strony.
-- Żywe, nie płaskie: kolorowe karty, przechylone naklejki, zdjęcia w ramkach.
+- Żywe, ale spokojne: zdjęcia kotów i akcenty koloru, dużo oddechu, mało kontenerów, jasna hierarchia.
 - Telefon w ręku: cele dotyku ≥ 44–48 px, układ jednokolumnowy do 768 px.
 
 ## Colors
@@ -388,7 +388,8 @@ Duża liczba w `tabular-nums` z przyciskiem „Kopiuj”, który zmienia się na
 ### Do:
 - **Do** trzymać koty i ich zdjęcia na pierwszym planie każdej strony.
 - **Do** używać palonego karmelu (#a3560d) dla przycisków głównych i ciepłej czerni (#1f1a17) dla tekstu.
-- **Do** budować nowe strony publiczne z kolorowych kart (karmel, złocisty #f2a141, biel), przechylonych naklejek i prawdziwych zdjęć kotów.
+- **Do** budować nowe strony publiczne jak stronę główną i /adopcja: luźny tekst, kilka kontenerów tam, gdzie grupują, zdjęcia kotów i akcenty koloru; jedno wyraźne pierwsze działanie.
+- **Don't** robić „tęczy”: rzędu kart w różnych kolorach, w których wszystko jest równie głośne. Złocisty #f2a141 najwyżej raz na stronie, nigdy na stronach do czytania (polityka prywatności).
 - **Do** dawać na ciemnym tle biały przycisk główny z twardym cieniem, a „Kopiuj” zawsze jako biały przycisk z ramką.
 - **Do** dawać cele dotyku co najmniej 44 px (przyciski 48 px).
 - **Do** projektować dla 0, 1 i wielu kotów.
