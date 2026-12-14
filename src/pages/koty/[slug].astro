@@ -399,9 +399,9 @@ const markClass: Record<Mark, string> = {
       transition: none;
     }
   }
-  /* Miejsce na przyklejony przycisk, żeby nie zasłaniał końca stopki. */
+  /* Miejsce na przyklejony przycisk, żeby nie zasłaniał końca stopki (w stopce, żeby miało jej białe tło). */
   @media (max-width: 1023.98px) {
-    :global(body:has(.adopt-bar)) {
+    :global(body:has(.adopt-bar) > footer) {
       padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
     }
   }
