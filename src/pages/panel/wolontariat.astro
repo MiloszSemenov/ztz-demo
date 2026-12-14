@@ -1,8 +1,13 @@
 ---
+/** Panel → Strona → Wolontariat: tekst na karcie „Zostań wolontariuszem” na stronie „Jak pomóc”. */
 import PanelLayout from '../../layouts/PanelLayout.astro';
+import { VolunteeringForm } from '../../components/panel/ContentForms';
+import { getContent } from '../../lib/content';
+
+const volunteering = await getContent('volunteering');
 ---
 
 <PanelLayout title="Wolontariat" back={{ href: '/panel/strona', label: 'Strona' }}>
   <h1 class="text-3xl">Wolontariat</h1>
-  <p class="mt-4 rounded-3xl bg-white p-5 text-muted ring-1 ring-line">Ta część panelu jest w przygotowaniu.</p>
+  <VolunteeringForm client:load initialText={volunteering.text} />
 </PanelLayout>

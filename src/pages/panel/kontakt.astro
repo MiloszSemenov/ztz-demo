@@ -1,8 +1,23 @@
 ---
+/**
+ * Panel → Strona → Dane kontaktowe i do wpłat. Zapis trafia do site_content („contact” i „donation”),
+ * a czytają je stopka, /kontakt, /jak-pomoc i karta wpłaty na stronie głównej.
+ */
 import PanelLayout from '../../layouts/PanelLayout.astro';
+import { ContactForm } from '../../components/panel/ContentForms';
+import { getContent } from '../../lib/content';
+
+const [contact, donation] = await Promise.all([getContent('contact'), getContent('donation')]);
+const initial = {
+  phones: contact.phones,
+  email: contact.email,
+  bankAccount: donation.bankAccount,
+  transferTitle: donation.transferTitle,
+  recipient: donation.recipient ?? '',
+};
 ---
 
 <PanelLayout title="Dane kontaktowe i do wpłat" back={{ href: '/panel/strona', label: 'Strona' }}>
   <h1 class="text-3xl">Dane kontaktowe i do wpłat</h1>
-  <p class="mt-4 rounded-3xl bg-white p-5 text-muted ring-1 ring-line">Ta część panelu jest w przygotowaniu.</p>
+  <ContactForm client:load initial={initial} />
 </PanelLayout>

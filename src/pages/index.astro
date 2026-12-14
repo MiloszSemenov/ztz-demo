@@ -5,9 +5,10 @@ import CatImage from '../components/CatImage.astro';
 import CopyValue from '../components/CopyValue.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import { getHomeCats } from '../lib/cats';
+import { getContent } from '../lib/content';
 import { site } from '../config/site';
 
-const { hero, featured, waitingCount } = await getHomeCats(3);
+const [{ hero, featured, waitingCount }, donation] = await Promise.all([getHomeCats(3), getContent('donation')]);
 
 const ways: { title: string; text: string; href: string; icon: IconName }[] = [
   {
@@ -172,10 +173,10 @@ const heroWords = ['domu', 'rodziny', 'opieki', 'przyjaciela'];
         <h3 class="text-2xl">Wpłata na konto</h3>
         <p class="mt-2 text-ember-900">Każda, nawet najmniejsza wpłata pomaga nam opiekować się kotami.</p>
         <div class="mt-5 text-ember-900">
-          <CopyValue label="Numer konta" value={site.bankAccount} size="md" />
+          <CopyValue label="Numer konta" value={donation.bankAccount} size="md" />
         </div>
         <p class="mt-4 text-ember-900">
-          <span class="font-bold">Tytuł przelewu:</span> Darowizna na cele statutowe
+          <span class="font-bold">Tytuł przelewu:</span> {donation.transferTitle}
         </p>
       </article>
 

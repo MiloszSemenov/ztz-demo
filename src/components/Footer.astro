@@ -1,10 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { footerNav, site } from '../config/site';
+import { getContent, telHref } from '../lib/content';
 import Placeholder from './Placeholder.astro';
 import logoMark from '../assets/brand/logo-mark.png';
 
 const year = new Date().getFullYear();
+// Telefony i e-mail z panelu (Strona → Dane kontaktowe), jak na /kontakt.
+const contact = await getContent('contact');
 const isHome = Astro.url.pathname === '/';
 const linkClass = 'inline-flex min-h-11 items-center text-muted underline-offset-4 hover:text-ink hover:underline';
 // Cele dotyku co najmniej 44 px (osoby starsze, telefon).
@@ -33,18 +36,24 @@ const contactLinkClass = 'inline-flex min-h-11 items-center font-semibold text-i
       <h2 class="text-base font-bold">Kontakt</h2>
       <ul class="mt-2 text-lg text-muted">
         {
-          site.phones.map((phone) => (
+          contact.phones.map((phone) => (
             <li>
-              <a href={phone.href} class={contactLinkClass}>
+              <a href={telHref(phone.number)} class={contactLinkClass}>
                 {phone.number}
-              </a>{' '}
-              ({phone.person})
+              </a>
+              {phone.person && ` (${phone.person})`}
             </li>
           ))
         }
-        <li>
-          <a href={`mailto:${site.email}`} class={contactLinkClass}>{site.email}</a>
-        </li>
+        {
+          contact.email && (
+            <li>
+              <a href={`mailto:${contact.email}`} class={contactLinkClass}>
+                {contact.email}
+              </a>
+            </li>
+          )
+        }
         <li>
           {
             site.facebookUrl ? (
