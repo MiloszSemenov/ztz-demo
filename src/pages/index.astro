@@ -163,7 +163,8 @@ const heroWords = ['domu', 'rodziny', 'opieki', 'przyjaciela'];
             }
           </ol>
         </div>
-        <div class="rounded-2xl bg-white/10 p-4 pl-5 ring-1 ring-white/25">
+        <!-- mt-auto: na komputerze karta jest wyższa od treści, KRS siada na dole zamiast zostawiać pustkę pod spodem -->
+        <div class="mt-auto rounded-2xl bg-white/10 p-4 pl-5 ring-1 ring-white/25">
           <CopyValue label="Numer KRS" value={site.krs} tone="on-dark" />
         </div>
       </article>

@@ -16,6 +16,7 @@ colors:
   warm-ink-soft: "#2e2824"
   warm-muted: "#5c534c"
   warm-line: "#ece3d8"
+  field-border: "#8c8177"
   white: "#ffffff"
   placeholder-bg: "#fef3c7"
   placeholder-ink: "#78350f"
@@ -241,6 +242,7 @@ Ciepła, „piekarniana” paleta: krem, karmel i ciepła czerń, z jednym akcen
 - **Ciepła czerń miękka** (#2e2824): hover ciemnych przycisków.
 - **Ciepły szary** (#5c534c): tekst drugorzędny, etykiety kanałów kontaktu, linia faktów (ok. 7.2:1).
 - **Ciepła linia** (#ece3d8): obramowania kart, separatory, kreska nad sekcjami podstron.
+- **Ramka pola** (#8c8177, 3.8:1 do bieli): obramowania pól formularzy i przycisków wyboru (ankieta, panel), żeby było widać, gdzie kliknąć.
 - **Biel** (#ffffff): tło kart kotów, kontenera „Dane do wsparcia”, karty „W skrócie”, formularza ankiety i sekcji „Czekają na dom”; ramki zdjęć; kółka kroków na ciepłej czerni.
 - **Żółte miejsce** (#fef3c7 z tekstem #78350f, 700): tylko „[do uzupełnienia: …]”; na ciemnym tle o ton mocniejsze (amber-200 / amber-950).
 
@@ -322,7 +324,7 @@ Wyraziste, „do wciśnięcia”. Wybrane z porównania z miękkimi pigułkami (
 - **Kontakt na stronie kota:** pierwszy telefon jako Primary, kolejne i e-mail jako Secondary, na całą szerokość, 56 px.
 - **Focus:** obrys 3 px w palonym karmelu z odstępem 2 px; na ciemnych powierzchniach (`surface-dark`) biały.
 
-**Zasada jednego wypełnionego.** W sekcji jest najwyżej jeden wypełniony przycisk główny; reszta to Secondary lub linki ze strzałką. Poniżej 640 px przyciski CTA mają pełną szerokość.
+**Zasada jednego wypełnionego.** W sekcji jest najwyżej jeden wypełniony przycisk główny; reszta to Secondary lub linki ze strzałką. Poniżej 640 px przyciski CTA mają pełną szerokość. Wyjątek: dwa przyciski hero na stronie głównej stoją obok siebie w dwóch równych kolumnach, żeby oba były widoczne bez przewijania (decyzja 2026-12-14).
 **Zasada jednego twardego cienia.** Twardy cień ma tylko przycisk główny (karmelowy lub biały). Karty, pola, znaczki i przyciski drugorzędne są bez niego, żeby nie wpaść w neo-brutalizm.
 
 ### Hero: stos zdjęć (sygnaturowy)

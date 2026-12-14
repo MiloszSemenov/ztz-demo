@@ -310,7 +310,7 @@ export default function CatList({ cats: initialCats, isAdmin, archivedId }: Prop
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                class="min-h-12 shrink-0 rounded-full border-2 border-line bg-white px-4 font-semibold whitespace-nowrap aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+                class="min-h-12 shrink-0 rounded-full border-2 border-field bg-white px-4 font-semibold whitespace-nowrap aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
               >
                 {FILTER_LABEL[f]} <span class="opacity-70">({counts[f]})</span>
               </button>
@@ -526,7 +526,7 @@ export default function CatList({ cats: initialCats, isAdmin, archivedId }: Prop
                   onClick={() => changeStatus(statusFor, status)}
                   aria-pressed={statusFor.status === status}
                   class={`flex min-h-16 items-center gap-3 rounded-2xl border-2 px-5 text-left text-xl font-bold ${
-                    statusFor.status === status ? STATUS_STYLE[status].button : 'border-line bg-white'
+                    statusFor.status === status ? STATUS_STYLE[status].button : 'border-field bg-white'
                   }`}
                 >
                   <span class={`size-4 rounded-full ${STATUS_STYLE[status].dot}`} aria-hidden="true" />

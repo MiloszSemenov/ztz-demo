@@ -26,6 +26,8 @@
   --color-ink-soft: #2e2824;
   --color-muted: #5c534c;
   --color-line: #ece3d8;
+  /* Obramowanie pól i przycisków wyboru: min. 3:1 do bieli (WCAG 1.4.11). Linia dzieląca zostaje jasna. */
+  --color-field: #8c8177;
 }
 
 @layer base {
@@ -140,7 +142,7 @@
 
 /* ── Panel: duże pola formularza (min. 18 px, wysokość 56 px) ── */
 @utility field {
-  @apply block min-h-14 w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-[1.125rem] text-ink placeholder:text-muted/70 focus:border-ember-700 focus:outline-none;
+  @apply block min-h-14 w-full rounded-xl border-2 border-field bg-white px-4 py-3 text-[1.125rem] text-ink placeholder:text-muted/70 focus:border-ember-700 focus:outline-none;
 }
 @utility field-label {
   @apply mb-2 block text-[1.05rem] font-bold;

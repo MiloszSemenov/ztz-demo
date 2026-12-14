@@ -299,7 +299,7 @@ export default function SurveyForm({ cats, initialCat, phone }: Props) {
                   class="peer sr-only"
                 />
                 <span
-                  class={`flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 bg-white px-3 py-2 text-center text-[1.05rem] font-bold transition-colors peer-checked:border-ember-700 peer-checked:bg-ember-100 peer-checked:text-ember-900 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember-700 hover:border-ember-300 ${error ? 'border-red-700' : 'border-line'}`}
+                  class={`flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 bg-white px-3 py-2 text-center text-[1.05rem] font-bold transition-colors peer-checked:border-ember-700 peer-checked:bg-ember-100 peer-checked:text-ember-900 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ember-700 hover:border-ember-300 ${error ? 'border-red-700' : 'border-field'}`}
                 >
                   {value === option.value && <Icon name="check" class="size-5 shrink-0" strokeWidth={3} />}
                   {option.label}
@@ -456,7 +456,7 @@ export default function SurveyForm({ cats, initialCat, phone }: Props) {
           <div class="mt-7 grid gap-5">
             {textField(COMMENT_KEY, 'Chcesz nam coś jeszcze napisać?', { long: true, optional: true })}
             <div>
-              <label class={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-white p-4 ${errors.consent ? 'border-red-700' : consent ? 'border-ember-700' : 'border-line'}`}>
+              <label class={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-white p-4 ${errors.consent ? 'border-red-700' : consent ? 'border-ember-700' : 'border-field'}`}>
                 <input
                   id="f-consent"
                   type="checkbox"

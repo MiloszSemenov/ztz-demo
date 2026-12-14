@@ -102,7 +102,7 @@ function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      class={`grid gap-1 rounded-xl border-2 bg-white p-1 ${invalid ? 'border-red-600' : 'border-line'}`}
+      class={`grid gap-1 rounded-xl border-2 bg-white p-1 ${invalid ? 'border-red-600' : 'border-field'}`}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
     >
       {options.map((option) => (
@@ -161,7 +161,7 @@ function Chips({
               type="button"
               aria-pressed={on}
               onClick={() => toggle(item)}
-              class={`${chip} ${on ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink'}`}
+              class={`${chip} ${on ? 'border-ink bg-ink text-white' : 'border-field bg-white text-ink'}`}
             >
               {on && <Icon name="check" class="size-4" strokeWidth={3} />}
               {item}
