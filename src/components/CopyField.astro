@@ -39,11 +39,13 @@ const parts = kind === 'number' && groups.length > 3 ? [groups.slice(0, half).jo
         <button type="button" class="btn-copy invisible" data-copy-button>
           <Icon name="copy" class="size-5" />
           <span data-copy-label>Kopiuj</span>
+          <span class="sr-only">{` ${label}`}</span>
         </button>
       )
     }
   </div>
   <p
+    data-copy-value
     class:list={[
       'mt-1 select-all',
       kind === 'number'

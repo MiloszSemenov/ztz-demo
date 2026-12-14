@@ -1,6 +1,7 @@
 /**
  * Przyciski „Kopiuj” (CopyValue na stronie głównej, CopyField na podstronach).
- * Bez JS przycisk zostaje ukryty, a wartość da się zaznaczyć ręcznie.
+ * Bez JS przycisk zostaje ukryty, a wartość da się zaznaczyć ręcznie. Gdy przeglądarka
+ * nie pozwala na zapis do schowka, przycisk zaznacza wartość (`[data-copy-value]`).
  * Każde pole podpinamy raz, nawet gdy skrypt dołączą dwa komponenty.
  */
 export function initCopy(): void {
@@ -22,7 +23,13 @@ export function initCopy(): void {
         clearTimeout(timer);
         timer = setTimeout(() => label && (label.textContent = 'Kopiuj'), 2000);
       } catch {
-        if (status) status.textContent = 'Nie udało się skopiować. Zaznacz i skopiuj ręcznie.';
+        // Schowek zablokowany: zaznaczamy wartość, żeby dało się ją skopiować ręcznie.
+        const value = box.querySelector<HTMLElement>('[data-copy-value]');
+        if (value) window.getSelection()?.selectAllChildren(value);
+        if (label) label.textContent = 'Zaznaczono';
+        if (status) status.textContent = 'Nie udało się skopiować. Wartość jest zaznaczona, skopiuj ją ręcznie.';
+        clearTimeout(timer);
+        timer = setTimeout(() => label && (label.textContent = 'Kopiuj'), 4000);
       }
     });
   }

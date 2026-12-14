@@ -20,6 +20,7 @@ const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 
   <p class="min-w-0">
     <span class:list={['block text-sm font-bold', tone === 'on-dark' ? 'text-white/80' : 'text-muted']}>{label}</span>
     <span
+      data-copy-value
       class:list={[
         'block font-extrabold tracking-[0.02em] tabular-nums select-all',
         size === 'lg' ? 'text-[clamp(1.75rem,9vw,2.25rem)] leading-tight sm:text-5xl' : 'text-xl leading-snug sm:text-2xl',
@@ -35,6 +36,7 @@ const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 
   >
     <Icon name="copy" class="size-5" />
     <span data-copy-label>Kopiuj</span>
+    <span class="sr-only">{` ${label}`}</span>
   </button>
   <span class="sr-only" aria-live="polite" data-copy-status></span>
 </div>
