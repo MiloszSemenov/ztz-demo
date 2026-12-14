@@ -5,7 +5,7 @@ Astro (SSR na Vercelu) + Tailwind + Supabase (baza, logowanie, zdjęcia).
 - Strona publiczna: `/`, `/koty` (dane z bazy, krótki cache na CDN).
 - Panel wolontariusza: `/panel` (logowanie e-mailem i hasłem, konta zakłada admin).
 
-> Dokument jest uzupełniany etapami. Instrukcja obsługi panelu dla wolontariuszki: `INSTRUKCJA.md` (etap 6).
+> Wydanie strony krok po kroku: `LAUNCH.md`. Instrukcja panelu dla wolontariuszki: `INSTRUKCJA.md`.
 
 ## Uruchomienie lokalne
 
@@ -23,6 +23,7 @@ Test na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i otwórz na 
 | `npm run dev` | serwer deweloperski |
 | `npm run build` | build produkcyjny (Vercel) |
 | `npm run check` | sprawdzenie typów |
+| `npm run check:launch` | czego brakuje przed wydaniem (odpowiedzi stowarzyszenia, tryb demo) |
 | `npm run user -- …` | zarządzanie kontami panelu (sekcja „Konta”) |
 | `npm run cleanup:photos` | ręczne sprzątanie osieroconych zdjęć (codziennie robi to cron) |
 
@@ -154,4 +155,4 @@ Lista kontrolna:
 5. Szablony maili po polsku: **Authentication → Emails → Templates** (treść szablonów: etap 6).
 6. Vercel: `AUTH_EMAILS_ENABLED=true` → Redeploy. Ekran „Zapomniałem hasła” zamiast kontaktu z administratorem pokaże formularz wysyłki linku.
 7. Test: „Zapomniałem hasła” na telefonie → mail → nowe hasło → logowanie.
-8. Gdy strona ma trafić do Google: `site.noindex` i `site.isDemo` w `src/config/site.ts` oraz nagłówek `X-Robots-Tag` w `vercel.json`.
+8. Gdy strona ma trafić do Google: `LIVE = true` w `src/config/site.ts` (`LAUNCH.md`, krok 6).

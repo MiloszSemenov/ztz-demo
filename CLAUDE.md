@@ -20,5 +20,5 @@ Ustalone z Panią Katarzyną (stowarzyszenie) 2026-12-09. Zbudowane 2026-12-10 (
 
 **Otwarte**
 - Pytania i typy pól: [docs/ankieta-adopcyjna.md](docs/ankieta-adopcyjna.md). Wszystko, o co trzeba zapytać stowarzyszenie (jedną listą, użytkownik zapyta naraz): [docs/do-ustalenia-ze-stowarzyszeniem.md](docs/do-ustalenia-ze-stowarzyszeniem.md).
-- Dane administratora do klauzuli RODO: `SURVEY_LEGAL` w `src/lib/survey/config.ts` (puste = żółte „[do uzupełnienia]” na stronie). Okres przechowywania: `SURVEY_RETENTION_MONTHS` w tym samym pliku.
+- Wszystkie odpowiedzi stowarzyszenia (dane administratora, okres przechowywania ankiet, teksty podstron) są w `src/config/shelter.ts`; `npm run check:launch` wypisuje braki. Wydanie: `LAUNCH.md`.
 - Co dopisać w `/polityka-prywatnosci`: [docs/polityka-prywatnosci-ankiety.md](docs/polityka-prywatnosci-ankiety.md).
