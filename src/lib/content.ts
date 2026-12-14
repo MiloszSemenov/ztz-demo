@@ -16,14 +16,39 @@ export interface ContactContent {
   email: string;
 }
 
+/** Dane do przelewu (strona „Jak pomóc”, strona główna). W bazie: bank_account, transfer_title, recipient. */
+export interface DonationContent {
+  bankAccount: string;
+  transferTitle: string;
+  /** Nazwa odbiorcy przelewu; null = jeszcze nie podana (żółte miejsce do uzupełnienia). */
+  recipient: string | null;
+}
+
+export interface VolunteeringContent {
+  /** Akapity oddzielone pustą linią; linie zaczynające się od „- ” to lista (paragraphsAndList). */
+  text: string;
+}
+
 export interface ContentMap {
   contact: ContactContent;
+  donation: DonationContent;
+  volunteering: VolunteeringContent;
 }
+
+export const DEFAULT_TRANSFER_TITLE = 'Darowizna na cele statutowe';
 
 const FALLBACK: ContentMap = {
   contact: {
     phones: site.phones.map(({ number, person }) => ({ number, person })),
     email: site.email,
+  },
+  donation: {
+    bankAccount: site.bankAccount,
+    transferTitle: DEFAULT_TRANSFER_TITLE,
+    recipient: null,
+  },
+  volunteering: {
+    text: 'Szukamy osób, które chcą pomagać kotom w Szczecinie.\n\nW czym możesz pomóc:\n- dowożenie kotów do weterynarza\n- dokarmianie kotów wolno żyjących\n- pomoc przy zbiórkach karmy\n\nNie musisz mieć doświadczenia.',
   },
 };
 
@@ -43,7 +68,26 @@ const PARSERS: { [K in keyof ContentMap]: (value: unknown) => ContentMap[K] | nu
     if (list.length === 0 && !mail) return null;
     return { phones: list, email: mail };
   },
+  donation(value) {
+    if (!value || typeof value !== 'object') return null;
+    const { bank_account, transfer_title, recipient } = value as Record<string, unknown>;
+    const account = isText(bank_account) ? bank_account.trim().replace(/\s+/g, ' ') : '';
+    if (!account) return null;
+    const title = isText(transfer_title) ? transfer_title.trim() : '';
+    const name = isText(recipient) ? recipient.trim() : '';
+    return { bankAccount: account, transferTitle: title || DEFAULT_TRANSFER_TITLE, recipient: name || null };
+  },
+  volunteering(value) {
+    if (!value || typeof value !== 'object') return null;
+    const { text } = value as Record<string, unknown>;
+    const trimmed = isText(text) ? text.trim() : '';
+    return trimmed ? { text: trimmed } : null;
+  },
 };
+
+/** Ten sam sprawdzian co przy czytaniu: panel zapisuje tylko to, co strona potrafi pokazać. */
+export const parseContent = <K extends keyof ContentMap>(key: K, value: unknown): ContentMap[K] | null =>
+  PARSERS[key](value) as ContentMap[K] | null;
 
 export async function getContent<K extends keyof ContentMap>(key: K): Promise<ContentMap[K]> {
   try {
@@ -68,4 +112,39 @@ export function telHref(number: string): string {
 /** mailto: z gotowym tematem, poprawnie zakodowanym (polskie znaki, spacje). */
 export function mailtoHref(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
+}
+
+export type TextBlock = { type: 'p'; text: string } | { type: 'list'; items: string[] };
+
+/**
+ * Tekst z panelu → akapity i listy: pusta linia zaczyna nowy akapit,
+ * kolejne linie zaczynające się od „- ” tworzą listę.
+ */
+export function paragraphsAndList(text: string): TextBlock[] {
+  const blocks: TextBlock[] = [];
+  let paragraph: string[] = [];
+  let list: string[] = [];
+  const flush = () => {
+    if (paragraph.length) blocks.push({ type: 'p', text: paragraph.join(' ') });
+    if (list.length) blocks.push({ type: 'list', items: list });
+    paragraph = [];
+    list = [];
+  };
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) {
+      flush();
+    } else if (/^[-–•]\s+/.test(line)) {
+      if (paragraph.length) {
+        blocks.push({ type: 'p', text: paragraph.join(' ') });
+        paragraph = [];
+      }
+      list.push(line.replace(/^[-–•]\s+/, ''));
+    } else {
+      if (list.length) flush();
+      paragraph.push(line);
+    }
+  }
+  flush();
+  return blocks;
 }
