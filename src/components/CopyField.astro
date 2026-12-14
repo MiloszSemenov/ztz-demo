@@ -1,0 +1,73 @@
+---
+/**
+ * Dane do skopiowania na podstronach (KRS, numer konta, odbiorca, e-mail).
+ * Etykieta i „Kopiuj” w jednym wierszu, wartość pod nimi na całą szerokość:
+ * numer konta mieści się na telefonie, a wszystkie „Kopiuj” stoją przy prawej krawędzi.
+ * Bez wartości: żółte miejsce do uzupełnienia, bez przycisku.
+ */
+import Icon from './Icon.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  label: string;
+  value: string | null;
+  /** Tekst do schowka; domyślnie numer bez spacji albo tekst bez zmian. */
+  copyText?: string;
+  /** number: KRS, konto (jeden rozmiar na całej stronie); text: nazwa, tytuł przelewu, e-mail. */
+  kind?: 'number' | 'text';
+  /** dark: na ciepłej czerni i karmelu. */
+  tone?: 'light' | 'dark';
+  /** Opis brakujących danych w żółtym miejscu; domyślnie etykieta. */
+  missing?: string;
+  class?: string;
+}
+
+const { label, value, kind = 'text', tone = 'light', missing = label.toLowerCase(), class: className } = Astro.props;
+const copyText = Astro.props.copyText ?? (value && kind === 'number' ? value.replace(/\s+/g, '') : value);
+
+// Długi numer (konto) w dwóch grupach: łamie się w środku, nigdy w połowie grupy cyfr.
+const groups = value?.split(/\s+/) ?? [];
+const half = Math.ceil(groups.length / 2);
+const parts = kind === 'number' && groups.length > 3 ? [groups.slice(0, half).join(' '), groups.slice(half).join(' ')] : value ? [value] : [];
+---
+
+<div class:list={['min-w-0', className]} data-copy={value ? copyText : undefined}>
+  <div class="flex min-h-11 items-center justify-between gap-3">
+    <span class:list={['text-sm font-bold', tone === 'dark' ? 'text-white' : 'text-muted']}>{label}</span>
+    {
+      value && (
+        <button type="button" class="btn-copy invisible" data-copy-button>
+          <Icon name="copy" class="size-5" />
+          <span data-copy-label>Kopiuj</span>
+        </button>
+      )
+    }
+  </div>
+  <p
+    class:list={[
+      'mt-1 select-all',
+      kind === 'number'
+        ? 'text-[1.375rem] leading-tight font-extrabold tracking-[0.02em] tabular-nums sm:text-2xl'
+        : 'text-lg leading-snug font-bold break-words',
+    ]}
+  >
+    {
+      value ? (
+        parts.map((part, i) => (
+          <Fragment>
+            {i > 0 && ' '}
+            <span class="inline-block">{part}</span>
+          </Fragment>
+        ))
+      ) : (
+        <Placeholder value={null} label={missing} tone={tone} />
+      )
+    }
+  </p>
+  {value && <span class="sr-only" aria-live="polite" data-copy-status />}
+</div>
+
+<script>
+  import { initCopy } from '../lib/copy-client';
+  initCopy();
+</script>

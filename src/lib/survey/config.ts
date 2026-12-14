@@ -2,6 +2,8 @@
  * Ustawienia ankiety przedadopcyjnej: okres przechowywania i dane do klauzuli RODO.
  * Bez importów z astro:*, bo używa tego też cron (src/lib/maintenance.ts) i przeglądarka.
  */
+import { MONTH_FORMS, pluralPl } from '../cat-common';
+
 
 /**
  * Po ilu miesiącach ankieta usuwa się sama (dzienny cron /api/cron/daily).
@@ -9,8 +11,8 @@
  */
 export const SURVEY_RETENTION_MONTHS = 6;
 
-/** „6 miesięcy” do tekstów. */
-export const RETENTION_LABEL = `${SURVEY_RETENTION_MONTHS} miesięcy`;
+/** „6 miesięcy”, „3 miesiące” do tekstów. */
+export const RETENTION_LABEL = `${SURVEY_RETENTION_MONTHS} ${pluralPl(SURVEY_RETENTION_MONTHS, MONTH_FORMS)}`;
 
 /**
  * Dane do klauzuli informacyjnej. null = brak danych od stowarzyszenia: strona pokazuje

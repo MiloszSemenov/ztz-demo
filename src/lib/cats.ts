@@ -216,3 +216,31 @@ export async function getOtherCats(excludeId: string, count = 3): Promise<{ cats
   const waitingCount = all.filter((cat) => cat.status !== 'adoptowany').length;
   return { cats: [...longWaiting.slice(0, 1), ...rest, ...longWaiting.slice(1)].slice(0, count), waitingCount };
 }
+
+/** Zdjęcie kota z linkiem do jego strony (pas zdjęć na /kontakt, portrety na /jak-pomoc i /o-nas). */
+export interface CatPhotoPick {
+  slug: string;
+  name: string;
+  photo: CatPhoto;
+}
+
+/**
+ * `count` zdjęć kotów do adopcji z listy `cats` (w jej kolejności): najpierw pierwsze zdjęcie
+ * każdego kota, a gdy kotów jest mniej niż miejsc, kolejne zdjęcia tych samych kotów.
+ * Zdjęć za mało → tyle, ile jest.
+ */
+export function pickCatPhotos(cats: Cat[], count: number): CatPhotoPick[] {
+  const available = cats.filter((cat) => cat.status === 'do_adopcji' && hasPhoto(cat));
+  const picks: CatPhotoPick[] = [];
+  for (let round = 0; picks.length < count; round++) {
+    const layer = available.filter((cat) => cat.photos[round]);
+    if (layer.length === 0) break;
+    for (const cat of layer.slice(0, count - picks.length)) {
+      picks.push({ slug: cat.slug, name: cat.name, photo: cat.photos[round] });
+    }
+  }
+  return picks;
+}
+
+/** Ile kotów czeka na dom (do adopcji i zarezerwowane), jak na stronie głównej. */
+export const countWaiting = (cats: Cat[]) => cats.filter((cat) => cat.status !== 'adoptowany').length;

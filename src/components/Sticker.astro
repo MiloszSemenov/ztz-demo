@@ -1,0 +1,44 @@
+---
+/**
+ * Okrągła naklejka z ikoną, lekko przechylona (jak zdjęcia w hero strony głównej).
+ * Gdy kursor jest nad kartą (`group`) albo coś w niej ma fokus, naklejka się prostuje.
+ * Kolor dobieramy do tła karty:
+ * - krem/biel → orange (pomarańcz z logo, ciemna ikona)
+ * - karmel → cream (karmelowa ikona) albo marigold (złocisty, ciemna ikona)
+ * - złocisty → white
+ */
+import type { IconName } from '../lib/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: IconName;
+  tone?: 'orange' | 'cream' | 'marigold' | 'white';
+  /** Przechylenie w stopniach, najlepiej między −8 a 8. */
+  tilt?: number;
+  size?: 'md' | 'sm';
+  class?: string;
+}
+
+const { icon, tone = 'orange', tilt = -6, size = 'md', class: className } = Astro.props;
+
+const toneClass = {
+  orange: 'bg-ember-500 text-ink',
+  cream: 'bg-cream text-ember-700',
+  marigold: 'bg-ember-300 text-ink',
+  white: 'bg-white text-ink',
+}[tone];
+---
+
+<span
+  aria-hidden="true"
+  style={`--tilt: ${tilt}deg`}
+  class:list={[
+    'inline-flex shrink-0 items-center justify-center rounded-full',
+    'rotate-(--tilt) transition-[rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-0 group-focus-within:rotate-0 motion-reduce:transition-none',
+    size === 'md' ? 'size-12 sm:size-14' : 'size-9',
+    toneClass,
+    className,
+  ]}
+>
+  <Icon name={icon} class={size === 'md' ? 'size-6 sm:size-7' : 'size-5'} />
+</span>

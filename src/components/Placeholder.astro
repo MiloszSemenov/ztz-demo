@@ -1,11 +1,13 @@
 ---
 /**
- * Wyraźnie oznaczone miejsce na brakujące dane.
- * Jeśli `value` jest ustawione, wyświetla wartość; jeśli nie — znacznik „do uzupełnienia”.
+ * Wyraźnie oznaczone miejsce na dane, które musi dostarczyć stowarzyszenie.
+ * Jeśli `value` jest ustawione, wyświetla wartość; jeśli nie — żółte „[do uzupełnienia: …]”
+ * (ten sam wygląd co pod ankietą).
  */
 interface Props {
   value?: string | null;
   label: string;
+  /** dark: na ciepłej czerni i karmelu. */
   tone?: 'light' | 'dark';
 }
 const { value, label, tone = 'light' } = Astro.props;
@@ -17,10 +19,9 @@ const { value, label, tone = 'light' } = Astro.props;
   ) : (
     <span
       class:list={[
-        'inline-block rounded border border-dashed px-1.5 py-0.5 font-mono text-[0.85em]',
-        tone === 'light' ? 'border-amber-700/70 bg-amber-50 text-amber-900' : 'border-amber-300/70 bg-amber-300/10 text-amber-200',
+        'rounded px-1 font-bold box-decoration-clone',
+        tone === 'light' ? 'bg-amber-100 text-amber-900' : 'bg-amber-200 text-amber-950',
       ]}
-      title="Placeholder — dane do uzupełnienia w src/config/site.ts"
     >
       [do uzupełnienia: {label}]
     </span>

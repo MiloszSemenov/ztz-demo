@@ -40,22 +40,6 @@ const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 
 </div>
 
 <script>
-  for (const box of document.querySelectorAll<HTMLElement>('[data-copy]')) {
-    const button = box.querySelector<HTMLButtonElement>('[data-copy-button]');
-    const label = box.querySelector<HTMLElement>('[data-copy-label]');
-    const status = box.querySelector<HTMLElement>('[data-copy-status]');
-    const text = box.dataset.copy ?? '';
-    if (!button || !navigator.clipboard) continue;
-    button.classList.remove('invisible');
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(text);
-        if (label) label.textContent = 'Skopiowano';
-        if (status) status.textContent = `Skopiowano: ${text}`;
-        setTimeout(() => label && (label.textContent = 'Kopiuj'), 2000);
-      } catch {
-        if (status) status.textContent = 'Nie udało się skopiować. Zaznacz i skopiuj ręcznie.';
-      }
-    });
-  }
+  import { initCopy } from '../lib/copy-client';
+  initCopy();
 </script>

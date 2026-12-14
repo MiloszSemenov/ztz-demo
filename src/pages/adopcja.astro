@@ -5,8 +5,8 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import AdoptionSteps from '../components/AdoptionSteps.astro';
 import SurveyForm, { type SurveyCat } from '../components/survey/SurveyForm';
-import { adoptionSteps } from '../lib/adoption';
 import { monthsSince } from '../lib/cat-common';
 import { getCats } from '../lib/cats';
 import { getContent } from '../lib/content';
@@ -31,7 +31,6 @@ const surveyCats: SurveyCat[] = cats.map((cat) => ({
 
 const requested = Astro.url.searchParams.get('kot') ?? '';
 const initialCat = surveyCats.some((cat) => cat.slug === requested) ? requested : '';
-const steps = adoptionSteps();
 const firstPhone = contact.phones[0]?.number ?? null;
 ---
 
@@ -47,21 +46,7 @@ const firstPhone = contact.phones[0]?.number ?? null;
       </p>
 
       <h2 class="sr-only">Jak wygląda adopcja</h2>
-      <ol class="mt-6 grid gap-4">
-        {
-          steps.map((step, i) => (
-            <li class="flex items-start gap-3 text-lg">
-              <span
-                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-ember-100 font-extrabold text-ember-900 tabular-nums"
-                aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <span class:list={[i === 0 && 'font-semibold']}>{step}</span>
-            </li>
-          ))
-        }
-      </ol>
+      <AdoptionSteps class="mt-6 gap-4" emphasizeFirst />
 
       <div class="mt-7 grid gap-3 sm:flex lg:hidden">
         <a href="#ankieta" class="btn-primary">

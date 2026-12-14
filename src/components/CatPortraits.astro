@@ -1,0 +1,38 @@
+---
+/**
+ * Okrągłe zdjęcia kotów do adopcji w białych obwódkach, nachodzące na siebie.
+ * Każde prowadzi do strony kota. Brak zdjęć → nic się nie pokazuje.
+ */
+import type { CatPhotoPick } from '../lib/cats';
+import CatImage from './CatImage.astro';
+
+interface Props {
+  picks: CatPhotoPick[];
+  class?: string;
+}
+
+const { picks, class: className } = Astro.props;
+---
+
+{
+  picks.length > 0 && (
+    <ul class:list={['flex', className]}>
+      {picks.map((pick, i) => (
+        <li class:list={['relative', i > 0 && '-ml-3 sm:-ml-4']} style={`z-index: ${picks.length - i}`}>
+          <a
+            href={`/koty/${pick.slug}`}
+            class="block rounded-full ring-4 ring-white transition-[translate] duration-200 hover:-translate-y-1 motion-reduce:transition-none"
+          >
+            <CatImage
+              photo={pick.photo}
+              name={pick.name}
+              alt={pick.name}
+              sizes="80px"
+              class="size-16 rounded-full sm:size-20"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
