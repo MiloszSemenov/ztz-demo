@@ -74,9 +74,12 @@ const progress = raised !== null && goal ? Math.min(100, Math.round((raised / go
 
     {
       !fundraiser.pomagamUrl && (
-        <div class="mt-6 grid max-w-xl divide-y divide-white/25 border-t border-white/25">
-          <CopyField label="Numer konta" value={bankAccount} kind="number" tone="dark" class="py-3" />
-          <CopyField label="Tytuł przelewu" value={transferTitle} tone="dark" class="pt-3" />
+        <div class="mt-6 max-w-xl border-t border-white/25 pt-3">
+          <p class="text-white/80" data-copy-hint hidden>Kliknij, żeby skopiować.</p>
+          <div class="mt-1 grid gap-1">
+            <CopyField label="Numer konta" value={bankAccount} kind="number" tone="dark" />
+            <CopyField label="Tytuł przelewu" value={transferTitle} tone="dark" />
+          </div>
         </div>
       )
     }

@@ -1,7 +1,8 @@
 ---
 /**
- * Wartość do skopiowania jednym kliknięciem (KRS, numer konta).
- * Bez JS przycisk się nie pojawia, a wartość można zaznaczyć ręcznie.
+ * Duża wartość do skopiowania na stronie głównej (KRS, numer konta). Działa jak CopyField:
+ * cały blok kopiuje po kliknięciu, ikona po prawej, po kliknięciu „skopiowano ✓” przy etykiecie.
+ * Bez JS to zwykły tekst do zaznaczenia.
  */
 import Icon from './Icon.astro';
 
@@ -12,13 +13,34 @@ interface Props {
   copyText?: string;
   size?: 'lg' | 'md';
   tone?: 'on-dark' | 'on-light';
+  /** Klasy bloku (np. ramka na ciemnej karcie); domyślnie odstęp do podświetlenia. */
+  class?: string;
 }
-const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 'on-light' } = Astro.props;
+const {
+  label,
+  value,
+  copyText = value.replace(/\s+/g, ''),
+  size = 'lg',
+  tone = 'on-light',
+  class: className = '-mx-3 px-3 py-2',
+} = Astro.props;
+const dark = tone === 'on-dark';
+// Długi numer (konto) łamie się tylko między dwiema połówkami grup cyfr, jak w CopyField.
+const groups = value.split(/\s+/);
+const half = Math.ceil(groups.length / 2);
+const parts = groups.length > 3 ? [groups.slice(0, half).join(' '), groups.slice(half).join(' ')] : [value];
 ---
 
-<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3" data-copy={copyText}>
-  <p class="min-w-0">
-    <span class:list={['block text-sm font-bold', tone === 'on-dark' ? 'text-white/80' : 'text-muted']}>{label}</span>
+<div
+  class:list={['flex items-center gap-4 rounded-2xl', className]}
+  data-copy={copyText}
+  data-copy-name={label}
+  data-tone={dark ? 'dark' : undefined}
+>
+  <p class="min-w-0 flex-1">
+    <span class:list={['block text-sm font-bold', dark ? 'text-white/80' : 'text-muted']}>
+      {label}<span class:list={[dark ? 'text-ember-300' : 'text-ember-800']} data-copy-label></span>
+    </span>
     <span
       data-copy-value
       class:list={[
@@ -26,18 +48,19 @@ const { label, value, copyText = value.replace(/\s+/g, ''), size = 'lg', tone = 
         size === 'lg' ? 'text-[clamp(1.75rem,9vw,2.25rem)] leading-tight sm:text-5xl' : 'text-xl leading-snug sm:text-2xl',
       ]}
     >
-      {value}
+      {
+        parts.map((part, i) => (
+          <Fragment>
+            {i > 0 && ' '}
+            <span class="inline-block">{part}</span>
+          </Fragment>
+        ))
+      }
     </span>
   </p>
-  <button
-    type="button"
-    class:list={['invisible !min-h-11', tone === 'on-dark' ? 'btn bg-white text-ink hover:bg-ember-50' : 'btn-copy']}
-    data-copy-button
-  >
-    <Icon name="copy" class="size-5" />
-    <span data-copy-label>Kopiuj</span>
-    <span class="sr-only">{` ${label}`}</span>
-  </button>
+  <span class:list={['invisible shrink-0', dark ? 'text-white' : 'text-ember-800']} data-copy-icon>
+    <Icon name="copy" class="size-6" />
+  </span>
   <span class="sr-only" aria-live="polite" data-copy-status></span>
 </div>
 

@@ -318,7 +318,8 @@ Wyraziste, „do wciśnięcia”. Wybrane z porównania z miękkimi pigułkami (
 - **Primary:** palony karmel z białym tekstem i twardym cieniem 3 px w #6b3912; hover głęboki karmel, cień 4 px i uniesienie o 1 px; kliknięcie: cień 1 px, przesunięcie o 2 px w dół. Przy `prefers-reduced-motion` bez animacji przejścia.
 - **Primary na ciemnym tle** (ciepła czerń, karmel): biały z tekstem w ciepłej czerni i tym samym twardym cieniem w #6b3912; hover mleczny pomarańcz.
 - **Secondary:** ramka 2 px w ciepłej czerni, tekst w ciepłej czerni, bez cienia; hover tło mlecznego pomarańczu.
-- **Kopiuj:** biały, ramka 2 px w ciepłej czerni, min. 44 px, padding 8 × 16 px, ikona kopiowania; ten sam na każdym tle. Stoi zawsze na prawym końcu wiersza z etykietą, nad wartością na całą szerokość (na /kontakt obok przycisku „Napisz e-mail”).
+- **Kopiuj (wiersz):** dane do skopiowania (KRS, konto, odbiorca, tytuł, e-mail) nie mają osobnych przycisków. Cały wiersz kopiuje po kliknięciu, Enterze albo spacji; po prawej ikona kopiowania w palonym karmelu (na ciemnym tle biała), pod palcem i po skopiowaniu wiersz dostaje tło mlecznego pomarańczu (na ciemnym białe 16%), a przy etykiecie „· skopiowano ✓”. Nad listą „Kliknij, żeby skopiować.” Bez JS to zwykły tekst. Wybrane z makiety 2026-12-14 (wariant C), bo cztery obramowane „Kopiuj” w jednej ramce krzyczały.
+- **Kopiuj (przycisk):** tylko na /kontakt obok „Napisz e-mail”: biały, ramka 2 px w ciepłej czerni, min. 44 px, ikona kopiowania.
 - **Link ze strzałką:** głęboki karmel, 700, podkreślenie, min. 44 px; strzałka przesuwa się o 3 px na hover. Działanie w luźnych kolumnach.
 - **Pas CTA na stronie głównej:** biały przycisk z ciemnym tekstem i biały obrys, oba bez cienia.
 - **Kontakt na stronie kota:** pierwszy telefon jako Primary, kolejne i e-mail jako Secondary, na całą szerokość, 56 px.

@@ -1,9 +1,10 @@
 ---
 /**
- * Dane do skopiowania na podstronach (KRS, numer konta, odbiorca, e-mail).
- * Etykieta i „Kopiuj” w jednym wierszu, wartość pod nimi na całą szerokość:
- * numer konta mieści się na telefonie, a wszystkie „Kopiuj” stoją przy prawej krawędzi.
- * Bez wartości: żółte miejsce do uzupełnienia, bez przycisku.
+ * Dane do skopiowania (KRS, numer konta, odbiorca, e-mail): cały wiersz kopiuje po kliknięciu
+ * (wariant C, wybrany 2026-12-14). Etykieta nad wartością, ikona kopiowania po prawej;
+ * po kliknięciu wiersz się podświetla, a przy etykiecie pojawia się „skopiowano ✓”.
+ * Bez JS (albo bez schowka) to zwykły tekst do zaznaczenia, bez ikony.
+ * Bez wartości: żółte miejsce do uzupełnienia.
  */
 import Icon from './Icon.astro';
 import Placeholder from './Placeholder.astro';
@@ -24,6 +25,7 @@ interface Props {
 
 const { label, value, kind = 'text', tone = 'light', missing = label.toLowerCase(), class: className } = Astro.props;
 const copyText = Astro.props.copyText ?? (value && kind === 'number' ? value.replace(/\s+/g, '') : value);
+const dark = tone === 'dark';
 
 // Długi numer (konto) w dwóch grupach: łamie się w środku, nigdy w połowie grupy cyfr.
 const groups = value?.split(/\s+/) ?? [];
@@ -31,42 +33,49 @@ const half = Math.ceil(groups.length / 2);
 const parts = kind === 'number' && groups.length > 3 ? [groups.slice(0, half).join(' '), groups.slice(half).join(' ')] : value ? [value] : [];
 ---
 
-<div class:list={['min-w-0', className]} data-copy={value ? copyText : undefined}>
-  <div class="flex min-h-11 items-center justify-between gap-3">
-    <span class:list={['text-sm font-bold', tone === 'dark' ? 'text-white' : 'text-muted']}>{label}</span>
+<div class:list={['min-w-0', className]}>
+  <div
+    class="-mx-3 flex items-center gap-3 rounded-xl px-3 py-3"
+    data-copy={value ? copyText : undefined}
+    data-copy-name={label}
+    data-tone={dark ? 'dark' : undefined}
+  >
+    <div class="min-w-0 flex-1">
+      <span class:list={['block text-sm font-bold', dark ? 'text-white' : 'text-muted']}>
+        {label}<span class:list={[dark ? 'text-ember-300' : 'text-ember-700']} data-copy-label></span>
+      </span>
+      <p
+        data-copy-value
+        class:list={[
+          'mt-0.5 select-all',
+          kind === 'number'
+            ? 'text-[1.375rem] leading-tight font-extrabold tracking-[0.02em] tabular-nums sm:text-2xl'
+            : 'text-lg leading-snug font-bold break-words',
+        ]}
+      >
+        {
+          value ? (
+            parts.map((part, i) => (
+              <Fragment>
+                {i > 0 && ' '}
+                <span class="inline-block">{part}</span>
+              </Fragment>
+            ))
+          ) : (
+            <Placeholder value={null} label={missing} tone={tone} />
+          )
+        }
+      </p>
+    </div>
     {
       value && (
-        <button type="button" class="btn-copy invisible" data-copy-button>
+        <span class:list={['invisible shrink-0', dark ? 'text-white' : 'text-ember-700']} data-copy-icon>
           <Icon name="copy" class="size-5" />
-          <span data-copy-label>Kopiuj</span>
-          <span class="sr-only">{` ${label}`}</span>
-        </button>
+        </span>
       )
     }
+    {value && <span class="sr-only" aria-live="polite" data-copy-status />}
   </div>
-  <p
-    data-copy-value
-    class:list={[
-      'mt-1 select-all',
-      kind === 'number'
-        ? 'text-[1.375rem] leading-tight font-extrabold tracking-[0.02em] tabular-nums sm:text-2xl'
-        : 'text-lg leading-snug font-bold break-words',
-    ]}
-  >
-    {
-      value ? (
-        parts.map((part, i) => (
-          <Fragment>
-            {i > 0 && ' '}
-            <span class="inline-block">{part}</span>
-          </Fragment>
-        ))
-      ) : (
-        <Placeholder value={null} label={missing} tone={tone} />
-      )
-    }
-  </p>
-  {value && <span class="sr-only" aria-live="polite" data-copy-status />}
 </div>
 
 <script>

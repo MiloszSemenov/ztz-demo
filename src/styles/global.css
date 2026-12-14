@@ -147,3 +147,30 @@
 @utility field-label {
   @apply mb-2 block text-[1.05rem] font-bold;
 }
+
+/* Wiersz „kliknij, żeby skopiować” (CopyField, CopyValue; copy-client.ts dodaje .is-copyable).
+   Poza warstwami, żeby podświetlenie wygrywało z tłem bloku (np. bg-white/10 przy KRS). */
+.is-copyable {
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.is-copyable:hover,
+.is-copyable.is-copied {
+  background-color: var(--color-ember-50);
+}
+.is-copyable[data-tone='dark']:hover,
+.is-copyable[data-tone='dark'].is-copied {
+  background-color: rgb(255 255 255 / 0.16);
+}
+.is-copyable:focus-visible {
+  outline: 3px solid var(--color-ember-700);
+  outline-offset: 2px;
+}
+.is-copyable[data-tone='dark']:focus-visible {
+  outline-color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-copyable {
+    transition: none;
+  }
+}
