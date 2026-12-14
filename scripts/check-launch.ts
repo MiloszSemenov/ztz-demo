@@ -34,12 +34,18 @@ const notes: string[] = [];
 console.log('\nOdpowiedzi od stowarzyszenia (src/config/shelter.ts)\n');
 
 const entries = Object.entries(shelter) as [string, ShelterAnswer<unknown>][];
-const pending = entries.filter(([, a]) => !a.confirmed || (a.kind === 'text' && a.value === null));
+/** Tekst obowiązkowy jest pusty także wtedy, gdy wpisano same spacje (Placeholder i tak pokaże brak). */
+const blank = (v: unknown): boolean =>
+  v == null ||
+  (typeof v === 'string' && v.trim() === '') ||
+  (typeof v === 'object' && Object.values(v as object).some(blank));
+const missingText = (a: ShelterAnswer<unknown>) => a.kind === 'text' && blank(a.value);
+const pending = entries.filter(([, a]) => !a.confirmed || missingText(a));
 
 for (const [key, a] of pending.sort((x, y) => x[1].question - y[1].question)) {
   const question = docs.get(a.question);
   const state =
-    a.kind === 'text' && a.value === null
+    missingText(a)
       ? 'brak tekstu: na stronie żółte „[do uzupełnienia]”'
       : a.kind === 'optional'
         ? 'nieobowiązkowe: na stronie nic się nie pokazuje'
@@ -84,10 +90,13 @@ const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
   headers?: { headers: { key: string }[] }[];
   crons?: { path: string }[];
 };
-if (vercel.regions?.includes('fra1')) console.log('  ✓ region funkcji Vercela: fra1 (Frankfurt)');
+/** Regiony w UE, które LAUNCH.md dopuszcza: Frankfurt albo Sztokholm (gdy tam jest baza). */
+const EU_REGIONS: Record<string, string> = { fra1: 'Frankfurt', arn1: 'Sztokholm' };
+const region = vercel.regions?.length === 1 ? vercel.regions[0] : undefined;
+if (region && EU_REGIONS[region]) console.log(`  ✓ region funkcji Vercela: ${region} (${EU_REGIONS[region]})`);
 else {
-  console.log('  ✗ vercel.json: brak "regions": ["fra1"] (funkcje działałyby w USA)');
-  problems.push('region fra1');
+  console.log('  ✗ vercel.json: ustaw "regions": ["fra1"] (albo ["arn1"]); inaczej funkcje działałyby w USA');
+  problems.push('region funkcji w UE');
 }
 const robotsHeader = vercel.headers?.some((h) => h.headers.some((x) => x.key.toLowerCase() === 'x-robots-tag'));
 if (robotsHeader) {
