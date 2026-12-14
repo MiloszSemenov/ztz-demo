@@ -8,6 +8,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { shelter } from '../config/shelter';
 import { site } from '../config/site';
 import { surveyHref } from '../lib/adoption';
 import { getContent, mailtoHref, telHref } from '../lib/content';
@@ -129,8 +130,9 @@ const bigLink = 'inline-flex min-h-11 items-center text-[1.375rem] leading-tight
             <Icon name="paw-print" class="size-7 text-ember-700" />
             <h3 class="mt-3 text-xl">Znalazłeś kota albo musisz oddać kota</h3>
             <p class="mt-2 text-lg">
-              {firstPhone ? 'Zadzwoń do nas.' : 'Napisz do nas.'} Powiemy, co możesz zrobić i jakie są kolejne kroki.
+              {firstPhone ? 'Zadzwoń do nas.' : 'Napisz do nas.'} {shelter.foundCatText.value}
             </p>
+            {shelter.foundCatMore.value && <p class="mt-3 text-lg">{shelter.foundCatMore.value}</p>}
             {
               firstPhone ? (
                 <a href={telHref(firstPhone.number)} class="link mt-5 inline-flex min-h-11 items-center gap-2 font-bold">

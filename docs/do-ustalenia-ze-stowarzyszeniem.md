@@ -1,30 +1,30 @@
 # Do ustalenia ze stowarzyszeniem
 
-Jedna lista pytań do stowarzyszenia. Numery jak w wiadomości wysłanej do Pani Kasi 2026-12-14 (odpowiedziane punkty usunięte, lista na dole). Przy każdym punkcie: co jest teraz na stronie (tymczasowo) i gdzie to zmienić po odpowiedzi.
+Jedna lista pytań do stowarzyszenia. Numery jak w wiadomości wysłanej do Pani Kasi 2026-12-14 (odpowiedziane punkty usunięte, lista na dole). Przy każdym punkcie: co jest teraz na stronie (tymczasowo) i gdzie to zmienić po odpowiedzi. Wszystkie odpowiedzi wpisuje się w `src/config/shelter.ts`; `npm run check:launch` pokazuje, czego jeszcze brakuje.
 
 ## Ankieta przedadopcyjna
 
-4. **Zgoda na dane.** W papierowej ankiecie zgoda powołuje się na ustawę z 1997 r., która nie obowiązuje od 2018 r. Na stronie jest nowa, krótka klauzula RODO i checkbox zgody. Czy stowarzyszenie ją akceptuje? Tekst jest w kroku 5 formularza (`src/components/survey/SurveyForm.tsx`).
-5. **Jak długo przechowywać ankiety.** Teraz 6 miesięcy, potem kasują się same. Czy ankiety z adopcji, która doszła do skutku, trzymać dłużej (np. razem z umową)? Zmiana: `SURVEY_RETENTION_MONTHS` w `src/lib/survey/config.ts`.
-6. **Czas odpowiedzi.** Po wysłaniu ankiety strona pisze: „odezwie się do Ciebie w ciągu 48 godzin”. Czy to realne? Zmiana: `SURVEY_REPLY_TEXT` w `src/lib/survey/config.ts`.
-7. **Minimalny wiek.** Formularz przyjmuje osoby od 18 lat, bo umowę adopcyjną podpisuje osoba pełnoletnia. Czy tak zostaje?
-9. **Nowe pola**, których nie było w papierze: e-mail (nieobowiązkowy) i wybór kota („Jeszcze nie wybrałem/am” też jest możliwe). Czy zostają?
+4. **Zgoda na dane.** W papierowej ankiecie zgoda powołuje się na ustawę z 1997 r., która nie obowiązuje od 2018 r. Na stronie jest nowa, krótka klauzula RODO i checkbox zgody. Czy stowarzyszenie ją akceptuje? Tekst jest w kroku 5 formularza (`src/components/survey/SurveyForm.tsx`). Po odpowiedzi: `surveyConsent` w `src/config/shelter.ts`.
+5. **Jak długo przechowywać ankiety.** Teraz 6 miesięcy, potem kasują się same. Czy ankiety z adopcji, która doszła do skutku, trzymać dłużej (np. razem z umową)? Zmiana: `surveyRetentionMonths` w `src/config/shelter.ts`.
+6. **Czas odpowiedzi.** Po wysłaniu ankiety strona pisze: „odezwie się do Ciebie w ciągu 48 godzin”. Czy to realne? Zmiana: `surveyReplyText` w `src/config/shelter.ts`.
+7. **Minimalny wiek.** Formularz przyjmuje osoby od 18 lat, bo umowę adopcyjną podpisuje osoba pełnoletnia. Czy tak zostaje? Zmiana: `surveyMinAge` w `src/config/shelter.ts`.
+9. **Nowe pola**, których nie było w papierze: e-mail (nieobowiązkowy) i wybór kota („Jeszcze nie wybrałem/am” też jest możliwe). Czy zostają? Po odpowiedzi: `surveyNewFields` w `src/config/shelter.ts`.
 
 ## Podstrony (Jak pomóc, Kontakt, O nas, Polityka prywatności)
 
-12. **Dary rzeczowe: gdzie i kiedy można je przynieść** (adres, godziny, czy trzeba się wcześniej umówić). Teraz na karcie „Przynieś dary” jest żółte „[do uzupełnienia]”. Zmiana: `src/pages/jak-pomoc.astro`, karta `#dary`.
+12. **Dary rzeczowe: gdzie i kiedy można je przynieść** (adres, godziny, czy trzeba się wcześniej umówić). Teraz na karcie „Przynieś dary” jest żółte „[do uzupełnienia]”. Zmiana: `giftsDropOff` w `src/config/shelter.ts`.
 13. **Lista zadań wolontariusza.** Na stronie: dowożenie kotów do weterynarza, dokarmianie kotów wolno żyjących, pomoc przy zbiórkach karmy. Czy jest aktualna i czy czegoś brakuje? Zmiana: panel → Strona → Wolontariat.
-14. **Kot do oddania albo znaleziony kot: co mówicie takim osobom, zwłaszcza gdy kociarnia jest pełna?** Dokąd je odsyłacie (np. schronisko, inne organizacje)? Czy mimo wszystko czasem bierzecie kota? Teraz na /kontakt jest tylko: „Zadzwoń do nas. Powiemy, co możesz zrobić i jakie są kolejne kroki.” Zmiana: `src/pages/kontakt.astro`.
+14. **Kot do oddania albo znaleziony kot: co mówicie takim osobom, zwłaszcza gdy kociarnia jest pełna?** Dokąd je odsyłacie (np. schronisko, inne organizacje)? Czy mimo wszystko czasem bierzecie kota? Teraz na /kontakt jest tylko: „Zadzwoń do nas. Powiemy, co możesz zrobić i jakie są kolejne kroki.” Zmiana: `foundCatText` i `foundCatMore` w `src/config/shelter.ts`.
     - **Pytanie uzupełniające (po odpowiedzi):** czy pokazywać to na stronie na bieżąco? Na przykład przy 50 kotach /kontakt pisze, że kociarnia jest pełna i dokąd się zwrócić, a poniżej tej liczby tylko „zadzwoń”. Jaka liczba kotów oznacza pełną kociarnię?
-15. **Tekst „Kim jesteśmy”** na /o-nas: kilka zdań o stowarzyszeniu (kto je tworzy, jak powstało, co jest ważne). Zmiana: `src/pages/o-nas.astro`.
-16. **Jak pomagacie kotom wolno żyjącym** (np. dokarmianie, kastracje, leczenie), 2–4 zdania na /o-nas. Mile widziane zdjęcie kociarni albo karmiska. Zmiana: `src/pages/o-nas.astro`.
-17. **Tytuł przelewu przy zbiórce.** Gdy zbiórka nie ma linku do pomagam.pl, strona pokazuje przy niej numer konta, a jako tytuł przelewu tytuł zbiórki (np. „Zbieramy na operację łapy”). Czy taki tytuł wystarczy, żeby rozpoznać wpłatę, czy wolą inny (np. „Darowizna: zbiórka …”)? Zmiana: `src/components/FundraiserBlock.astro`.
+15. **Tekst „Kim jesteśmy”** na /o-nas: kilka zdań o stowarzyszeniu (kto je tworzy, jak powstało, co jest ważne). Zmiana: `aboutText` w `src/config/shelter.ts`.
+16. **Jak pomagacie kotom wolno żyjącym** (np. dokarmianie, kastracje, leczenie), 2–4 zdania na /o-nas. Mile widziane zdjęcie kociarni albo karmiska. Zmiana: `communityCatsText` w `src/config/shelter.ts`.
+17. **Tytuł przelewu przy zbiórce.** Gdy zbiórka nie ma linku do pomagam.pl, strona pokazuje przy niej numer konta, a jako tytuł przelewu tytuł zbiórki (np. „Zbieramy na operację łapy”). Czy taki tytuł wystarczy, żeby rozpoznać wpłatę, czy wolą inny (np. „Darowizna: zbiórka …”)? Zmiana: `fundraiserTransferTitle` w `src/config/shelter.ts`.
 
 ## Polityka prywatności (wszystkie niewiadome w jednym miejscu)
 
 Strona `/polityka-prywatnosci` czeka jeszcze na punkt **5** (jak długo trzymać ankiety) i:
 
-22. **Telefony.** Czy zapisujecie gdzieś dane osób, które dzwonią (imię, numer, sprawa)? Jeśli tak, trzeba to dopisać w polityce.
+22. **Telefony.** Czy zapisujecie gdzieś dane osób, które dzwonią (imię, numer, sprawa)? Jeśli tak, trzeba to dopisać w polityce. Zmiana: `phoneNotes` w `src/config/shelter.ts`.
 
 ## Odpowiedziane (2026-12-14) i gdzie to wpisano
 

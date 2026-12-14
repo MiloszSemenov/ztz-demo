@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { footerNav, site } from '../config/site';
 import { getContent, telHref } from '../lib/content';
-import Placeholder from './Placeholder.astro';
 import logoMark from '../assets/brand/logo-mark.png';
 
 const year = new Date().getFullYear();
@@ -54,17 +53,15 @@ const contactLinkClass = 'inline-flex min-h-11 items-center font-semibold text-i
             </li>
           )
         }
-        <li>
-          {
-            site.facebookUrl ? (
+        {
+          site.facebookUrl && (
+            <li>
               <a href={site.facebookUrl} class={contactLinkClass} rel="noopener">
                 Facebook: /ztzszczecin
               </a>
-            ) : (
-              <Placeholder value={null} label="link do Facebooka" />
-            )
-          }
-        </li>
+            </li>
+          )
+        }
       </ul>
     </div>
 

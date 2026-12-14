@@ -9,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyField from '../components/CopyField.astro';
 import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { shelter } from '../config/shelter';
 import { site } from '../config/site';
 import { mailtoHref } from '../lib/content';
 import { RETENTION_LABEL, SURVEY_LEGAL } from '../lib/survey/config';
@@ -156,17 +157,17 @@ const h3 = 'mt-6 text-lg';
           <h2 id="wiadomosci-t" class={h2}>Gdy do nas piszesz</h2>
           <p class="mt-4">
             Wiadomość wysłaną e-mailem albo przez Facebooka wykorzystujemy tylko po to, żeby odpowiedzieć i załatwić Twoją
-            sprawę (art. 6 ust. 1 lit. f RODO). Przechowujemy ją, dopóki jest potrzebna do kontaktu z Tobą. Jeśli chcesz,
-            usuniemy ją wcześniej: wystarczy, że do nas napiszesz.
+            sprawę (art. 6 ust. 1 lit. f RODO).{' '}
+            <Placeholder value={shelter.messagesRetention.value} label="jak długo przechowujemy wiadomości" />
           </p>
+          {shelter.phoneNotes.value && <p class="mt-3">{shelter.phoneNotes.value}</p>}
         </section>
 
         <section id="hosting" class={section} aria-labelledby="hosting-t">
           <h2 id="hosting-t" class={h2}>Gdzie są dane</h2>
           <p class="mt-4">
-            Stronę i bazę danych utrzymują dla nas firmy hostingowe. Przetwarzają dane tylko na nasze zlecenie i według
-            naszych poleceń. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, chronią je standardowe klauzule umowne
-            zatwierdzone przez Komisję Europejską.
+            Stronę i bazę danych utrzymują dla nas firmy hostingowe na serwerach w Unii Europejskiej. Przetwarzają dane tylko
+            na nasze zlecenie i według naszych poleceń.
           </p>
         </section>
 

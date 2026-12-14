@@ -6,6 +6,7 @@
  * (adoption_surveys.answers), więc NIE zmieniaj ich znaczenia; nowe pytanie = nowy klucz.
  * Bez importów z astro:*, bo działa też w przeglądarce.
  */
+import { SURVEY_MIN_AGE } from './config';
 
 export type Answers = Record<string, string>;
 
@@ -355,7 +356,7 @@ export function validateContact(contact: Contact): Errors {
 
   const age = Number(contact.age.trim());
   if (!/^\d{1,3}$/.test(contact.age.trim())) errors.age = 'Wpisz wiek liczbą.';
-  else if (age < 18) errors.age = 'Ankietę może wypełnić osoba pełnoletnia.';
+  else if (age < SURVEY_MIN_AGE) errors.age = 'Ankietę może wypełnić osoba pełnoletnia.';
   else if (age > 120) errors.age = 'Sprawdź wiek.';
   return errors;
 }

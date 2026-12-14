@@ -2,37 +2,29 @@
  * Ustawienia ankiety przedadopcyjnej: okres przechowywania i dane do klauzuli RODO.
  * Bez importów z astro:*, bo używa tego też cron (src/lib/maintenance.ts) i przeglądarka.
  */
+import { shelter } from '../../config/shelter';
 import { MONTH_FORMS, pluralPl } from '../cat-common';
-
 
 /**
  * Po ilu miesiącach ankieta usuwa się sama (dzienny cron /api/cron/daily).
- * Do potwierdzenia ze stowarzyszeniem. Ten sam okres pokazuje klauzula RODO i panel.
+ * Wartości od stowarzyszenia są w src/config/shelter.ts; tu tylko nazwy używane w kodzie ankiety.
  */
-export const SURVEY_RETENTION_MONTHS = 6;
+export const SURVEY_RETENTION_MONTHS = shelter.surveyRetentionMonths.value;
 
 /** „6 miesięcy”, „3 miesiące” do tekstów. */
 export const RETENTION_LABEL = `${SURVEY_RETENTION_MONTHS} ${pluralPl(SURVEY_RETENTION_MONTHS, MONTH_FORMS)}`;
 
 /**
  * Dane do klauzuli informacyjnej. null = brak danych od stowarzyszenia: strona pokazuje
- * wyraźne żółte miejsce „[do uzupełnienia: …]”. Po uzupełnieniu wystarczy wpisać tekst.
+ * wyraźne żółte miejsce „[do uzupełnienia: …]”.
  */
-export const SURVEY_LEGAL: {
-  /** Pełna nazwa administratora danych, np. „Stowarzyszenie … z siedzibą w Szczecinie”. */
-  controllerName: string | null;
-  /** Adres siedziby administratora. */
-  controllerAddress: string | null;
-  /** E-mail lub adres do spraw danych osobowych (wgląd, poprawienie, usunięcie). */
-  dataContact: string | null;
-} = {
-  controllerName: 'Stowarzyszenie Społeczno-Ekologiczne „Zwierzęcy Telefon Zaufania”',
-  controllerAddress: 'ul. Ojca Beyzyma 5/2, 70-391 Szczecin',
-  dataContact: 'ztzszczecin@wp.pl',
-};
+export const SURVEY_LEGAL = shelter.legal.value;
 
-/** Tekst po wysłaniu ankiety. Czas odpowiedzi do potwierdzenia ze stowarzyszeniem. */
-export const SURVEY_REPLY_TEXT = 'Osoba prowadząca adopcję przeczyta Twoje odpowiedzi i odezwie się do Ciebie w ciągu 48 godzin.';
+/** Tekst po wysłaniu ankiety. */
+export const SURVEY_REPLY_TEXT = shelter.surveyReplyText.value;
+
+/** Ankietę wypełnia osoba, która ma co najmniej tyle lat. */
+export const SURVEY_MIN_AGE = shelter.surveyMinAge.value;
 
 /** Klucz wersji roboczej ankiety w localStorage przeglądarki. */
 export const DRAFT_KEY = 'ztz-ankieta-v1';

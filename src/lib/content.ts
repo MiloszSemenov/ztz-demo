@@ -115,6 +115,13 @@ export function mailtoHref(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
 }
 
+/** Tekst z pustymi liniami między akapitami → lista akapitów (pojedyncze nowe linie łączy spacją). */
+export const paragraphs = (text: string): string[] =>
+  text
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.replace(/\s*\r?\n\s*/g, ' ').trim())
+    .filter(Boolean);
+
 export type TextBlock = { type: 'p'; text: string } | { type: 'list'; items: string[] };
 
 /**
