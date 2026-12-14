@@ -38,8 +38,7 @@ Oba bez błędów.
 
 Wejdź na <https://supabase.com/dashboard> i otwórz projekt strony.
 
-1. **Region bazy.** *Project Settings → General*: region powinien być w Europie (np. *Central EU (Frankfurt)* albo *North EU (Stockholm)*). Polityka prywatności pisze, że serwery są w Unii Europejskiej, więc baza poza UE oznacza zmianę tekstu w sekcji „Gdzie są dane”.
-   Funkcje strony działają we Frankfurcie (`"regions": ["fra1"]` w `vercel.json`). Jeśli baza jest w Sztokholmie, szybciej będzie z `"arn1"`: zmień w `vercel.json` przed pushem.
+1. **Region bazy: sprawdzone.** Baza jest w *North EU (Stockholm)*, więc funkcje strony też działają w Sztokholmie (`"regions": ["arn1"]` w `vercel.json`). Polityka prywatności pisze, że serwery są w Unii Europejskiej: to się zgadza.
 2. **Migracje.** Na obecnej bazie są już wszystkie cztery (sprawdzone 14.12.2026: istnieje tabela ankiet i kolumna `fundraisers.cat_id`). Nic nie wgrywasz. Gdyby kiedyś trzeba było postawić nowy projekt, kolejność plików jest w `README.md`, „Supabase krok po kroku”, punkt 2.
 3. **Test uprawnień (RLS).** *SQL Editor → New query* → wklej całość `supabase/tests/rls_check.sql` → **Run**.
    Oczekiwany wynik: **Wszystkie testy RLS przeszły ✓**. Skrypt niczego nie zostawia w bazie. Komunikat zaczynający się od „BŁĄD:” mówi, która zasada nie działa: wtedy nie publikuj i napisz, co pokazał.
@@ -87,7 +86,7 @@ Vercel sam zbuduje i opublikuje stronę (2–3 minuty). Postęp: *Deployments*. 
 
 Po publikacji:
 
-- *Settings → Functions*: region funkcji **Frankfurt (fra1)** (albo `arn1`, jeśli tak ustawiłeś w kroku 1).
+- *Settings → Functions*: region funkcji **Stockholm (arn1)**. `vercel.json` ustawia go sam, tu tylko sprawdź.
 - *Settings → Cron Jobs*: jest `/api/cron/daily` codziennie o 4:00 UTC. Kliknij **Run** i sprawdź w *Logs*, że odpowiedź to 200, a nie 401 (401 = zły albo brakujący `CRON_SECRET`, popraw i zrób *Redeploy*).
 
 ## 4. Konta w panelu

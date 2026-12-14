@@ -36,7 +36,7 @@ Test na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i otwórz na 
    - *Organization*: Twoja (plan **Free** wystarczy),
    - *Project name*: np. `ztz-szczecin`,
    - *Database password*: kliknij **Generate a password** i zapisz je w menedżerze haseł (przyda się rzadko, ale się przyda),
-   - *Region*: **Central EU (Frankfurt)**.
+   - *Region*: w UE. Obecna baza jest w **North EU (Stockholm)**, a `vercel.json` ma pasujący region funkcji `arn1`. Przy innym regionie zmień też `vercel.json` (np. Frankfurt = `fra1`).
 3. **Create new project** i poczekaj 1–2 minuty, aż projekt się uruchomi.
 
 ### 2. Baza danych (migracja, dane startowe, test uprawnień)

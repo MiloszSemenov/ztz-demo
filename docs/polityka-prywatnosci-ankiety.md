@@ -11,7 +11,7 @@ Strona `/polityka-prywatnosci` istnieje od 2026-12-14 (`src/pages/polityka-prywa
 
 ## Przed uruchomieniem strony
 
-- **Region serwera:** `vercel.json` nie ustawia regionu funkcji, więc Vercel uruchamia je domyślnie w USA. Ustaw region w UE (`"regions": ["fra1"]` w `vercel.json`) i sprawdź region bazy w ustawieniach projektu Supabase. Gdy oba są w UE, zdanie o standardowych klauzulach umownych (sekcja „Gdzie są dane”) można usunąć.
+- **Region serwera:** baza Supabase jest w Sztokholmie (eu-north-1), funkcje Vercela też (`"regions": ["arn1"]` w `vercel.json`). Wszystko w UE, więc zdanie o standardowych klauzulach umownych zostało usunięte.
 - **Przegląd prawny:** dać cały tekst strony do przejrzenia osobie, która zna RODO.
 
 ## Treść sekcji
@@ -26,8 +26,8 @@ Strona `/polityka-prywatnosci` istnieje od 2026-12-14 (`src/pages/polityka-prywa
 4. **Podstawa prawna:** zgoda (art. 6 ust. 1 lit. a RODO), zaznaczana w formularzu, oraz działania przed zawarciem umowy adopcyjnej na prośbę osoby (art. 6 ust. 1 lit. b RODO). Odpowiedzi mogą pośrednio ujawniać informacje o domownikach (np. wiek dzieci, alergie): podaje je osoba wypełniająca i służą tylko ocenie ankiety.
 5. **Kto ma dostęp:** tylko osoby ze stowarzyszenia z kontem w panelu (prowadzące adopcje). Ankiety nie są wysyłane e-mailem.
 6. **Podmioty przetwarzające (hosting):**
-   - Supabase (baza danych), region bazy: [sprawdzić w ustawieniach projektu Supabase, np. UE / Frankfurt];
-   - Vercel (serwer strony).
+   - Supabase (baza danych), region bazy: UE, Sztokholm (eu-north-1);
+   - Vercel (serwer strony), funkcje w Sztokholmie (arn1).
    Jeśli któryś z nich przetwarza dane poza EOG: informacja o standardowych klauzulach umownych.
 7. **Okres przechowywania:** ankieta usuwa się automatycznie po 6 miesiącach od wysłania (`SURVEY_RETENTION_MONTHS` w `src/lib/survey/config.ts`). [Do potwierdzenia: czy ankiety z adopcji, która doszła do skutku, mają być trzymane dłużej, np. razem z umową.] Administrator może usunąć ankietę wcześniej, na prośbę osoby.
 8. **Ochrona przed spamem:** przy wysłaniu zapisujemy skrót adresu IP (HMAC, nie da się z niego odczytać adresu), żeby ograniczyć liczbę wysyłek z jednego urządzenia. Skrót jest kasowany po 1 dniu. Podstawa: prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO), czyli ochrona formularza przed nadużyciami.
