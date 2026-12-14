@@ -40,7 +40,7 @@ Test na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i otwórz na 
 
 ### 2. Baza danych (migracja, dane startowe, test uprawnień)
 
-W menu po lewej: **SQL Editor** → **New query**. Każdy z pięciu plików wklej w osobne zapytanie i kliknij **Run**:
+W menu po lewej: **SQL Editor** → **New query**. Każdy z sześciu plików wklej w osobne zapytanie i kliknij **Run**:
 
 1. `supabase/migrations/20261209000000_init.sql`: tabele, zabezpieczenia (RLS), bucket na zdjęcia.
    Oczekiwany wynik: *Success. No rows returned*.
@@ -49,7 +49,9 @@ W menu po lewej: **SQL Editor** → **New query**. Każdy z pięciu plików wkle
    i profile dla kont założonych przed migracją.
 4. `supabase/migrations/20261210000000_adoption_surveys.sql`: tabela ankiet przedadopcyjnych (wysyła każdy,
    czyta tylko zespół), limit wysyłek.
-5. `supabase/tests/rls_check.sql`: test uprawnień. Oczekiwany wynik: **Wszystkie testy RLS przeszły ✓**.
+5. `supabase/migrations/20261214000000_fundraiser_cat.sql`: zbiórka powiązana z kotem, tekst o wolontariacie
+   bez domu tymczasowego (tylko jeśli nikt go jeszcze nie zmienił w panelu).
+6. `supabase/tests/rls_check.sql`: test uprawnień. Oczekiwany wynik: **Wszystkie testy RLS przeszły ✓**.
    Skrypt niczego nie zostawia w bazie (na końcu cofa zmiany). Błąd „BŁĄD: …” mówi, która zasada nie działa.
 
 Sprawdź **Storage**: powinien być bucket `cat-photos` z oznaczeniem *Public*.

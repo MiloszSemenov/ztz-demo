@@ -34,6 +34,6 @@ insert into public.site_content (key, value) values
     'transfer_title', 'Darowizna na cele statutowe'
   )),
   ('volunteering', jsonb_build_object(
-    'text', E'Szukamy osób, które chcą pomagać kotom w Szczecinie.\n\nW czym możesz pomóc:\n- dom tymczasowy dla kota, zanim znajdzie stały dom\n- dowożenie kotów do weterynarza\n- dokarmianie kotów wolno żyjących\n- pomoc przy zbiórkach karmy\n\nNie musisz mieć doświadczenia. Zadzwoń albo napisz, a opowiemy więcej.'
+    'text', E'Szukamy osób, które chcą pomagać kotom w Szczecinie.\n\nW czym możesz pomóc:\n- dowożenie kotów do weterynarza\n- dokarmianie kotów wolno żyjących\n- pomoc przy zbiórkach karmy\n\nNie musisz mieć doświadczenia.'
   ))
 on conflict (key) do nothing;
