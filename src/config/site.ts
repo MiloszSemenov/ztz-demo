@@ -1,9 +1,17 @@
 /**
  * Dane stowarzyszenia w jednym miejscu.
  *
- * Wartości `null` to PLACEHOLDERY — na stronie wyświetlają się jako wyraźnie
- * oznaczone pola „do uzupełnienia”. Lista w README → „Placeholdery”.
+ * Odpowiedzi, na które jeszcze czekamy (teksty, adresy, potwierdzenia), są w src/config/shelter.ts;
+ * listę braków wypisuje `npm run check:launch`.
  */
+/**
+ * PRZEŁĄCZNIK STARTOWY: jedyne miejsce, w którym wyłącza się tryb demo (LAUNCH.md, krok „Wyłączenie trybu demo”).
+ * false = wersja demonstracyjna: pasek „Wersja demonstracyjna”, a Google nie indeksuje strony
+ *         (meta robots, nagłówek X-Robots-Tag z middleware, robots.txt „Disallow: /”, brak sitemap.xml).
+ * true  = strona wydana: bez paska, robots.txt wpuszcza Google i wskazuje sitemap.xml.
+ */
+const LIVE: boolean = false;
+
 export const site = {
   name: 'Zwierzęcy Telefon Zaufania',
   city: 'Szczecin',
@@ -22,16 +30,10 @@ export const site = {
   bankAccount: '85 9396 0007 0017 0934 2000 0001',
   facebookUrl: 'https://www.facebook.com/ztzszczecin' as string | null,
 
-  // ── PLACEHOLDERY ────────────────────────────────────────────────
-  address: null as string | null, // np. 'ul. Przykładowa 1, 70-000 Szczecin'
-
-  /** Znacznik wersji demo widoczny na stronie. Ustaw na false po wdrożeniu. */
-  isDemo: true,
-  /**
-   * Blokada indeksowania (meta robots w BaseLayout). Usuń ją razem z nagłówkiem
-   * X-Robots-Tag w vercel.json, gdy strona ma się pojawić w Google.
-   */
-  noindex: true,
+  /** Pasek „Wersja demonstracyjna” na stronie. Wynika z LIVE, nie zmieniaj osobno. */
+  isDemo: !LIVE,
+  /** Blokada indeksowania. Wynika z LIVE, nie zmieniaj osobno. */
+  noindex: !LIVE,
 } as const;
 
 /** Menu w nagłówku. „Jak pomóc” jest tam przyciskiem „Wesprzyj nas”, więc nie powtarzamy go w menu. */

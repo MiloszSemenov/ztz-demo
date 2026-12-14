@@ -1,9 +1,11 @@
 /**
  * Middleware:
  * - panel (/panel, /api/panel): sesja z cookies, wymóg logowania i roli, brak cache;
- * - strony publiczne: krótki cache na CDN Vercela, żeby zmiany z panelu były widoczne po kilku sekundach.
+ * - strony publiczne: krótki cache na CDN Vercela, żeby zmiany z panelu były widoczne po kilku sekundach;
+ *   w trybie demo (site.noindex) nagłówek X-Robots-Tag, żeby Google nie indeksował strony.
  */
 import { defineMiddleware } from 'astro:middleware';
+import { site } from './config/site';
 import { isSupabaseConfigured } from './lib/supabase/config';
 import { createSupabaseServerClient } from './lib/supabase/server';
 
@@ -39,6 +41,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // ── Strony publiczne ──────────────────────────────────────────────
   if (!panelPage && !panelApi) {
     const response = await next();
+    if (site.noindex) {
+      try {
+        response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      } catch {
+        // Odpowiedzi z niezmiennymi nagłówkami (np. Response.redirect) zostawiamy bez zmian.
+      }
+    }
     const isHtml = response.headers.get('Content-Type')?.includes('text/html');
     if (
       context.request.method === 'GET' &&

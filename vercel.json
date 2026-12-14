@@ -1,10 +1,5 @@
 {
   "trailingSlash": false,
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    }
-  ],
+  "regions": ["fra1"],
   "crons": [{ "path": "/api/cron/daily", "schedule": "0 4 * * *" }]
 }

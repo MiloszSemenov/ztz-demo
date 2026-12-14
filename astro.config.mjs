@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import preact from '@astrojs/preact';
 
@@ -23,13 +22,7 @@ export default defineConfig({
     imageService: true,
   }),
   trailingSlash: 'never',
-  integrations: [
-    preact(),
-    sitemap({
-      filter: (page) => !page.includes('/polityka-prywatnosci') && !page.includes('/panel'),
-      i18n: { defaultLocale: 'pl', locales: { pl: 'pl-PL' } },
-    }),
-  ],
+  integrations: [preact()],
   env: {
     // Wszystkie zmienne są serwerowe i sekretne: nie trafiają do kodu w przeglądarce.
     // Opcjonalne, żeby strona publiczna budowała się także bez skonfigurowanego Supabase.
