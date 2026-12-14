@@ -26,9 +26,9 @@ export const SURVEY_LEGAL: {
   /** E-mail lub adres do spraw danych osobowych (wgląd, poprawienie, usunięcie). */
   dataContact: string | null;
 } = {
-  controllerName: null,
-  controllerAddress: null,
-  dataContact: null,
+  controllerName: 'Stowarzyszenie Społeczno-Ekologiczne „Zwierzęcy Telefon Zaufania”',
+  controllerAddress: 'ul. Ojca Beyzyma 5/2, 70-391 Szczecin',
+  dataContact: 'ztzszczecin@wp.pl',
 };
 
 /** Tekst po wysłaniu ankiety. Czas odpowiedzi do potwierdzenia ze stowarzyszeniem. */

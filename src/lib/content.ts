@@ -4,6 +4,7 @@
  * strona i tak pokazuje dane kontaktowe.
  */
 import { site } from '../config/site';
+import { SURVEY_LEGAL } from './survey/config';
 import { getPublicSupabase } from './supabase/public';
 
 export interface ContactPhone {
@@ -45,7 +46,7 @@ const FALLBACK: ContentMap = {
   donation: {
     bankAccount: site.bankAccount,
     transferTitle: DEFAULT_TRANSFER_TITLE,
-    recipient: null,
+    recipient: SURVEY_LEGAL.controllerName,
   },
   volunteering: {
     text: 'Szukamy osób, które chcą pomagać kotom w Szczecinie.\n\nW czym możesz pomóc:\n- dowożenie kotów do weterynarza\n- dokarmianie kotów wolno żyjących\n- pomoc przy zbiórkach karmy\n\nNie musisz mieć doświadczenia.',
@@ -75,7 +76,7 @@ const PARSERS: { [K in keyof ContentMap]: (value: unknown) => ContentMap[K] | nu
     if (!account) return null;
     const title = isText(transfer_title) ? transfer_title.trim() : '';
     const name = isText(recipient) ? recipient.trim() : '';
-    return { bankAccount: account, transferTitle: title || DEFAULT_TRANSFER_TITLE, recipient: name || null };
+    return { bankAccount: account, transferTitle: title || DEFAULT_TRANSFER_TITLE, recipient: name || SURVEY_LEGAL.controllerName };
   },
   volunteering(value) {
     if (!value || typeof value !== 'object') return null;
