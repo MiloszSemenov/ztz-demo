@@ -1,0 +1,228 @@
+---
+/**
+ * Polityka prywatności. Spokojny tekst do czytania; życie wnoszą tylko „W skrócie” (złocista karta)
+ * i blok „Napisz w sprawie swoich danych” (ciepła czerń). Dane administratora: SURVEY_LEGAL
+ * w src/lib/survey/config.ts (puste = żółte miejsce do uzupełnienia).
+ * Każde zdanie ma odpowiadać na pytanie osoby, która wypełnia ankietę.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyField from '../components/CopyField.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Sticker from '../components/Sticker.astro';
+import { site } from '../config/site';
+import { mailtoHref } from '../lib/content';
+import type { IconName } from '../lib/icons';
+import { RETENTION_LABEL, SURVEY_LEGAL } from '../lib/survey/config';
+
+/** Data ostatniej zmiany treści tej strony: zmień przy każdej zmianie tekstu. */
+const LAST_CHANGE = '14 grudnia 2026';
+
+const dataContact = SURVEY_LEGAL.dataContact;
+const dataEmail = dataContact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dataContact) ? dataContact : null;
+
+const summary: { text: string; icon: IconName; tilt: number }[] = [
+  { text: 'Dane zbieramy tylko w ankiecie przedadopcyjnej, żeby przeprowadzić adopcję.', icon: 'clipboard', tilt: -6 },
+  { text: `Ankiety przechowujemy przez ${RETENTION_LABEL}, potem je usuwamy.`, icon: 'clock', tilt: 5 },
+  { text: 'Strona nie używa plików cookie do śledzenia ani reklam.', icon: 'eye-off', tilt: -4 },
+];
+
+const toc = [
+  { id: 'administrator', label: 'Kto odpowiada za dane' },
+  { id: 'ankieta', label: 'Ankieta przedadopcyjna' },
+  { id: 'wiadomosci', label: 'Gdy do nas piszesz' },
+  { id: 'hosting', label: 'Gdzie są dane' },
+  { id: 'spam', label: 'Ochrona przed spamem' },
+  { id: 'przegladarka', label: 'Pamięć przeglądarki' },
+  { id: 'prawa', label: 'Twoje prawa' },
+];
+
+const section = 'scroll-mt-6 border-t border-line pt-8';
+const h2 = 'text-2xl leading-tight';
+const h3 = 'mt-6 text-lg';
+---
+
+<BaseLayout
+  title="Polityka prywatności"
+  description="Jak Zwierzęcy Telefon Zaufania w Szczecinie chroni dane z ankiety przedadopcyjnej i wiadomości."
+>
+  <div class="container-page pt-6 lg:pt-12">
+    <h1 class="text-[2.6rem] leading-[0.98] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]">Polityka prywatności</h1>
+    <p class="mt-3 text-muted">Ostatnia zmiana: {LAST_CHANGE}</p>
+  </div>
+
+  <div class="container-page grid gap-8 pt-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:pt-12">
+    <!-- Telefon: spis zwinięty pod „W skrócie”; desktop: przyklejony po lewej -->
+    <nav aria-label="Spis treści" class="order-2 lg:sticky lg:top-8 lg:order-none lg:self-start">
+      <details class="group rounded-2xl bg-white ring-1 ring-line lg:hidden">
+        <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold [&::-webkit-details-marker]:hidden">
+          Spis treści
+          <Icon name="chevron-down" class="size-5 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none" />
+        </summary>
+        <ol class="grid px-4 pb-2">
+          {
+            toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`} class="flex min-h-11 items-center font-semibold text-muted hover:text-ink">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </details>
+      <div class="hidden lg:block">
+        <h2 class="text-sm font-bold text-muted">Na tej stronie</h2>
+        <ol class="mt-2 grid">
+          {
+            toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`} class="flex min-h-11 items-center font-semibold text-muted hover:text-ink">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+
+    <article class="contents text-lg lg:grid lg:max-w-[42rem] lg:gap-10">
+      <section class="order-1 rounded-[1.5rem] bg-ember-400 p-6 text-ink sm:p-8 lg:order-none" aria-labelledby="skrot-t">
+        <h2 id="skrot-t" class={h2}>W skrócie</h2>
+        <ul class="mt-5 grid gap-4">
+          {
+            summary.map((item) => (
+              <li class="group flex items-center gap-4">
+                <Sticker icon={item.icon} tone="white" tilt={item.tilt} size="sm" />
+                <span>{item.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <div class="order-3 grid gap-10 pb-4 lg:order-none">
+        <section id="administrator" class={section} aria-labelledby="administrator-t">
+          <h2 id="administrator-t" class={h2}>Kto odpowiada za Twoje dane</h2>
+          <p class="mt-4">
+            Administratorem danych jest <Placeholder value={SURVEY_LEGAL.controllerName} label="pełna nazwa stowarzyszenia" />,{' '}
+            <Placeholder value={SURVEY_LEGAL.controllerAddress} label="adres siedziby" />, KRS {site.krs}.
+          </p>
+          <p class="mt-3">
+            W sprawach danych osobowych napisz na adres:{' '}
+            <Placeholder value={dataContact} label="e-mail albo adres do spraw danych osobowych" />.
+          </p>
+        </section>
+
+        <section id="ankieta" class={section} aria-labelledby="ankieta-t">
+          <h2 id="ankieta-t" class={h2}>Ankieta przedadopcyjna</h2>
+
+          <h3 class={h3}>Jakie dane zbieramy</h3>
+          <ul class="mt-2 grid list-disc gap-1.5 pl-6 marker:text-ember-700">
+            <li>imię i nazwisko, adres, telefon, adres e-mail i wiek,</li>
+            <li>odpowiedzi na pytania ankiety: o mieszkaniu, domownikach, innych zwierzętach i opiece nad kotem,</li>
+            <li>kota, którego chcesz adoptować,</li>
+            <li>datę wysłania ankiety i Twoją zgodę.</li>
+          </ul>
+
+          <h3 class={h3}>Po co</h3>
+          <p class="mt-2">
+            Żeby przeczytać ankietę, skontaktować się z Tobą i przeprowadzić adopcję: umówić poznanie kota i przygotować
+            umowę adopcyjną.
+          </p>
+
+          <h3 class={h3}>Na jakiej podstawie</h3>
+          <p class="mt-2">
+            Na podstawie Twojej zgody, którą zaznaczasz w formularzu (art. 6 ust. 1 lit. a RODO), i dlatego, że na Twoją
+            prośbę przygotowujemy umowę adopcyjną (art. 6 ust. 1 lit. b RODO). Jeśli w odpowiedziach napiszesz coś
+            o domownikach, na przykład o wieku dzieci albo alergii, używamy tego tylko do oceny ankiety.
+          </p>
+
+          <h3 class={h3}>Kto je widzi</h3>
+          <p class="mt-2">Tylko osoby ze stowarzyszenia, które prowadzą adopcje.</p>
+
+          <h3 class={h3}>Jak długo je przechowujemy</h3>
+          <p class="mt-2">
+            Przez {RETENTION_LABEL} od wysłania ankiety, potem usuwamy ją automatycznie. Na Twoją prośbę usuniemy ją
+            wcześniej.
+          </p>
+
+          <h3 class={h3}>Czy musisz je podać</h3>
+          <p class="mt-2">
+            Nie musisz, ale bez nich nie możemy przeprowadzić adopcji. O adopcji zawsze decyduje człowiek, nie program.
+          </p>
+        </section>
+
+        <section id="wiadomosci" class={section} aria-labelledby="wiadomosci-t">
+          <h2 id="wiadomosci-t" class={h2}>Gdy do nas piszesz</h2>
+          <p class="mt-4">
+            Wiadomość wysłaną e-mailem albo przez Facebooka wykorzystujemy tylko po to, żeby odpowiedzieć i załatwić Twoją
+            sprawę (art. 6 ust. 1 lit. f RODO). Przechowujemy ją przez{' '}
+            <Placeholder value={null} label="jak długo przechowujecie e-maile i wiadomości z Facebooka" />.
+          </p>
+        </section>
+
+        <section id="hosting" class={section} aria-labelledby="hosting-t">
+          <h2 id="hosting-t" class={h2}>Gdzie są dane</h2>
+          <p class="mt-4">
+            Stronę i bazę danych utrzymują dla nas firmy hostingowe. Przetwarzają dane tylko na nasze zlecenie i według
+            naszych poleceń. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, chronią je standardowe klauzule umowne
+            zatwierdzone przez Komisję Europejską.
+          </p>
+        </section>
+
+        <section id="spam" class={section} aria-labelledby="spam-t">
+          <h2 id="spam-t" class={h2}>Ochrona przed spamem</h2>
+          <p class="mt-4">
+            Gdy wysyłasz ankietę, zapisujemy skrót adresu IP Twojego urządzenia. Z tego skrótu nie da się odczytać adresu.
+            Dzięki niemu ograniczamy liczbę ankiet wysyłanych z jednego urządzenia, a po jednym dniu go usuwamy. Robimy to,
+            żeby chronić formularz przed nadużyciami (art. 6 ust. 1 lit. f RODO).
+          </p>
+        </section>
+
+        <section id="przegladarka" class={section} aria-labelledby="przegladarka-t">
+          <h2 id="przegladarka-t" class={h2}>Pamięć przeglądarki</h2>
+          <p class="mt-4">
+            Niedokończona ankieta zapisuje się tylko w pamięci Twojej przeglądarki, na Twoim urządzeniu, żeby nic nie
+            przepadło, gdy zamkniesz stronę. Ta wersja robocza znika po wysłaniu ankiety albo po kliknięciu „Zacznij od
+            nowa”. Strona nie używa plików cookie do śledzenia ani reklam.
+          </p>
+        </section>
+
+        <section id="prawa" class={section} aria-labelledby="prawa-t">
+          <h2 id="prawa-t" class={h2}>Twoje prawa</h2>
+          <p class="mt-4">Masz prawo:</p>
+          <ul class="mt-2 grid list-disc gap-1.5 pl-6 marker:text-ember-700">
+            <li>zobaczyć swoje dane i dostać ich kopię,</li>
+            <li>poprawić je,</li>
+            <li>poprosić o ich usunięcie albo ograniczenie,</li>
+            <li>sprzeciwić się zapisywaniu skrótu adresu IP,</li>
+            <li>w każdej chwili wycofać zgodę; nie zmienia to tego, co zrobiliśmy wcześniej,</li>
+            <li>złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</li>
+          </ul>
+
+          <div class="surface-dark mt-8 rounded-[1.5rem] bg-ink p-6 text-white sm:p-8">
+            <h3 class="text-2xl leading-tight">Napisz w sprawie swoich danych</h3>
+            <p class="mt-2">Odpowiemy najpóźniej w ciągu miesiąca.</p>
+            {
+              dataEmail ? (
+                <>
+                  <a href={mailtoHref(dataEmail, 'Moje dane osobowe')} class="btn-primary-light mt-5 w-full sm:w-auto">
+                    <Icon name="mail" class="size-5" />
+                    Napisz e-mail
+                  </a>
+                  <CopyField label="Adres e-mail" value={dataEmail} tone="dark" class="mt-4 border-t border-white/30 pt-3" />
+                </>
+              ) : (
+                <p class="mt-4">
+                  <Placeholder value={dataContact} tone="dark" label="e-mail albo adres do spraw danych osobowych" />
+                </p>
+              )
+            }
+          </div>
+        </section>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
