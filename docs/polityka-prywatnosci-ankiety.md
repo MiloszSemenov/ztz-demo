@@ -1,6 +1,18 @@
-# Polityka prywatności: co dopisać o ankiecie przedadopcyjnej
+# Polityka prywatności: ankieta przedadopcyjna i stan strony
 
-Strona `/polityka-prywatnosci` jeszcze nie istnieje. Gdy powstanie, musi mieć sekcję o ankiecie przedadopcyjnej z `/adopcja`. Poniżej lista treści do tej sekcji i stan faktyczny z kodu (stan na 2026-12-10). Pola w nawiasach kwadratowych trzeba uzyskać od stowarzyszenia. Tekst prawny warto dać do przejrzenia osobie, która zna RODO.
+Strona `/polityka-prywatnosci` istnieje od 2026-12-14 (`src/pages/polityka-prywatnosci.astro`). Poniżej lista treści o ankiecie przedadopcyjnej z `/adopcja` i stan faktyczny z kodu (stan na 2026-12-10). Pola w nawiasach kwadratowych trzeba uzyskać od stowarzyszenia. Tekst prawny warto dać do przejrzenia osobie, która zna RODO.
+
+## Jak to jest na stronie (2026-12-14)
+
+- Dane administratora i kontakt w sprawie danych pochodzą z `SURVEY_LEGAL` w `src/lib/survey/config.ts`. Dopóki są puste, strona pokazuje żółte „[do uzupełnienia: …]”.
+- Strona celowo nie pisze, że stowarzyszenie nie ma inspektora ochrony danych, i nie podaje nazw firm hostingowych. Pisze ogólnie: stronę i bazę utrzymują firmy hostingowe na zlecenie stowarzyszenia, a przy przekazaniu poza EOG dane chronią standardowe klauzule umowne.
+- Okres przechowywania ankiet: `RETENTION_LABEL` (z `SURVEY_RETENTION_MONTHS`). Okres przechowywania e-maili i wiadomości z Facebooka: żółte miejsce do uzupełnienia (pytanie 18 w `docs/do-ustalenia-ze-stowarzyszeniem.md`).
+- Data „Ostatnia zmiana”: stała `LAST_CHANGE` na górze pliku strony. Zmień ją przy każdej zmianie tekstu.
+
+## Przed uruchomieniem strony
+
+- **Region serwera:** `vercel.json` nie ustawia regionu funkcji, więc Vercel uruchamia je domyślnie w USA. Ustaw region w UE (`"regions": ["fra1"]` w `vercel.json`) i sprawdź region bazy w ustawieniach projektu Supabase. Gdy oba są w UE, zdanie o standardowych klauzulach umownych (sekcja „Gdzie są dane”) można usunąć.
+- **Przegląd prawny:** dać cały tekst strony do przejrzenia osobie, która zna RODO.
 
 ## Treść sekcji
 

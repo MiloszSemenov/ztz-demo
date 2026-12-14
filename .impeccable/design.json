@@ -1,12 +1,14 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T22:00:00Z",
+  "generatedAt": "2026-12-14T12:00:00Z",
   "title": "Design System: Zwierzęcy Telefon Zaufania",
   "extensions": {
     "colorMeta": {
+      "ember-orange": { "role": "primary", "displayName": "Pomarańcz z logo", "canonical": "#e98c22", "tonalRamp": ["#6b3912", "#844512", "#a3560d", "#c96f12", "#e98c22", "#f2a141", "#f8bd73", "#fcd9ad"] },
       "ember-burnt": { "role": "primary", "displayName": "Palony karmel", "canonical": "#a3560d", "tonalRamp": ["#6b3912", "#844512", "#a3560d", "#c96f12", "#e98c22", "#f2a141", "#f8bd73", "#fcd9ad"] },
       "ember-deep": { "role": "primary", "displayName": "Głęboki karmel", "canonical": "#844512" },
-      "ember-orange": { "role": "primary", "displayName": "Pomarańcz z logo", "canonical": "#e98c22" },
+      "ember-marigold": { "role": "secondary", "displayName": "Złocisty", "canonical": "#f2a141" },
+      "ember-sun": { "role": "secondary", "displayName": "Jasny złocisty", "canonical": "#f8bd73" },
       "ember-darkest": { "role": "secondary", "displayName": "Ciemny karmel", "canonical": "#6b3912" },
       "ember-peach": { "role": "secondary", "displayName": "Brzoskwinia", "canonical": "#feeed9" },
       "ember-milk": { "role": "secondary", "displayName": "Mleczny pomarańcz", "canonical": "#fff8ef" },
@@ -16,21 +18,42 @@
       "warm-ink-soft": { "role": "neutral", "displayName": "Ciepła czerń miękka", "canonical": "#2e2824" },
       "warm-muted": { "role": "neutral", "displayName": "Ciepły szary", "canonical": "#5c534c" },
       "warm-line": { "role": "neutral", "displayName": "Ciepła linia", "canonical": "#ece3d8" },
-      "white": { "role": "neutral", "displayName": "Biel", "canonical": "#ffffff" }
+      "white": { "role": "neutral", "displayName": "Biel", "canonical": "#ffffff" },
+      "placeholder-bg": { "role": "neutral", "displayName": "Żółte miejsce (tło)", "canonical": "#fef3c7" },
+      "placeholder-ink": { "role": "neutral", "displayName": "Żółte miejsce (tekst)", "canonical": "#78350f" }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Nagłówek hero." },
+      "display": { "displayName": "Display", "purpose": "Nagłówek hero strony głównej." },
+      "display-mobile": { "displayName": "Display (telefon)", "purpose": "Nagłówek hero i H1 podstron na telefonie." },
+      "page-title": { "displayName": "Page title", "purpose": "H1 podstron od 1024 px." },
+      "ornament": { "displayName": "Ornament", "purpose": "Ozdobne „1,5%” ucięte przez róg karty; 6rem na telefonie, aria-hidden." },
+      "cat-name": { "displayName": "Imię kota", "purpose": "Imię na stronie kota." },
       "headline": { "displayName": "Headline", "purpose": "Nagłówki sekcji." },
-      "title": { "displayName": "Title", "purpose": "Imiona kotów, tytuły bloków wsparcia." },
+      "headline-sm": { "displayName": "Headline (telefon)", "purpose": "Nagłówki sekcji na telefonie." },
+      "title-lg": { "displayName": "Title duży", "purpose": "Tytuły bloków wsparcia na stronie głównej." },
+      "title": { "displayName": "Title", "purpose": "Imiona kotów w kartach." },
+      "card-title": { "displayName": "Card title", "purpose": "Tytuły kart bento na podstronach; 1.5rem od 640 px." },
+      "copy-number": { "displayName": "Liczba do skopiowania", "purpose": "KRS i numer konta, jeden rozmiar na stronę; 1.5rem od 640 px." },
+      "lead": { "displayName": "Lead", "purpose": "Zdanie pod H1." },
+      "brand": { "displayName": "Brand", "purpose": "Nazwa przy logo." },
       "body": { "displayName": "Body", "purpose": "Opisy i akapity, maks. ok. 65ch." },
       "label": { "displayName": "Label", "purpose": "Etykiety pól i znaczki statusu." }
     },
     "shadows": [
       { "name": "card-lift", "value": "0 12px 32px -12px rgb(31 26 23 / 0.35)", "purpose": "Hover karty kota." },
-      { "name": "menu", "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)", "purpose": "Rozwinięte menu mobilne." }
+      { "name": "menu", "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)", "purpose": "Rozwinięte menu mobilne." },
+      { "name": "filters-fab", "value": "0 8px 24px -10px rgb(31 26 23 / 0.45)", "purpose": "Pływający przycisk „Filtry” na /koty." },
+      { "name": "button-press", "value": "0 3px 0 #6b3912", "purpose": "Twardy cień przycisku głównego (karmelowego i białego); hover 4px, kliknięcie 1px." },
+      { "name": "sticker", "value": "0 3px 10px -3px rgb(31 26 23 / 0.45)", "purpose": "Pod naklejką z ikoną." },
+      { "name": "photo-frame", "value": "0 0 0 1px #ece3d8, 0 14px 30px -18px rgb(31 26 23 / 0.55)", "purpose": "Przechylone zdjęcia kotów w białych ramkach." },
+      { "name": "photo-frame-lg", "value": "0 0 0 1px #ece3d8, 0 18px 40px -24px rgb(31 26 23 / 0.5)", "purpose": "Większe zdjęcia w ramkach (/o-nas)." }
     ],
     "motion": [
-      { "name": "card-photo-zoom", "value": "transform 500ms", "purpose": "Lekkie przybliżenie zdjęcia na hover karty kota; wyłączone przy prefers-reduced-motion." }
+      { "name": "card-photo-zoom", "value": "transform 500ms", "purpose": "Lekkie przybliżenie zdjęcia na hover karty kota; wyłączone przy prefers-reduced-motion." },
+      { "name": "straighten", "value": "rotate 500ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Naklejki i zdjęcia w ramkach prostują się na hover/fokus; wyłączone przy prefers-reduced-motion." },
+      { "name": "button-press", "value": "color, background-color, border-color, box-shadow, translate 150ms", "purpose": "Przyciski publiczne; przy prefers-reduced-motion tylko kolory." },
+      { "name": "arrow-nudge", "value": "transform 300ms, translateX(3px)", "purpose": "Strzałka linku przesuwa się na hover." },
+      { "name": "portrait-lift", "value": "translate 200ms, -4px", "purpose": "Okrągły portret kota unosi się na hover." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -44,25 +67,49 @@
       "name": "Przycisk główny",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Główne działanie na ekranie, np. „Koty do adopcji”.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Koty do adopcji</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 9999px; background: #a3560d; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s; } .ds-btn-primary:hover { background: #844512; } .ds-btn-primary:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
+      "description": "Jedyny wypełniony przycisk w sekcji, np. „Zobacz koty do adopcji”.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Zobacz koty do adopcji</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 0.875rem; background: #a3560d; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 16px; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 0 #6b3912; transition: background-color .15s, box-shadow .15s, translate .15s; } .ds-btn-primary:hover { background: #844512; translate: 0 -1px; box-shadow: 0 4px 0 #6b3912; } .ds-btn-primary:active { translate: 0 2px; box-shadow: 0 1px 0 #6b3912; } .ds-btn-primary:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Przycisk główny na ciemnym",
+      "kind": "button",
+      "refersTo": "button-primary-light",
+      "description": "Główne działanie na ciepłej czerni lub karmelu, np. „Napisz e-mail”.",
+      "html": "<div class=\"ds-dark-bg\"><a class=\"ds-btn-primary-light\" href=\"#\">Napisz e-mail</a></div>",
+      "css": ".ds-dark-bg { padding: 24px; border-radius: 24px; background: #a3560d; } .ds-btn-primary-light { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 0.875rem; background: #fff; color: #1f1a17; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 16px; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 0 #6b3912; transition: background-color .15s, box-shadow .15s, translate .15s; } .ds-btn-primary-light:hover { background: #fff8ef; translate: 0 -1px; box-shadow: 0 4px 0 #6b3912; } .ds-btn-primary-light:active { translate: 0 2px; box-shadow: 0 1px 0 #6b3912; } .ds-btn-primary-light:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }"
     },
     {
       "name": "Przycisk drugorzędny",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Działanie obok głównego, np. „Jak pomóc”.",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Jak pomóc</a>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 9999px; border: 2px solid #a3560d; color: #844512; background: transparent; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s; } .ds-btn-secondary:hover { background: #fff8ef; } .ds-btn-secondary:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
+      "description": "Działanie obok głównego, np. „Jak możesz pomóc”.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Jak możesz pomóc</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 0.875rem; border: 2px solid #1f1a17; color: #1f1a17; background: transparent; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color .15s; } .ds-btn-secondary:hover { background: #fff8ef; } .ds-btn-secondary:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
     },
     {
-      "name": "Znaczek statusu",
-      "kind": "chip",
-      "refersTo": "chip-status",
-      "description": "Status kota na zdjęciu karty.",
-      "html": "<span class=\"ds-chip\">Długo czeka na dom</span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: #a3560d; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-weight: 700; font-size: 14px; }"
+      "name": "Pole kopiowania",
+      "kind": "input",
+      "refersTo": "button-copy",
+      "description": "Etykieta i „Kopiuj” w jednym wierszu, wartość pod nimi na całą szerokość.",
+      "html": "<div class=\"ds-copy\"><div class=\"ds-copy-row\"><span>Numer konta</span><button class=\"ds-btn-copy\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Kopiuj</button></div><p>85 9396 0007 0017 0934 2000 0001</p></div>",
+      "css": ".ds-copy { max-width: 460px; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; color: #1f1a17; } .ds-copy-row { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; } .ds-copy-row span { font-size: 14px; font-weight: 700; color: #5c534c; } .ds-copy p { margin: 4px 0 0; font-size: 1.375rem; line-height: 1.25; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; } .ds-btn-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 2px solid #1f1a17; border-radius: 0.875rem; background: #fff; color: #1f1a17; font: inherit; font-weight: 800; cursor: pointer; transition: background-color .15s; } .ds-btn-copy:hover { background: #fff8ef; } .ds-btn-copy:focus-visible { outline: 3px solid #a3560d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Naklejka z ikoną",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Przechylony zaokrąglony kwadrat z białą obwódką; prostuje się na hover karty.",
+      "html": "<div class=\"ds-sticker-row\"><span class=\"ds-sticker\" style=\"--t:-6deg\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"ds-sticker ds-sticker-cream\" style=\"--t:7deg\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg></span></div>",
+      "css": ".ds-sticker-row { display: flex; gap: 24px; padding: 24px; border-radius: 24px; background: linear-gradient(90deg, #fffbf5 50%, #a3560d 50%); } .ds-sticker { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 1rem; background: #e98c22; color: #1f1a17; box-shadow: 0 0 0 3px #fff, 0 3px 10px -3px rgb(31 26 23 / .45); rotate: var(--t); transition: rotate .5s cubic-bezier(.16,1,.3,1); } .ds-sticker-row:hover .ds-sticker { rotate: 0deg; } .ds-sticker-cream { margin-left: auto; background: #fffbf5; color: #a3560d; } @media (prefers-reduced-motion: reduce) { .ds-sticker { transition: none; } }"
+    },
+    {
+      "name": "Karta bento (złocista)",
+      "kind": "card",
+      "refersTo": "card-marigold",
+      "description": "Karta sposobu pomocy: naklejka, tytuł karty, zdanie. Też w karmelu (biały tekst) i bieli.",
+      "html": "<section class=\"ds-bento\"><span class=\"ds-bento-st\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/></svg></span><h3>Przynieś dary</h3><p>Karma, żwirek, koce i transportery zawsze się przydadzą.</p></section>",
+      "css": ".ds-bento { max-width: 420px; padding: 32px; border-radius: 24px; background: #f2a141; color: #1f1a17; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; } .ds-bento-st { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 1rem; background: #fff; box-shadow: 0 0 0 3px #fff, 0 3px 10px -3px rgb(31 26 23 / .45); rotate: 7deg; transition: rotate .5s cubic-bezier(.16,1,.3,1); } .ds-bento:hover .ds-bento-st { rotate: 0deg; } .ds-bento h3 { margin: 16px 0 0; font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -.02em; } .ds-bento p { margin: 8px 0 0; font-size: 18px; line-height: 1.5; }"
     },
     {
       "name": "Karta kota",
@@ -70,41 +117,70 @@
       "refersTo": "cat-card",
       "description": "Klikalna karta kota na liście i na stronie głównej.",
       "html": "<article class=\"ds-cat\"><div class=\"ds-cat-ph\"></div><div class=\"ds-cat-body\"><h3>Rysiu</h3><p class=\"ds-cat-meta\">Kocurek · 6 miesięcy</p><p class=\"ds-cat-desc\">Przyjazny i zawsze chętny do zabawy.</p></div></article>",
-      "css": ".ds-cat { width: 260px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #ece3d8; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; color: #1f1a17; transition: box-shadow .2s; } .ds-cat:hover { box-shadow: 0 0 0 1px #ece3d8, 0 12px 32px -12px rgb(31 26 23 / .35); } .ds-cat-ph { aspect-ratio: 1; background: #fff8ef; } .ds-cat-body { padding: 16px; } .ds-cat h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; } .ds-cat-meta { margin: 4px 0 0; font-weight: 600; color: #5c534c; } .ds-cat-desc { margin: 12px 0 0; color: #5c534c; }"
+      "css": ".ds-cat { width: 260px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #ece3d8; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; color: #1f1a17; transition: box-shadow .2s; } .ds-cat:hover { box-shadow: 0 0 0 1px #ece3d8, 0 12px 32px -12px rgb(31 26 23 / .35); } .ds-cat-ph { aspect-ratio: 1; background: #fff8ef; } .ds-cat-body { padding: 16px; } .ds-cat h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; } .ds-cat-meta { margin: 4px 0 0; font-weight: 600; color: #5c534c; } .ds-cat-desc { margin: 12px 0 0; font-size: 18px; color: #5c534c; }"
     },
     {
       "name": "Karta 1,5%",
       "kind": "custom",
       "refersTo": "support-dark-card",
-      "description": "Sygnaturowa ciemna karta z dużym numerem KRS do skopiowania.",
+      "description": "Sygnaturowa ciemna karta strony głównej z dużym numerem KRS do skopiowania.",
       "html": "<article class=\"ds-krs\"><h3>Przekaż 1,5% podatku</h3><div class=\"ds-krs-box\"><span>Numer KRS</span><strong>0000054167</strong><button>Kopiuj</button></div></article>",
-      "css": ".ds-krs { max-width: 420px; padding: 32px; border-radius: 24px; background: #1f1a17; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; } .ds-krs h3 { margin: 0 0 24px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; } .ds-krs-box { display: grid; gap: 8px; padding: 16px 20px; border-radius: 16px; background: rgb(255 255 255 / .1); box-shadow: 0 0 0 1px rgb(255 255 255 / .25); } .ds-krs-box span { font-size: 14px; font-weight: 700; color: rgb(255 255 255 / .8); } .ds-krs-box strong { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-krs-box button { justify-self: start; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 9999px; background: #fff; color: #1f1a17; font: inherit; font-weight: 700; cursor: pointer; } .ds-krs-box button:hover { background: #fff8ef; }"
+      "css": ".ds-krs { max-width: 420px; padding: 32px; border-radius: 24px; background: #1f1a17; color: #fff; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; } .ds-krs h3 { margin: 0 0 24px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; } .ds-krs-box { display: grid; gap: 8px; padding: 16px 20px; border-radius: 16px; background: rgb(255 255 255 / .1); box-shadow: 0 0 0 1px rgb(255 255 255 / .25); } .ds-krs-box span { font-size: 14px; font-weight: 700; color: rgb(255 255 255 / .8); } .ds-krs-box strong { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-krs-box button { justify-self: start; min-height: 44px; padding: 8px 16px; border: 2px solid #1f1a17; border-radius: 0.875rem; background: #fff; color: #1f1a17; font: inherit; font-weight: 800; cursor: pointer; } .ds-krs-box button:hover { background: #fff8ef; }"
+    },
+    {
+      "name": "Kroki adopcji",
+      "kind": "custom",
+      "refersTo": "adoption-step-number",
+      "description": "Wspólna lista 3 kroków: kółka w ciepłej czerni z białą cyfrą.",
+      "html": "<ol class=\"ds-steps\"><li><span>1</span>Wypełnij ankietę na stronie.</li><li><span>2</span>Poznaj kota w naszej kociarni.</li><li><span>3</span>Przywozimy kota i podpisujemy umowę.</li></ol>",
+      "css": ".ds-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-size: 18px; color: #1f1a17; } .ds-steps li { display: flex; align-items: flex-start; gap: 12px; } .ds-steps span { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9999px; background: #1f1a17; color: #fff; font-weight: 800; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Żółte miejsce",
+      "kind": "chip",
+      "refersTo": "placeholder",
+      "description": "Brakujące dane, które musi dostarczyć stowarzyszenie.",
+      "html": "<p class=\"ds-ph-p\">Gdzie zostawić: <span class=\"ds-ph\">[do uzupełnienia: adres i godziny]</span></p>",
+      "css": ".ds-ph-p { font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; font-size: 18px; color: #1f1a17; } .ds-ph { padding: 0 4px; border-radius: 4px; background: #fef3c7; color: #78350f; font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }"
     }
   ],
   "narrative": {
     "northStar": "Ciepła kociarnia",
-    "overview": "Strona ma działać jak wizyta w kociarni stowarzyszenia: ciepło, domowo, z kotami na pierwszym planie i ludźmi w tle. Kremowe tło jak ciepłe światło, pomarańcz wzięty z logo i ciepła, prawie brązowa czerń zamiast zimnej szarości. Typografia jest gruba i pewna siebie (Schibsted Grotesk 800), a tekst prosty i mówi na „Ty”.\n\nKompozycja jest przewiewna i czytelna na telefonie: duże cele dotyku (48 px), sekcje oddzielone oddechem i tłem (krem / biel), zdjęcia kotów w zaokrąglonych kadrach. W sekcji wsparcia celowo używamy kilku powierzchni (ciemna karta 1,5%, brzoskwiniowa karta wpłaty, pomarańczowy pas CTA): to jedyne miejsce, gdzie bloki tworzą „bento”, i jest to świadomy wybór.\n\nOdrzucone: płaski, redakcyjny układ z samych linii i list (testowany w makiecie, oceniony jako nieczytelny); wygląd szablonu z AI (dzielony hero z ogólnym sloganem, cień i pływająca pigułka bez powodu).",
+    "overview": "Strona ma działać jak wizyta w kociarni stowarzyszenia: ciepło, domowo, z kotami na pierwszym planie i ludźmi w tle. Kremowe tło jak ciepłe światło, pomarańcz wzięty z logo i ciepła, prawie brązowa czerń zamiast zimnej szarości. Typografia jest gruba i pewna siebie (Schibsted Grotesk 800), a tekst prosty i mówi na „Ty”.\n\nKompozycja jest przewiewna i czytelna na telefonie: duże cele dotyku (48 px), sekcje oddzielone oddechem i tłem (krem / biel), zdjęcia kotów w zaokrąglonych kadrach. Tam, gdzie strona zbiera kilka sposobów działania (wsparcie na stronie głównej, „Jak pomóc”, „Kontakt”), bloki tworzą kolorowe „bento”: karty w karmelu, złocistym i bieli, z przechylonymi naklejkami-ikonami i prawdziwymi zdjęciami kotów.\n\nOdrzucone: płaski, redakcyjny układ z samych linii i list (testowany w makiecie, oceniony jako nieczytelny); wygląd szablonu z AI (dzielony hero z ogólnym sloganem, cień i pływająca pigułka bez powodu); białe „kapsułki z AI” (biała karta z cienką obwódką, bez ikony i bez koloru).",
     "keyCharacteristics": [
       "Krem, ciepła czerń i pomarańcz z logo; zero zimnych szarości.",
       "Grube, zwarte nagłówki (800, -0.02em), czytelne ciało 18 px.",
-      "Pełne zaokrąglenia przycisków, miękkie zaokrąglenia kart i zdjęć.",
+      "Wyraziste przyciski (zaokrąglony prostokąt, 800, główny z twardym cieniem), miękkie zaokrąglenia kart i zdjęć.",
       "Koty i ich zdjęcia są głównym elementem każdej strony.",
+      "Żywe, nie płaskie: kolorowe karty, przechylone naklejki, zdjęcia w ramkach.",
       "Telefon w ręku: cele dotyku ≥ 44–48 px, układ jednokolumnowy do 768 px."
     ],
     "rules": [
+      { "name": "Zasada „Żywe, nie płaskie”", "body": "Każda nowa strona publiczna jest żywa: kolorowe powierzchnie kart (karmel z białym tekstem, złocisty z ciemnym tekstem, biel), przechylone naklejki z ikonami i prawdziwe zdjęcia kotów. Decyzja właściciela (2026-12) dla nowej pracy.", "section": "overview" },
       { "name": "Zasada ciepłej czerni", "body": "Tekst i ciemne powierzchnie zawsze w #1f1a17, nigdy w czystej czerni ani zimnej szarości.", "section": "colors" },
-      { "name": "Zasada jednego pomarańczu", "body": "Jasny pomarańcz z logo (#e98c22) to akcent, nie tło pod tekstem. Tła z tekstem używają palonego karmelu (#a3560d) lub ciemniejszych.", "section": "colors" },
-      { "name": "Zasada płaskości w spoczynku", "body": "Powierzchnie są płaskie, dopóki ktoś z nimi nie wchodzi w interakcję.", "section": "elevation" }
+      { "name": "Zasada jednego pomarańczu", "body": "Jasny pomarańcz z logo (#e98c22) to akcent, nie tło pod czytanym tekstem. Tła z białym tekstem to palony karmel (#a3560d) lub ciemniejsze; złocisty (#f2a141) niesie tylko ciemny tekst.", "section": "colors" },
+      { "name": "Zasada bez pasteli w nowych elementach", "body": "Brzoskwinia (#feeed9) i morela (#fcd9ad) nie są tłem ani powierzchnią nowych elementów. Istniejące użycia (karta wpłaty na stronie głównej, chipy, ankieta) zostają.", "section": "colors" },
+      { "name": "Zasada jednego kontrastu", "body": "Blok w ciepłej czerni z białym tekstem pojawia się raz na stronę: zbiórka na /jak-pomoc, „Co robimy” na /o-nas, „Napisz w sprawie swoich danych” w polityce prywatności.", "section": "colors" },
+      { "name": "Zasada trzech rozmiarów", "body": "W jednej sekcji najwyżej 3 rozmiary tekstu (tytuł sekcji, tytuł elementu, tekst) plus mała etykieta.", "section": "typography" },
+      { "name": "Zasada jednej liczby", "body": "Liczby do skopiowania (KRS, konto) mają na stronie jeden rozmiar: 1.375rem → 1.5rem od 640 px, 800, tabular-nums, +0.02em, ten sam stopień co tytuły kart. Konto łamie się tylko między dwiema połówkami grup cyfr.", "section": "typography" },
+      { "name": "Zasada płaskości w spoczynku", "body": "Powierzchnie (karty, bloki, pola) są płaskie, dopóki ktoś z nimi nie wchodzi w interakcję. Miękki cień w spoczynku mają tylko przedmioty leżące na powierzchni: naklejki i zdjęcia w ramkach.", "section": "elevation" },
+      { "name": "Zasada jednego wypełnionego", "body": "W sekcji jest najwyżej jeden wypełniony przycisk główny; reszta to Secondary lub linki ze strzałką. Poniżej 640 px przyciski CTA mają pełną szerokość.", "section": "components" },
+      { "name": "Zasada jednego twardego cienia", "body": "Twardy cień ma tylko przycisk główny (karmelowy lub biały). Karty, pola, znaczki i przyciski drugorzędne są bez niego, żeby nie wpaść w neo-brutalizm.", "section": "components" }
     ],
     "dos": [
       "Do trzymać koty i ich zdjęcia na pierwszym planie każdej strony.",
       "Do używać palonego karmelu (#a3560d) dla przycisków głównych i ciepłej czerni (#1f1a17) dla tekstu.",
+      "Do budować nowe strony publiczne z kolorowych kart (karmel, złocisty #f2a141, biel), przechylonych naklejek i prawdziwych zdjęć kotów.",
+      "Do dawać na ciemnym tle biały przycisk główny z twardym cieniem, a „Kopiuj” zawsze jako biały przycisk z ramką.",
       "Do dawać cele dotyku co najmniej 44 px (przyciski 48 px).",
       "Do projektować dla 0, 1 i wielu kotów.",
       "Do wyłączać ruch przy prefers-reduced-motion."
     ],
     "donts": [
       "Don't spłaszczać sekcji wsparcia do list z liniami; jej bento jest celowe.",
+      "Don't robić białych „kapsułek z AI”: białej karty z cienką obwódką, bez ikony i bez koloru.",
+      "Don't dzielić sposobów pomocy na „z pieniędzmi” i „bez pieniędzy”.",
+      "Don't używać okrągłych naklejek ani brzoskwini i moreli jako tła nowych elementów.",
       "Don't używać zimnych szarości ani czystej czerni.",
       "Don't wymyślać opinii, statystyk ani zdjęć zespołu.",
       "Don't eksponować numeru telefonu na górze strony głównej.",

@@ -6,7 +6,7 @@ Jedna lista pytań do stowarzyszenia, do zadania naraz. Przy każdym punkcie: co
 
 1. **Pełna nazwa stowarzyszenia i adres siedziby.** Potrzebne do klauzuli RODO pod ankietą, polityki prywatności i stopki. Teraz pod ankietą jest żółte „[do uzupełnienia]”. Zmiana: `SURVEY_LEGAL` w `src/lib/survey/config.ts`.
 2. **E-mail (albo adres) do spraw danych osobowych**, na który można pisać o wgląd lub usunięcie danych. Może to być ogólny e-mail stowarzyszenia. Zmiana: `SURVEY_LEGAL.dataContact`.
-3. **Nazwa odbiorcy przelewu** do sekcji „Wpłata na konto”.
+3. **Nazwa odbiorcy przelewu** do karty „Zrób przelew” na stronie „Jak pomóc”. Teraz jest tam żółte „[do uzupełnienia]”. Zmiana: panel → Strona → Dane kontaktowe i do wpłat → „Odbiorca przelewu”.
 
 ## Ankieta przedadopcyjna
 
@@ -18,3 +18,13 @@ Jedna lista pytań do stowarzyszenia, do zadania naraz. Przy każdym punkcie: co
 9. **Nowe pola**, których nie było w papierze: e-mail (nieobowiązkowy) i wybór kota („Jeszcze nie wybrałem/am” też jest możliwe). Czy zostają?
 10. **Pytania o kociaka (23–24).** Teraz tylko, gdy wybrany kot ma mniej niż rok albo kot nie jest wybrany. Dorosłego kota nie ma sensu o to pytać. Zmiana: `KITTEN_QUESTIONS_ALWAYS` w `src/lib/survey/questions.ts`.
 11. **Pytanie o kota ozdrowieńca (30).** Strona nie wie, które koty są ozdrowieńcami, więc pytanie jest zawsze, z dopiskiem, czego dotyczy. Czy tak może być? Czy oznaczać ozdrowieńców w panelu i pytać tylko przy nich?
+
+## Podstrony (Jak pomóc, Kontakt, O nas, Polityka prywatności)
+
+12. **Dary rzeczowe: gdzie i kiedy można je przynieść** (adres, godziny, czy trzeba się wcześniej umówić). Teraz na karcie „Przynieś dary” jest żółte „[do uzupełnienia]”. Zmiana: `src/pages/jak-pomoc.astro`, karta `#dary`.
+13. **Lista zadań wolontariusza.** Na stronie: dowożenie kotów do weterynarza, dokarmianie kotów wolno żyjących, pomoc przy zbiórkach karmy. Czy jest aktualna i czy czegoś brakuje? Zmiana: panel → Strona → Wolontariat.
+14. **Kot do oddania albo znaleziony kot: co mówimy takim osobom** i dokąd je kierujemy (np. schronisko, inne organizacje). Teraz na /kontakt jest zdanie „Nasza kociarnia jest teraz pełna.” i żółte „[do uzupełnienia]”. Czy kociarnia jest pełna na stałe, czy to zdanie trzeba będzie zmieniać? Zmiana: `src/pages/kontakt.astro`.
+15. **Tekst „Kim jesteśmy”** na /o-nas: kilka zdań o stowarzyszeniu (kto je tworzy, jak powstało, co jest ważne). Zmiana: `src/pages/o-nas.astro`.
+16. **Jak pomagacie kotom wolno żyjącym** (np. dokarmianie, kastracje, leczenie), 2–4 zdania na /o-nas. Mile widziane zdjęcie kociarni albo karmiska. Zmiana: `src/pages/o-nas.astro`.
+17. **Tytuł przelewu przy zbiórce.** Gdy zbiórka nie ma linku do pomagam.pl, strona pokazuje przy niej numer konta, a jako tytuł przelewu tytuł zbiórki (np. „Zbieramy na operację łapy”). Czy taki tytuł wystarczy, żeby rozpoznać wpłatę, czy wolą inny (np. „Darowizna: zbiórka …”)? Zmiana: `src/components/FundraiserBlock.astro`.
+18. **Jak długo trzymacie e-maile i wiadomości z Facebooka.** Potrzebne do polityki prywatności („Gdy do nas piszesz”). Zmiana: `src/pages/polityka-prywatnosci.astro`, sekcja `#wiadomosci`.

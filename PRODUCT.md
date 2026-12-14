@@ -35,7 +35,7 @@ Stowarzyszenie działa od 1997 roku i pomaga szczecińskim kotom wolno żyjącym
 ## Capabilities and Constraints
 
 - Astro (SSR na Vercelu), Tailwind, Supabase. Strony publiczne: `/`, `/koty`, `/koty/[slug]`, `/adopcja` (kroki adopcji i ankieta), 404.
-- Podstrony `/jak-pomoc`, `/o-nas`, `/kontakt`, `/polityka-prywatnosci` są w budowie. Linki do nich zostają.
+- Podstrony `/jak-pomoc`, `/o-nas`, `/kontakt`, `/polityka-prywatnosci` istnieją (2026-12-14). Brakujące treści od stowarzyszenia są na nich oznaczone żółtym „[do uzupełnienia: …]” i zebrane w `docs/do-ustalenia-ze-stowarzyszeniem.md`. Zbiórkę, wolontariat, telefony, e-mail i dane do przelewu zmienia się w panelu (zakładka Strona).
 - Telefon celowo nie jest na pierwszym planie: kociarnia jest przepełniona, a numer wyeksponowany na górze ściąga telefony od osób, które chcą oddać kota. Numery są w stopce i na stronie konkretnego kota.
 - Kotów do adopcji jest ok. 50 i przybywa (w bazie deweloperskiej na razie 1, testowy). Filtry na `/koty` zostają zawsze widoczne.
 - Do czasu wdrożenia: wersja demo (`isDemo`) i blokada indeksowania (`noindex`) w `src/config/site.ts`.
