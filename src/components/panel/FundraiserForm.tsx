@@ -195,7 +195,7 @@ export default function FundraiserForm({ initial, cats }: Props) {
           </select>
         </Field>
 
-        <Field id="f-pomagamUrl" label="Link do zbiórki na pomagam.pl" hint="Bez linku przycisk „Wpłać” prowadzi do numeru konta." error={errors.pomagamUrl}>
+        <Field id="f-pomagamUrl" label="Link do zbiórki na pomagam.pl" hint="Bez linku przy zbiórce pokażemy numer konta, a tytułem przelewu będzie tytuł zbiórki." error={errors.pomagamUrl}>
           <input
             id="f-pomagamUrl"
             type="url"

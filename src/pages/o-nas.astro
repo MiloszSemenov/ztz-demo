@@ -12,12 +12,11 @@ import Placeholder from '../components/Placeholder.astro';
 import Sticker from '../components/Sticker.astro';
 import { site } from '../config/site';
 import type { IconName } from '../lib/icons';
-import { countWaiting, getCats, pickCatPhotos } from '../lib/cats';
+import { getCats, pickCatPhotos } from '../lib/cats';
 
 const cats = await getCats();
 const heroPhotos = pickCatPhotos(cats, 2);
 const portraits = pickCatPhotos(cats, 5);
-const waitingCount = countWaiting(cats);
 
 const facts: { label: string; value: string; icon: IconName; tilt: number }[] = [
   { label: 'Działamy od', value: `${site.foundedYear} roku`, icon: 'calendar-heart', tilt: -6 },
@@ -64,8 +63,8 @@ const tilts = [-2, 2];
       )
     }
     <div class="lg:self-start">
-      <a href="/koty" class="btn-secondary">
-        Wszystkie koty do adopcji ({waitingCount})
+      <a href="/koty" class="btn-secondary w-full sm:w-auto">
+        Zobacz koty do adopcji
         <Icon name="arrow-right" class="size-5" />
       </a>
     </div>
@@ -79,7 +78,7 @@ const tilts = [-2, 2];
         <Placeholder value={null} label="kilka zdań o stowarzyszeniu: kto je tworzy, jak powstało, co jest dla Was ważne" />
       </p>
     </div>
-    <ul class="grid gap-x-6 gap-y-5 rounded-[1.5rem] bg-ember-400 p-6 text-ink sm:grid-cols-2 sm:p-8" aria-label="Najważniejsze fakty">
+    <ul class="grid gap-x-6 gap-y-5 rounded-[1.5rem] bg-ember-400 p-6 text-ink sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:p-8" aria-label="Najważniejsze fakty">
       {
         facts.map((fact) => (
           <li class="group flex items-start gap-3">
@@ -113,7 +112,7 @@ const tilts = [-2, 2];
             Adopcja zaczyna się od ankiety na stronie. Potem zapraszamy do kociarni, żeby poznać kota. Na koniec sami
             przywozimy kota do nowego domu i na miejscu podpisujemy umowę adopcyjną.
           </p>
-          <a href="/adopcja" class="btn-primary-light mt-6">
+          <a href="/adopcja" class="btn-primary-light mt-6 w-full sm:w-auto">
             Jak adoptować kota
             <Icon name="arrow-right" class="size-5" />
           </a>
@@ -122,14 +121,12 @@ const tilts = [-2, 2];
     </div>
   </section>
 
-  <!-- Koniec -->
+  <!-- Koniec: nagłówek, koty i przyciski jeden pod drugim -->
   <section class="container-page pt-16 lg:pt-24" aria-labelledby="czekaja-t">
-    <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-      <div>
-        <h2 id="czekaja-t" class="text-[1.75rem] leading-tight sm:text-4xl">Koty czekają na dom.</h2>
-        <CatPortraits picks={portraits} class="mt-5" />
-      </div>
-      <div class="grid gap-3 sm:flex">
+    <div class="border-t border-line pt-10">
+      <h2 id="czekaja-t" class="text-[1.75rem] leading-tight sm:text-4xl">Koty czekają na dom.</h2>
+      <CatPortraits picks={portraits} class="mt-5" />
+      <div class="mt-7 grid gap-3 sm:flex">
         <a href="/koty" class="btn-primary">
           Zobacz koty do adopcji
           <Icon name="arrow-right" class="size-5" />

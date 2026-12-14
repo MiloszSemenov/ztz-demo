@@ -2,21 +2,24 @@
 /**
  * Aktualna zbiórka na stronie „Jak pomóc”: blok w ciepłej czerni, jedyne takie wyróżnienie na stronie.
  * Zdjęcie i link do kota tylko przy zbiórce powiązanej z kotem. Kwota i pasek tylko, gdy w panelu
- * wpisano zebraną kwotę (pasek dodatkowo wymaga celu). Bez linku do pomagam.pl przycisk prowadzi
- * do danych do przelewu na tej stronie.
+ * wpisano zebraną kwotę (pasek dodatkowo wymaga celu). Bez linku do pomagam.pl zamiast przycisku
+ * są numer konta i tytuł przelewu (tytuł zbiórki), żeby wpłata trafiła na tę zbiórkę.
  */
 import type { Cat } from '../lib/types';
 import { g } from '../lib/cat-common';
 import { formatDay, formatZl, type Fundraiser } from '../lib/fundraiser';
 import CatImage from './CatImage.astro';
+import CopyField from './CopyField.astro';
 import Icon from './Icon.astro';
 
 interface Props {
   fundraiser: Fundraiser;
   cat?: Cat;
+  /** Numer konta stowarzyszenia (gdy zbiórka nie ma linku do pomagam.pl). */
+  bankAccount: string;
 }
 
-const { fundraiser, cat } = Astro.props;
+const { fundraiser, cat, bankAccount } = Astro.props;
 const photo = cat?.photos[0];
 const { raised, goal, raisedUpdatedAt } = fundraiser;
 const progress = raised !== null && goal ? Math.min(100, Math.round((raised / goal) * 100)) : null;
@@ -67,34 +70,38 @@ const progress = raised !== null && goal ? Math.min(100, Math.round((raised / go
       )
     }
 
-    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
-      {
-        fundraiser.pomagamUrl ? (
-          <a href={fundraiser.pomagamUrl} class="btn-primary-light" rel="noopener">
-            Wpłać na zbiórkę
-            <Icon name="external" class="size-5" />
-          </a>
-        ) : (
-          <a href="#przelew" class="btn-primary-light">
-            Wpłać na zbiórkę
-            <Icon name="arrow-down" class="size-5" />
-          </a>
-        )
-      }
-      {
-        cat && (
-          <a
-            href={`/koty/${cat.slug}`}
-            class="group inline-flex min-h-11 items-center gap-2 self-start font-bold underline decoration-white/50 underline-offset-4 hover:decoration-white sm:self-auto"
-          >
-            {g(cat.sex, 'Poznaj go bliżej', 'Poznaj ją bliżej')}
-            <Icon
-              name="arrow-right"
-              class="size-5 transition-transform duration-300 group-hover:translate-x-[3px] motion-reduce:transition-none"
-            />
-          </a>
-        )
-      }
-    </div>
+    {
+      !fundraiser.pomagamUrl && (
+        <div class="mt-6 grid max-w-xl divide-y divide-white/25 border-t border-white/25">
+          <CopyField label="Numer konta" value={bankAccount} kind="number" tone="dark" class="py-3" />
+          <CopyField label="Tytuł przelewu" value={fundraiser.title} tone="dark" class="pt-3" />
+        </div>
+      )
+    }
+
+    {
+      (fundraiser.pomagamUrl || cat) && (
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          {fundraiser.pomagamUrl && (
+            <a href={fundraiser.pomagamUrl} class="btn-primary-light" rel="noopener">
+              Wpłać na zbiórkę
+              <Icon name="external" class="size-5" />
+            </a>
+          )}
+          {cat && (
+            <a
+              href={`/koty/${cat.slug}`}
+              class="group inline-flex min-h-11 items-center gap-2 self-start font-bold underline decoration-white/50 underline-offset-4 hover:decoration-white sm:self-auto"
+            >
+              {g(cat.sex, 'Poznaj go bliżej', 'Poznaj ją bliżej')}
+              <Icon
+                name="arrow-right"
+                class="size-5 transition-transform duration-300 group-hover:translate-x-[3px] motion-reduce:transition-none"
+              />
+            </a>
+          )}
+        </div>
+      )
+    }
   </div>
 </div>

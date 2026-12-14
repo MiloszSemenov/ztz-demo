@@ -241,6 +241,3 @@ export function pickCatPhotos(cats: Cat[], count: number): CatPhotoPick[] {
   }
   return picks;
 }
-
-/** Ile kotów czeka na dom (do adopcji i zarezerwowane), jak na stronie głównej. */
-export const countWaiting = (cats: Cat[]) => cats.filter((cat) => cat.status !== 'adoptowany').length;

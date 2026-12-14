@@ -12,7 +12,7 @@ export const site = {
   /** Opis z profilu stowarzyszenia na Facebooku. */
   mission:
     'Zwierzęcy Telefon Zaufania to organizacja pozarządowa, której celem jest poprawa losu bezdomnych zwierząt żyjących wokół nas.',
-  tagline: 'Od 1997 roku pomagamy szczecińskim kotom wolno żyjącym i szukamy domów dla tych, które go potrzebują.',
+  tagline: 'Od 1997 roku pomagamy szczecińskim kotom wolno żyjącym i szukamy domu dla tych, które go potrzebują.',
 
   phones: [
     { number: '668 251 139', href: 'tel:+48668251139', person: 'Ania' },
