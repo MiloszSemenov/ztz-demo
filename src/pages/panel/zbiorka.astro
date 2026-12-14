@@ -1,8 +1,29 @@
 ---
+/**
+ * Panel → Strona → Zbiórka: trwająca zbiórka na stronie „Jak pomóc” (z kotem albo bez).
+ * Zbiórka, której ostatni dzień minął, liczy się jako zakończona (strona już jej nie pokazuje).
+ */
 import PanelLayout from '../../layouts/PanelLayout.astro';
+import FundraiserForm, { type FundraiserCatOption } from '../../components/panel/FundraiserForm';
+import type { FundraiserRow } from '../../lib/panel/fundraiser-model';
+
+const supabase = Astro.locals.supabase!;
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+
+const [{ data: active }, { data: catRows }] = await Promise.all([
+  supabase.from('fundraisers').select('*').eq('is_active', true).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+  supabase.from('cats').select('id, name, status').is('archived_at', null).order('name'),
+]);
+
+const current = active && (!active.ends_at || active.ends_at >= today) ? (active as FundraiserRow) : null;
+
+// Do wyboru koty, które czekają na dom, i kot obecnej zbiórki (nawet jeśli już adoptowany).
+const cats: FundraiserCatOption[] = ((catRows ?? []) as { id: string; name: string; status: string }[])
+  .filter((cat) => cat.status !== 'adoptowany' || cat.id === current?.cat_id)
+  .map(({ id, name }) => ({ id, name }));
 ---
 
 <PanelLayout title="Zbiórka" back={{ href: '/panel/strona', label: 'Strona' }}>
   <h1 class="text-3xl">Zbiórka</h1>
-  <p class="mt-4 rounded-3xl bg-white p-5 text-muted ring-1 ring-line">Ta część panelu jest w przygotowaniu.</p>
+  <FundraiserForm client:load initial={current} cats={cats} />
 </PanelLayout>
