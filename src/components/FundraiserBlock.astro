@@ -1,0 +1,100 @@
+---
+/**
+ * Aktualna zbiórka na stronie „Jak pomóc”: blok w ciepłej czerni, jedyne takie wyróżnienie na stronie.
+ * Zdjęcie i link do kota tylko przy zbiórce powiązanej z kotem. Kwota i pasek tylko, gdy w panelu
+ * wpisano zebraną kwotę (pasek dodatkowo wymaga celu). Bez linku do pomagam.pl przycisk prowadzi
+ * do danych do przelewu na tej stronie.
+ */
+import type { Cat } from '../lib/types';
+import { g } from '../lib/cat-common';
+import { formatDay, formatZl, type Fundraiser } from '../lib/fundraiser';
+import CatImage from './CatImage.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  fundraiser: Fundraiser;
+  cat?: Cat;
+}
+
+const { fundraiser, cat } = Astro.props;
+const photo = cat?.photos[0];
+const { raised, goal, raisedUpdatedAt } = fundraiser;
+const progress = raised !== null && goal ? Math.min(100, Math.round((raised / goal) * 100)) : null;
+---
+
+<div
+  class:list={[
+    'surface-dark -mx-4 grid overflow-hidden bg-ink text-white sm:mx-0 sm:rounded-[1.5rem]',
+    photo && 'md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]',
+  ]}
+>
+  {
+    cat && photo && (
+      <a href={`/koty/${cat.slug}`} class="block h-60 sm:h-80 md:h-auto md:min-h-96" tabindex="-1" aria-hidden="true">
+        <CatImage photo={photo} name={cat.name} alt="" sizes="(min-width: 768px) 40vw, 100vw" class="size-full" />
+      </a>
+    )
+  }
+  <div class="flex flex-col justify-center p-5 sm:p-8 lg:p-12">
+    <h2 class="text-[1.75rem] leading-tight sm:text-3xl lg:text-4xl">{fundraiser.title}</h2>
+    {fundraiser.description && <p class="mt-3 max-w-2xl text-lg">{fundraiser.description}</p>}
+
+    {
+      raised !== null ? (
+        <div class="mt-6 max-w-xl">
+          <p class="text-lg">
+            Zebraliśmy <strong class="font-extrabold tabular-nums">{formatZl(raised)}</strong>
+            {goal && (
+              <>
+                {' '}
+                z <span class="tabular-nums">{formatZl(goal)}</span>
+              </>
+            )}
+            {raisedUpdatedAt && <span class="text-base whitespace-nowrap text-white/75"> · stan na {formatDay(raisedUpdatedAt)}</span>}
+          </p>
+          {progress !== null && (
+            <div class="mt-3 h-3 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+              <div class="h-full rounded-full bg-ember-500" style={`width: ${Math.max(progress, 2)}%`} />
+            </div>
+          )}
+        </div>
+      ) : (
+        goal && (
+          <p class="mt-5 text-lg">
+            Potrzebujemy <strong class="font-extrabold tabular-nums">{formatZl(goal)}</strong>.
+          </p>
+        )
+      )
+    }
+
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+      {
+        fundraiser.pomagamUrl ? (
+          <a href={fundraiser.pomagamUrl} class="btn-primary-light" rel="noopener">
+            Wpłać na zbiórkę
+            <Icon name="external" class="size-5" />
+          </a>
+        ) : (
+          <a href="#przelew" class="btn-primary-light">
+            Wpłać na zbiórkę
+            <Icon name="arrow-down" class="size-5" />
+          </a>
+        )
+      }
+      {
+        cat && (
+          <a
+            href={`/koty/${cat.slug}`}
+            class="group inline-flex min-h-11 items-center gap-2 self-start font-bold underline decoration-white/50 underline-offset-4 hover:decoration-white sm:self-auto"
+          >
+            {g(cat.sex, 'Poznaj go bliżej', 'Poznaj ją bliżej')}
+            <Icon
+              name="arrow-right"
+              class="size-5 transition-transform duration-300 group-hover:translate-x-[3px] motion-reduce:transition-none"
+            />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</div>

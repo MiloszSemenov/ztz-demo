@@ -54,10 +54,18 @@ export async function getActiveFundraiser(): Promise<Fundraiser | null> {
 export const fundraiserCat = (fundraiser: Fundraiser, cats: Cat[]): Cat | undefined =>
   fundraiser.catId ? cats.find((cat) => cat.id === fundraiser.catId) : undefined;
 
-/** „6200 zł”, „10 000 zł”, „150,50 zł”. */
+/**
+ * „6 200 zł”, „10 000 zł”, „150,50 zł”: spacje między tysiącami zawsze (także przy 4 cyfrach,
+ * żeby „6 200 z 10 000” wyglądało spójnie) i twarda spacja przed „zł”, żeby kwota się nie łamała.
+ */
 export function formatZl(amount: number): string {
   const digits = Number.isInteger(amount) ? 0 : 2;
-  return `${new Intl.NumberFormat('pl-PL', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount)} zł`;
+  const number = new Intl.NumberFormat('pl-PL', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: 'always',
+  }).format(amount);
+  return `${number}\u00a0zł`;
 }
 
 /** „12 grudnia”, a z innego roku „12 grudnia 2025”. */
