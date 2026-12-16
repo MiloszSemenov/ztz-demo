@@ -2,8 +2,10 @@
  * Middleware:
  * - panel (/panel, /api/panel): sesja z cookies, wymóg logowania i roli, brak cache;
  * - strony publiczne: krótki cache na CDN Vercela, żeby zmiany z panelu były widoczne po kilku sekundach;
- *   w trybie demo (site.noindex) nagłówek X-Robots-Tag, żeby Google nie indeksował strony.
+ *   w trybie demo (site.noindex) nagłówek X-Robots-Tag, żeby Google nie indeksował strony;
+ * - wszędzie: nagłówki bezpieczeństwa (SECURITY_HEADERS).
  */
+import type { APIContext, MiddlewareNext } from 'astro';
 import { defineMiddleware } from 'astro:middleware';
 import { site } from './config/site';
 import { isSupabaseConfigured } from './lib/supabase/config';
@@ -14,6 +16,28 @@ const PUBLIC_PANEL_PATHS = ['/panel/logowanie', '/panel/reset', '/panel/auth/con
 
 const isPanelPage = (path: string) => path === '/panel' || path.startsWith('/panel/');
 const isPanelApi = (path: string) => path.startsWith('/api/panel/');
+
+/**
+ * Nagłówki bezpieczeństwa dla każdej odpowiedzi z serwera (strony, panel, API).
+ * Blokada osadzania w ramce (clickjacking) tylko na produkcji: lokalnie narzędzia podglądu mogą pokazywać stronę w ramce.
+ */
+const SECURITY_HEADERS: Record<string, string> = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  ...(import.meta.env.PROD ? { 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "frame-ancestors 'none'" } : {}),
+};
+
+function withSecurityHeaders(response: Response): Response {
+  try {
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      if (!response.headers.has(name)) response.headers.set(name, value);
+    }
+  } catch {
+    // Odpowiedzi z niezmiennymi nagłówkami (np. Response.redirect) zostawiamy bez zmian.
+  }
+  return response;
+}
 
 function noStore(response: Response): Response {
   response.headers.set('Cache-Control', 'private, no-store');
@@ -33,7 +57,9 @@ function configMissing(api: boolean): Response {
   );
 }
 
-export const onRequest = defineMiddleware(async (context, next) => {
+export const onRequest = defineMiddleware(async (context, next) => withSecurityHeaders(await route(context, next)));
+
+const route = async (context: APIContext, next: MiddlewareNext): Promise<Response> => {
   const path = context.url.pathname.replace(/\/$/, '') || '/';
   const panelPage = isPanelPage(path);
   const panelApi = isPanelApi(path);
@@ -108,4 +134,4 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   return noStore(await next());
-});
+};
