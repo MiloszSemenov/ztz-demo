@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
     "check:launch": "tsx scripts/check-launch.ts",
     "user": "tsx scripts/user.ts",
     "cleanup:photos": "tsx scripts/cleanup-photos.ts"

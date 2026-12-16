@@ -23,6 +23,7 @@ Test na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i otwórz na 
 | `npm run dev` | serwer deweloperski |
 | `npm run build` | build produkcyjny (Vercel) |
 | `npm run check` | sprawdzenie typów |
+| `npm test` | testy logiki: walidacja ankiety, wiek kota, kwoty, telefony, numer konta (`tests/`, bez bazy) |
 | `npm run check:launch` | czego brakuje przed wydaniem (odpowiedzi stowarzyszenia, tryb demo) |
 | `npm run user -- …` | zarządzanie kontami panelu (sekcja „Konta”) |
 | `npm run cleanup:photos` | ręczne sprzątanie osieroconych zdjęć (codziennie robi to cron) |
