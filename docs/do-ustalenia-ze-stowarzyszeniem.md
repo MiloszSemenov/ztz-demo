@@ -13,7 +13,6 @@ Jedna lista pytań do stowarzyszenia. Numery jak w wiadomości wysłanej do Pani
 ## Podstrony (Jak pomóc, Kontakt, O nas, Polityka prywatności)
 
 12. **Dary rzeczowe: gdzie i kiedy można je przynieść** (adres, godziny, czy trzeba się wcześniej umówić). Teraz na karcie „Przynieś dary” jest żółte „[do uzupełnienia]”. Zmiana: `giftsDropOff` w `src/config/shelter.ts`.
-13. **Lista zadań wolontariusza.** Na stronie: dowożenie kotów do weterynarza, dokarmianie kotów wolno żyjących, pomoc przy zbiórkach karmy. Czy jest aktualna i czy czegoś brakuje? Zmiana: panel → Strona → Wolontariat.
 14. **Kot do oddania albo znaleziony kot: co mówicie takim osobom, zwłaszcza gdy kociarnia jest pełna?** Dokąd je odsyłacie (np. schronisko, inne organizacje)? Czy mimo wszystko czasem bierzecie kota? Teraz na /kontakt jest tylko: „Zadzwoń do nas. Powiemy, co możesz zrobić i jakie są kolejne kroki.” Zmiana: `foundCatText` i `foundCatMore` w `src/config/shelter.ts`.
     - **Pytanie uzupełniające (po odpowiedzi):** czy pokazywać to na stronie na bieżąco? Na przykład przy 50 kotach /kontakt pisze, że kociarnia jest pełna i dokąd się zwrócić, a poniżej tej liczby tylko „zadzwoń”. Jaka liczba kotów oznacza pełną kociarnię?
 15. **Tekst „Kim jesteśmy”** na /o-nas: kilka zdań o stowarzyszeniu (kto je tworzy, jak powstało, co jest ważne). Zmiana: `aboutText` w `src/config/shelter.ts`.
@@ -32,6 +31,7 @@ Strona `/polityka-prywatnosci` czeka jeszcze na punkt **5** (jak długo trzymać
 - **2. E-mail w sprawie danych:** ztzszczecin@wp.pl. `SURVEY_LEGAL.dataContact`.
 - **3. Odbiorca przelewu:** na ulotce numer konta stoi pod pełną nazwą stowarzyszenia, więc to jest domyślny odbiorca (`src/lib/content.ts`). Można go zmienić w panelu.
 - **8, 10, 11:** zostają tak, jak są. Zmiany dopiero, gdy stowarzyszenie zgłosi problem.
+- **13. Zadania wolontariusza (16.12.2026):** Pani Kasia wskazała post stowarzyszenia o wolontariacie w kociarni. Do listy w panelu (Strona → Wolontariat) dopisane: sprzątanie kuwet, klatek i kociarni, karmienie kotów w kociarni, podawanie leków, zabawa z kotami. Wcześniejsze punkty zostały.
 - **18. E-maile i wiadomości:** nie są kasowane. Polityka mówi, że przechowujemy je, dopóki są potrzebne do kontaktu, i usuwamy wcześniej na prośbę. Warto, żeby ten tekst przejrzała osoba znająca RODO.
 - **19:** zostaje „tylko osoby ze stowarzyszenia, które prowadzą adopcje”. Konto w panelu dostanie osoba odpowiedzialna za ankiety, później.
 - **20:** dane z ankiety nie wychodzą poza panel. Polityka bez zmian.

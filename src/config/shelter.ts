@@ -115,7 +115,8 @@ export const shelter = {
     where: '/jak-pomoc, „Wolontariat” (tekst zmienia się w panelu: Strona → Wolontariat)',
     kind: 'confirm',
     value: undefined,
-    confirmed: false,
+    // Zadania z postu stowarzyszenia o wolontariacie w kociarni (16.12.2026), dopisane w panelu.
+    confirmed: true,
   }),
   /** Zdanie po „Zadzwoń do nas.” / „Napisz do nas.” na /kontakt. */
   foundCatText: answer({

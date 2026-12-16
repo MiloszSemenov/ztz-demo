@@ -49,7 +49,7 @@ const FALLBACK: ContentMap = {
     recipient: SURVEY_LEGAL.controllerName,
   },
   volunteering: {
-    text: 'Szukamy osób, które chcą pomagać kotom w Szczecinie.\n\nW czym możesz pomóc:\n- dowożenie kotów do weterynarza\n- dokarmianie kotów wolno żyjących\n- pomoc przy zbiórkach karmy\n\nNie musisz mieć doświadczenia.',
+    text: 'Szukamy osób, które chcą pomagać kotom w Szczecinie.\n\nW czym możesz pomóc:\n- dowożenie kotów do weterynarza\n- dokarmianie kotów wolno żyjących\n- pomoc przy zbiórkach karmy\n- sprzątanie kuwet, klatek i kociarni\n- karmienie kotów w kociarni\n- podawanie leków, gdy jest taka potrzeba\n- zabawa z kotami i głaskanie\n\nNie musisz mieć doświadczenia.',
   },
 };
 
