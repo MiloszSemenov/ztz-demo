@@ -8,6 +8,7 @@ Ustalenia na start (14.12.2026):
 - projekt na Vercelu jest podpięty pod GitHuba: **każdy `git push` na `main` od razu publikuje stronę**;
 - domeny jeszcze nie ma: strona startuje pod adresem `https://<projekt>.vercel.app`;
 - kot testowy „Rysiu” zostaje na razie (do próby z wolontariuszką).
+- wydanie przesunięte na po świętach (ustalone 16.12.2026): czekamy na odpowiedzi stowarzyszenia, do tego czasu strona działa w trybie demo.
 
 Dlatego kolejność jest taka: najpierw Supabase i zmienne na Vercelu, push dopiero wtedy, gdy `npm run check:launch` nie pokazuje braków, a tryb demo wyłączasz na samym końcu.
 
@@ -29,10 +30,14 @@ npm run check
 ```
 
 ```powershell
+npm test
+```
+
+```powershell
 npm run build
 ```
 
-Oba bez błędów.
+Wszystkie trzy bez błędów.
 
 ## 1. Supabase (obecny projekt)
 
