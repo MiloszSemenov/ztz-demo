@@ -1,0 +1,43 @@
+---
+/**
+ * Dane strukturalne stowarzyszenia (schema.org NGO) dla wyszukiwarek: nazwa, logo, telefony, e-mail,
+ * adres, KRS, Facebook. Niewidoczne na stronie. Telefony i e-mail z panelu (Strona → Kontakt),
+ * reszta z src/config/site.ts i src/config/shelter.ts. Wstawiane na stronie głównej.
+ */
+import { site } from '../config/site';
+import { getContent, telHref } from '../lib/content';
+import { SURVEY_LEGAL } from '../lib/survey/config';
+import logo from '../assets/brand/logo.png';
+
+const contact = await getContent('contact');
+
+/** „ul. Ojca Beyzyma 5/2, 70-391 Szczecin” → PostalAddress; inny zapis = bez adresu. */
+function postalAddress(text: string | null) {
+  const match = text?.match(/^(.+),\s*(\d{2}-\d{3})\s+(.+)$/);
+  if (!match) return undefined;
+  const [, streetAddress, postalCode, addressLocality] = match;
+  return { '@type': 'PostalAddress', streetAddress, postalCode, addressLocality, addressCountry: 'PL' };
+}
+
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.name,
+  legalName: SURVEY_LEGAL.controllerName ?? undefined,
+  url: new URL('/', Astro.site).href,
+  logo: new URL(logo.src, Astro.site).href,
+  description: site.mission,
+  foundingDate: String(site.foundedYear),
+  areaServed: site.city,
+  email: contact.email || undefined,
+  telephone: contact.phones.map((phone) => telHref(phone.number).replace(/^tel:/, '')),
+  address: postalAddress(SURVEY_LEGAL.controllerAddress),
+  identifier: { '@type': 'PropertyValue', propertyID: 'KRS', value: site.krs },
+  sameAs: site.facebookUrl ? [site.facebookUrl] : undefined,
+};
+
+// „<” w tekście nie może zamknąć znacznika <script>.
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

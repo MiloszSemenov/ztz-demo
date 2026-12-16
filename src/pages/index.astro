@@ -4,6 +4,7 @@ import CatCard from '../components/CatCard.astro';
 import CatImage from '../components/CatImage.astro';
 import CopyValue from '../components/CopyValue.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
+import OrganizationJsonLd from '../components/OrganizationJsonLd.astro';
 import { getHomeCats } from '../lib/cats';
 import { getContent } from '../lib/content';
 import { site } from '../config/site';
@@ -40,6 +41,7 @@ const heroWords = ['domu', 'rodziny', 'opieki', 'przyjaciela'];
 ---
 
 <BaseLayout title={site.name} description={`${site.tagline} Zobacz koty do adopcji i dowiedz się, jak możesz pomóc.`}>
+  <OrganizationJsonLd slot="head" />
   <!-- HERO -->
   <section class="container-page hero">
     <div>
